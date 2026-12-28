@@ -7064,3 +7064,20 @@ art/models/lab_files/,"The secret lab's crate store, briefing room and colonel's
 art/models/lab_front/,"The secret lab's front office, airlock and passages: counter, desks, cabinets, lockers and fittings, made by tools/secret_lab/office_front.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_life/,"Benches, equipment and glassware of the secret lab's life sciences rooms, made by tools/secret_lab/life_models.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_talks/,"Furniture, kitchen equipment and pies of the secret lab's canteen and interview rooms, made by tools/secret_lab/talks_models.py",Made for Skyrise,Skyrise,Own work
+art/models/inferno_b10_poets/,"Bust of Adam Mickiewicz, joined into poets.glb by tools/inferno/b10_poets.py",https://huggingface.co/datasets/allenai/objaverse (0526d2ad6d2843579809a432231a15ec),Virtual Museums of Małopolska,CC0
+art/models/inferno_b10_poets/,"Bust of a Roman emperor (1952.260), joined into poets.glb by tools/inferno/b10_poets.py",https://huggingface.co/datasets/allenai/objaverse (fc442ce1d47a49b0aea6ee03e86b5080),Cleveland Museum of Art,CC0
+art/models/inferno_b10_poets/,"Portrait of a man, joined into poets.glb by tools/inferno/b10_poets.py",https://huggingface.co/datasets/allenai/objaverse (9c148f09ec5e4b95835ef34e15f2acc0),danielpett,CC0
+art/models/inferno_b10_poets/,"Bust of Kazimierz Count Potulicki, joined into poets.glb by tools/inferno/b10_poets.py",https://huggingface.co/datasets/allenai/objaverse (9facedbad89e4bb19b8331f1f5bd4abf),Virtual Museums of Małopolska,CC0
+art/models/inferno_b18_giant/,"Heroic Head of Pierre de Wissant by Auguste Rodin (1917.722), the giant's head, joined by tools/inferno/b18_giant.py",https://huggingface.co/datasets/allenai/objaverse (6af79e37f2bd4ee0b6c16342b2b06bad),Cleveland Museum of Art,CC0
+art/models/inferno_b18_giant/,"Cast of the god from Artemision, the giant's body, joined by tools/inferno/b18_giant.py",https://huggingface.co/datasets/allenai/objaverse (d4876aa609304682945145debedfc77e),Statens Museum for Kunst,CC0
+art/textures/inferno_b18/giant_under.png,"Depth of the giant's body under the ice, made by tools/inferno/b18_giant.py from the same two scans",Made for Skyrise,Skyrise,Own work with CC0 parts
+art/models/inferno_b18_ice/,"The giant's wings, broken ice and icicles, made by tools/inferno/b18_ice.py",Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b1*.tres,Frosted and plain materials of B10 and B18,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b10_room.ogg,Made by tools/audio/inferno_b10.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b10_glass_1.ogg,Made by tools/audio/inferno_b10.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b10_glass_2.ogg,Made by tools/audio/inferno_b10.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b10_glass_3.ogg,Made by tools/audio/inferno_b10.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b18_wind.ogg,Made by tools/audio/inferno_b18.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b18_ice_1.ogg,Made by tools/audio/inferno_b18.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b18_ice_2.ogg,Made by tools/audio/inferno_b18.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b18_ice_3.ogg,Made by tools/audio/inferno_b18.py,Made for Skyrise,Skyrise,Own work

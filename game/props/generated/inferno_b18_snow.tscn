@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9a9ffaac37f41860064b9c953d11c293 as 572b1bdfd77b80b81d36d825810e9330
+
+[ext_resource type="Script" path="res://game/props/inferno/b18_snow.gd" id="ext_1"]
+
+[node name="InfernoB18Snow" type="StaticBody3D" unique_id=1268859927]
+script = ExtResource("ext_1")

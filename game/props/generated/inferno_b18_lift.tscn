@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c1dfec7fdae63c80baf84f75f38d7632 as a0693c2ec06e36bcf557037c06973d95
+
+[ext_resource type="Script" path="res://game/props/inferno/b18_lift.gd" id="ext_1"]
+
+[node name="InfernoB18Lift" type="StaticBody3D" unique_id=1268602623]
+script = ExtResource("ext_1")

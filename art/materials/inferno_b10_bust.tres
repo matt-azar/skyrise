@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/marble_black/normal.jpg" id="1"]
+
+[resource]
+resource_name = "inferno_b10_bust"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.60, 0.565, 0.50, 1)
+roughness = 0.38
+normal_enabled = true
+normal_scale = 0.12
+normal_texture = ExtResource("1")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+rim_enabled = true
+rim = 0.15

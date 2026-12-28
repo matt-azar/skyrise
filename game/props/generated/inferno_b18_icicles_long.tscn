@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from c278dc30703b3d00142c0afbde961a23 as 17408f2d3f45aac70fa00b50a24a9951
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b18_ice/icicles_long.glb" id="ext_1"]
+
+[node name="InfernoB18IciclesLong" type="StaticBody3D" unique_id=1582008860]
+
+[node name="IciclesLong0" parent="." unique_id=494342974 instance=ExtResource("ext_1")]

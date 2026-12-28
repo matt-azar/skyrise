@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/inferno/b18_rime.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/finale_ice/cracks.png" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/finale_ice/frost.png" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/finale_ice/normal.png" id="4"]
+
+[resource]
+resource_name = "inferno_b18_glass"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/cracks = ExtResource("2")
+shader_parameter/frost = ExtResource("3")
+shader_parameter/bumps = ExtResource("4")
+shader_parameter/tint = Color(0.35, 0.5, 0.58, 1)
+shader_parameter/roughness = 0.12
+shader_parameter/metal = 0.0
+shader_parameter/rime = 0.38
+shader_parameter/meters = 2.8
+shader_parameter/blank = true

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 0e4e7a43696917e72e29ef42b8f4a0cb as a8dd9837137a04d9d03534b17f21dd46
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b18_ice/heap_2.glb" id="ext_1"]
+
+[node name="InfernoB18Heap2" type="StaticBody3D" unique_id=1056804288]
+
+[node name="Heap20" parent="." unique_id=1086774754 instance=ExtResource("ext_1")]

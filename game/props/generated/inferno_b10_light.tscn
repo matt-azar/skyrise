@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from dcbe5a02c35fbbe8e689988101128d50 as 4b2d3df5aed7a6fea57f19acb3df3af9
+
+[ext_resource type="Script" path="res://game/props/inferno/b10_light.gd" id="ext_1"]
+
+[node name="InfernoB10Light" type="StaticBody3D" unique_id=748614912]
+script = ExtResource("ext_1")

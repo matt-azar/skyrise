@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from f100550c92ca35b1ae472bcc1cde3151 as e0092a63a6cdf9728562efd490baeafb
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b18_ice/icicles_bit.glb" id="ext_1"]
+
+[node name="InfernoB18IciclesBit" type="StaticBody3D" unique_id=1870035915]
+
+[node name="IciclesBit0" parent="." unique_id=1446270093 instance=ExtResource("ext_1")]

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from cdd867b1d14527c2b18918eaca2598d9 as 68f1d3d3f29dae7416ce11025356aa51
+
+[ext_resource type="Script" path="res://game/props/inferno/b10_sound.gd" id="ext_1"]
+
+[node name="InfernoB10Sound" type="StaticBody3D" unique_id=757147409]
+script = ExtResource("ext_1")

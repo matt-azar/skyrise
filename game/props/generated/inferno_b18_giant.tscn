@@ -1,0 +1,26 @@
+[gd_scene format=3]
+; built from 8d4d721a58393d4846970b2a05fd161a as 0c1b1caeac08a817ce7a01d1ef5dcd7a
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b18_giant/giant.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(5.4, 7, 3.4)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.6, 4.2, 1.8)
+
+[node name="InfernoB18Giant" type="StaticBody3D" unique_id=1055762115]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -0.2)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 2.1, 0.2)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 2.1, 0.2)
+shape = SubResource("box_2")
+
+[node name="Giant3" parent="." unique_id=1052383048 instance=ExtResource("ext_1")]

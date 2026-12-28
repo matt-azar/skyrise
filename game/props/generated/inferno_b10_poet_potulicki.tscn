@@ -1,0 +1,96 @@
+[gd_scene format=4]
+; built from 778575fbb30bd7db24ebc94d271bb498 as d344676e7f54cac8ef47d92d4bc2a37b
+
+[ext_resource type="Material" path="res://art/materials/marble_black.tres" id="ext_1"]
+[ext_resource type="Material" path="res://art/materials/marble_green.tres" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/inferno_b10_poets/poets.glb" id="ext_3"]
+
+[sub_resource type="StandardMaterial3D" id="paint_14da089003"]
+resource_name = "#b78a49 r0.34 m0.5"
+albedo_color = Color(0.7176471, 0.5411765, 0.28627452, 1)
+metallic = 0.5
+roughness = 0.34
+
+[sub_resource type="ArrayMesh" id="box_1"]
+lightmap_size_hint = Vector2i(70, 66)
+_surfaces = [{
+"aabb": AABB(-0.22999999, 0, -0.22999999, 0.45999998, 1.1299999, 0.45999998),
+"attribute_data": PackedByteArray("1EGdPoQPfj+Lr/g9hA9+P9RBnT6rqmo/i6/4Pauqaj98xdc+6aJLP3zF1z6ED34/MzOzPumiSz8zM7M+hA9+P+qgTj+ji24/6qBOPwgfPD8P6mA/o4tuPw/qYD8IHzw/27btPoQPfj9mZiY/hA9+P9u27T6rqmo/ZmYmP6uqaj87qEM/H3wwP0IdFD8ffDA/O6hDPwgf/D5CHRQ/CB/8PjuoQz822eQ+Qh0UPzbZ5D47qEM/AACAPkIdFD8AAIA+D+pgPx98MD8P6mA/CB/8PuqgTj8ffDA/6qBOPwgf/D47qEM/CB88PzuoQz+ji24/Fl8xPwgfPD8WXzE/o4tuPwAAQD9ddFE+AABAPxA++DslSVI/XXRRPiVJUj8QPvg7D+pgPwAAgD4P6mA/NtnkPuqgTj8AAIA+6qBOPzbZ5D5QBzU/XXRRPlh8BT9ddFE+UAc1PxA++DtYfAU/ED74O5IkCT9ddBE/MzOzPl10ET+SJAk/hA++PjMzsz6ED74+"),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"material": ExtResource("ext_1"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("HoVrvilcDz4ehWs+HoVrPilcDz4ehWs+HoVrvgAAAAAehWs+HoVrPgAAAAAehWs+HoVrPilcDz4ehWu+HoVrvilcDz4ehWu+HoVrPgAAAAAehWu+HoVrvgAAAAAehWu+HoVrPilcDz4ehWs+HoVrPilcDz4ehWu+HoVrPgAAAAAehWs+HoVrPgAAAAAehWu+HoVrvilcDz4ehWu+HoVrvilcDz4ehWs+HoVrvgAAAAAehWu+HoVrvgAAAAAehWs+HoVrPilcDz4ehWs+HoVrvilcDz4ehWs+HoVrPilcDz4ehWu+HoVrvilcDz4ehWu+HoVrvgAAAAAehWs+HoVrPgAAAAAehWs+HoVrvgAAAAAehWu+HoVrPgAAAAAehWu+HoVrvtajkD8ehWs+HoVrPtajkD8ehWs+HoVrvhSuhz8ehWs+HoVrPhSuhz8ehWs+HoVrPtajkD8ehWu+HoVrvtajkD8ehWu+HoVrPhSuhz8ehWu+HoVrvhSuhz8ehWu+HoVrPtajkD8ehWs+HoVrPtajkD8ehWu+HoVrPhSuhz8ehWs+HoVrPhSuhz8ehWu+HoVrvtajkD8ehWu+HoVrvtajkD8ehWs+HoVrvhSuhz8ehWu+HoVrvhSuhz8ehWs+HoVrPtajkD8ehWs+HoVrvtajkD8ehWs+HoVrPtajkD8ehWu+HoVrvtajkD8ehWu+HoVrvhSuhz8ehWs+HoVrPhSuhz8ehWs+HoVrvhSuhz8ehWu+HoVrPhSuhz8ehWu+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-0.17999999, 0.14000005, -0.17999999, 0.35999998, 0.9199999, 0.35999998),
+"attribute_data": PackedByteArray("UAf1PrLJpj4zM7M+ssmmPlAH9T4QPvg7MzOzPhA++DvUQZ0+fPBBPtRBnT6yyaY+oQ7qO3zwQT6hDuo7ssmmPqEO6jvZZBM+oQ7qOxA++DvUQZ0+2WQTPtRBnT4QPvg71EGdPoQPvj7UQZ0+fPABP6EO6juED74+oQ7qO3zwAT9mZiY/wgdfP1h8BT/CB18/ZmYmPwgfPD9YfAU/CB88P9RBnT7CB18/bts2PsIHXz/UQZ0+CB88P27bNj4IHzw/"),
+"format": 34359742503,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
+"material": ExtResource("ext_2"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("61E4vhSuhz/rUTg+61E4PhSuhz/rUTg+61E4vixcDz7rUTg+61E4PixcDz7rUTg+61E4PhSuhz/rUTi+61E4vhSuhz/rUTi+61E4PixcDz7rUTi+61E4vixcDz7rUTi+61E4PhSuhz/rUTg+61E4PhSuhz/rUTi+61E4PixcDz7rUTg+61E4PixcDz7rUTi+61E4vhSuhz/rUTi+61E4vhSuhz/rUTg+61E4vixcDz7rUTi+61E4vixcDz7rUTg+61E4PhSuhz/rUTg+61E4vhSuhz/rUTg+61E4PhSuhz/rUTi+61E4vhSuhz/rUTi+61E4vixcDz7rUTg+61E4PixcDz7rUTg+61E4vixcDz7rUTi+61E4PixcDz7rUTi+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}, {
+"aabb": AABB(-0.19999999, 0.14, -0.19999999, 0.39999998, 0.91999996, 0.39999998),
+"attribute_data": PackedByteArray("4yt+P9lkEz7jK34/ED74O6iDej/ZZBM+qIN6PxA++Dv5im8/hA++PvmKbz988AE/vuJrP4QPvj6+4ms/fPABP77iaz8AAEA/vuJrP0YXHT/5im8/AABAP/mKbz9GFx0/+YpvP3zwQT75im8/ssmmPr7iaz988EE+vuJrP7LJpj6w+Ao+wgdfP6EO6jvCB18/sPgKPggfPD+hDuo7CB88P1AH9T4AAEA/MzOzPgAAQD9QB/U+RhcdPzMzsz5GFx0/+YpvP4QPfj/5im8/yiZbP77iaz+ED34/vuJrP8omWz8WXzE/hA9+PyVJUj+ED34/Fl8xP4wuej8lSVI/jC56P9RBXT9ddFE+1EFdP+miiz0P6mA/XXRRPg/qYD/poos9+YpvPxA++Dv5im8/2WQTPr7iaz8QPvg7vuJrP9lkEz7UQZ0+H3wwP27bNj4ffDA/1EGdPmWTDT9u2zY+ZZMNP7D4Cj4ffDA/oQ7qOx98MD+w+Ao+ZZMNP6EO6jtlkw0/"),
+"format": 34359742503,
+"index_count": 72,
+"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
+"material": SubResource("paint_14da089003"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 48,
+"vertex_data": PackedByteArray("zMxMvnsULj7MzEw+zMxMPnsULj7MzEw+zMxMvilcDz7MzEw+zMxMPilcDz7MzEw+zMxMPnsULj7MzEy+zMxMvnsULj7MzEy+zMxMPilcDz7MzEy+zMxMvilcDz7MzEy+zMxMPnsULj7MzEw+zMxMPnsULj7MzEy+zMxMPilcDz7MzEw+zMxMPilcDz7MzEy+zMxMvnsULj7MzEy+zMxMvnsULj7MzEw+zMxMvilcDz7MzEy+zMxMvilcDz7MzEw+zMxMPnsULj7MzEw+zMxMvnsULj7MzEw+zMxMPnsULj7MzEy+zMxMvnsULj7MzEy+zMxMvilcDz7MzEw+zMxMPilcDz7MzEw+zMxMvilcDz7MzEy+zMxMPilcDz7MzEy+zMxMvhSuhz/MzEw+zMxMPhSuhz/MzEw+zMxMvgrXgz/MzEw+zMxMPgrXgz/MzEw+zMxMPhSuhz/MzEy+zMxMvhSuhz/MzEy+zMxMPgrXgz/MzEy+zMxMvgrXgz/MzEy+zMxMPhSuhz/MzEw+zMxMPhSuhz/MzEy+zMxMPgrXgz/MzEw+zMxMPgrXgz/MzEy+zMxMvhSuhz/MzEy+zMxMvhSuhz/MzEw+zMxMvgrXgz/MzEy+zMxMvgrXgz/MzEw+zMxMPhSuhz/MzEw+zMxMvhSuhz/MzEw+zMxMPhSuhz/MzEy+zMxMvhSuhz/MzEy+zMxMvgrXgz/MzEw+zMxMPgrXgz/MzEw+zMxMvgrXgz/MzEy+zMxMPgrXgz/MzEy+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+}]
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.45999998, 0.14, 0.45999998)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.35999998, 0.91999996, 0.35999998)
+
+[sub_resource type="BoxShape3D" id="box_4"]
+size = Vector3(0.45999998, 0.07, 0.45999998)
+
+[sub_resource type="BoxShape3D" id="box_5"]
+size = Vector3(0.36, 0.7, 0.36)
+
+[node name="InfernoB10PoetPotulicki" type="StaticBody3D" unique_id=351391316]
+
+[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
+mesh = SubResource("box_1")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+shape = SubResource("box_2")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("box_3")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0949999, 0)
+shape = SubResource("box_4")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+shape = SubResource("box_5")
+
+[node name="Poets5" parent="." unique_id=1411867362 instance=ExtResource("ext_3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.13, 0)
+
+[node name="mickiewicz" parent="Poets5" index="0" unique_id=917108131]
+visible = false
+
+[node name="aurelius" parent="Poets5" index="1" unique_id=895482302]
+visible = false
+
+[node name="roman" parent="Poets5" index="2" unique_id=1606569777]
+visible = false
+
+[editable path="Poets5"]
