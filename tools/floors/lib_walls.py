@@ -73,7 +73,12 @@ PROPS["lib_walls_bracket"] = prop([
     b(.16, .3, .004, 0, .12, .004, "#1a1613 r1 a0.45", r=None)], script="lib/walls_bracket")
 PROPS["lib_walls_spy"] = prop([b(.15, .15, .012, 0, 1.545, .006, WORN, r=.02), b(.012, .06, .006, 0, 1.5, .012, WORN), b(.24, .03, .016, 0, 1.435, .008, "#cfc4a8 r0.6", r=.004)], script="lib/walls_spy")
 PROPS["lib_walls_spy_high"] = {**PROPS["lib_walls_spy"], "boxes": [{**x, "at": [x["at"][0], x["at"][1] + .4, x["at"][2]]} for x in PROPS["lib_walls_spy"]["boxes"]]} # Behind the eyes of a portrait on the stairs
-PROPS["lib_walls_step"] = prop([s(.5, .38, .42, 0, 0, 0, "lib_oak_dark", r=.01)])
+q = [hit(.5, .38, .42, 0, 0, 0)] # A library step: two treads between shaped sides
+q += [b(.03, .352, .24, sx * .235, 0, -.09, "lib_oak_dark", r=.008) for sx in (-1, 1)] + [b(.03, .168, .18, sx * .235, 0, .12, "lib_oak_dark", r=.008) for sx in (-1, 1)]
+q += [b(.5, .028, .26, 0, .352, -.08, "lib_oak_dark", r=.012), b(.5, .028, .2, 0, .168, .11, "lib_oak_dark", r=.012)]
+q += [b(.44, .006, .022, 0, .38, .032, BRASS_L, r=.002), b(.44, .006, .022, 0, .196, .192, BRASS_L, r=.002)]
+q += [b(.44, .07, .016, 0, .27, -.2, "lib_oak_dark", r=.004), b(.44, .05, .016, 0, .09, .02, "lib_oak_dark", r=.004)]
+PROPS["lib_walls_step"] = prop(q)
 PROPS["lib_walls_tube"] = prop([b(.2, .34, .025, 0, 1.3, .0125, DARK_L, r=.012), tube([[0, 1.4, .02], [0, 1.4, .07], [0, 1.45, .1]], .018, BRASS_L), run([[0, 1.64, .02], [0, 2.05, .02], [0, 2.4, .02]], .016, BRASS_L),
     lathe([[.0, 0], [.02, 0], [.024, .02], [.05, .05], [.054, .055], [.04, .05], [0, .02]], 0, 1.44, .1, BRASS_L, turn=[28, 0, 0], sides=20), b(.14, .03, .004, 0, 1.345, .027, "#cfc4a8 r0.6")], script="lib/walls_tube")
 
@@ -185,7 +190,10 @@ q += [b(.56, .012, .012, 0, .24, .06 + i * .035 - .04, IRON_L) for i in range(4)
 q += [b(.3, .06, .012, 0, 1.09, .165, OAK_L, r=.004)]
 PROPS["lib_walls_fire"] = prop(q, script="lib/walls_fire")
 q = [b(.36, .04, .02, 0, 0, 0, DARK_L), lathe([[0, 0], [.155, 0], [.165, .012], [.15, .03], [.13, .034], [0, .034]], 0, .17 - .017, .02, WORN, turn=[90, 0, 0], sides=36), lathe([[0, 0], [.13, 0], [.13, .0016], [0, .0016]], 0, .1692, .0383, "#e8dcc0 r0.8 g0.12", turn=[90, 0, 0], sides=36)]
-PROPS["lib_walls_clock"] = prop(q[1:], script="lib/walls_clock")
+q = q[1:] + [lathe([[.129, 0], [.141, 0], [.14, .008], [.135, .012], [.13, .008], [.129, 0]], 0, .164, .042, BRASS_L, turn=[90, 0, 0], sides=36)]
+q += [lathe([[0, 0], [.03, 0], [.036, .012], [.018, .022], [.026, .034], [.012, .05], [0, .056]], 0, .333, .02, BRASS_L, sides=16)]
+q += [lathe([[0, 0], [.022, 0], [.012, .014], [.018, .024], [0, .036]], 0, -.03, .02, BRASS_L, turn=[0, 0, 0], sides=16), tube([[-.09, .03, .012], [-.05, -.004, .012], [0, .006, .012], [.05, -.004, .012], [.09, .03, .012]], .008, BRASS_L)]
+PROPS["lib_walls_clock"] = prop(q, script="lib/walls_clock")
 q = [b(1.28, .06, .16, 0, .86, .06, OAK_L, r=.012), b(1.3, .1, .14, 0, 1.91, .07, OAK_L, r=.014)] + [b(.05, 1.02, .12, sx * .57, .91, .06, OAK_L, r=.01) for sx in (-1, 1)] # The window that can't be one
 q += [b(1.1, 1.0, .01, 0, .92, .008, "#e8dcc0 r0.9 g0.35")]
 q += [tube([[-.84, 2.02, .15], [.84, 2.02, .15]], .012, BRASS_L)] + [sph(.04, .04, .04, sx * .85, 2.0, .15, BRASS_L, 12) for sx in (-1, 1)]

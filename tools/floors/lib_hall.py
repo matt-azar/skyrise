@@ -169,7 +169,10 @@ BAG["lib_hall_night"] = prop(script="lib/hall_night")
 # Left things
 BAG["lib_hall_spectacles"] = prop([hit(0.14, 0.03, 0.12, 0, 0, 0)], models=[model("round_spectacles", 0, 0, 0)])
 BAG["lib_hall_glove"] = prop([hit(0.1, 0.02, 0.2, 0, 0, 0)], models=[model("basement_glove_kid", 0, 0, 0)])
-BAG["lib_hall_rest"] = prop([b(0.34, 0.012, 0.22, 0, 0, 0, "lib_oak_loose"), b(0.34, 0.012, 0.26, 0, 0.07, -0.02, "lib_oak_loose", turn=[38, 0, 0]), b(0.34, 0.03, 0.014, 0, 0.012, 0.096, "lib_oak_loose"), b(0.3, 0.12, 0.012, 0, 0.01, -0.09, "lib_oak_dark_loose")], script="lib/hall_rest")
+BAG["lib_hall_rest"] = prop([b(0.34, 0.012, 0.22, 0, 0, 0, "lib_oak_loose"), b(0.34, 0.012, 0.26, 0, 0.07, -0.02, "lib_oak_loose", turn=[38, 0, 0]), b(0.34, 0.03, 0.014, 0, 0.012, 0.096, "lib_oak_loose"), b(0.3, 0.12, 0.012, 0, 0.01, -0.09, "lib_oak_dark_loose")]
+    + [b(0.016, 0.044, 0.23, sx * 0.176, 0, 0, "lib_oak_dark_loose", r=0.006) for sx in (-1, 1)]
+    + [b(0.016, 0.022, 0.12, sx * 0.176, 0.04, -0.045, "lib_oak_dark_loose", r=0.006) for sx in (-1, 1)]
+    + [b(0.32, 0.006, 0.006, 0, 0.042, 0.096, "lib_iron_loose", r=0.002)], script="lib/hall_rest")
 BAG["lib_hall_stool"] = prop([hit(0.34, 0.3, 0.34, 0, 0, 0), cyl(0.36, 0.03, 0, 0.27, 0, "lib_oak_loose"), cyl(0.3, 0.02, 0, 0.3, 0, "lib_leather_loose")] + [b(0.03, 0.28, 0.03, x * 0.12, 0, z * 0.12, "lib_iron_loose") for x in (-1, 1) for z in (-1, 1)])
 
 
@@ -216,7 +219,10 @@ def chandelier():
 
 
 BAG["lib_hall_chandelier"] = prop(chandelier(), script="lib/hall_chandelier")
-BAG["lib_hall_switch"] = prop([b(0.16, 0.24, 0.015, 0, -0.12, 0.0075, BRASS)], script="lib/hall_switch")
+q = [b(0.16, 0.24, 0.015, 0, -0.12, 0.0075, BRASS, r=0.004), b(0.136, 0.216, 0.004, 0, -0.108, 0.016, BRASS, r=0.0015)]
+q += [lathe([[0.019, 0], [0.028, 0], [0.026, 0.006], [0.021, 0.008], [0.019, 0.004], [0.019, 0]], 0, y - 0.004, 0.02, BRASS, turn=[90, 0, 0], sides=20) for y in (0.045, -0.045)]
+q += [lathe([[0, 0], [0.006, 0], [0.005, 0.003], [0, 0.004]], sx * 0.058, sy * 0.098 - 0.002, 0.019, BRASS, turn=[90, 0, 0], sides=10) for sx in (-1, 1) for sy in (-1, 1)]
+BAG["lib_hall_switch"] = prop(q, script="lib/hall_switch")
 
 # The clock on the gallery's edge. Its face looks south, and its works north.
 def clock():

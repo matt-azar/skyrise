@@ -29,7 +29,12 @@ def thing(title, size, boxes, **k): return {"title": title, "size": size, "boxes
 def says(text, height, at, color="#20262a", font="sign", turn=None):
     return {"text": text, "height": height, "at": at, "color": color.replace("#", ""), "font": font, **({"turn": turn} if turn else {})}
 def save(name, data): (REPO / "data/security").mkdir(exist_ok=True); (REPO / f"data/security/{name}.json").write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n")
-def legs(w, d, h, mat=IRON, t=.04): return [b(t, h, t, x * (w / 2 - t), 0, z * (d / 2 - t), mat) for x in (-1, 1) for z in (-1, 1)]
+def legs(w, d, h, mat=IRON, t=.04): # Round legs on pads, tied by a rail under the top
+    q = [p for x in (-1, 1) for z in (-1, 1) for p in (cyl(t, h - .012, x * (w / 2 - t), .012, z * (d / 2 - t), mat), cyl(t * 1.35, .012, x * (w / 2 - t), 0, z * (d / 2 - t), BLACK), cyl(t * 1.3, .02, x * (w / 2 - t), h - .02, z * (d / 2 - t), mat))]
+    q += [b(w - 3 * t, .05, t * .45, 0, h - .065, z * (d / 2 - t), mat, .004) for z in (-1, 1)] + [b(t * .45, .05, d - 3 * t, x * (w / 2 - t), h - .065, 0, mat, .004) for x in (-1, 1)]
+    if h > .6:
+        q += [tube([[x * (w / 2 - t), 0, -(d / 2 - t)], [x * (w / 2 - t), 0, d / 2 - t]], t * .25, mat, 0, .13, 0) for x in (-1, 1)] + [tube([[-(w / 2 - t), 0, 0], [w / 2 - t, 0, 0]], t * .25, mat, 0, .13, 0)]
+    return q
 
 
 # Seven bags and a hat box ------------------------------------------------------
@@ -139,7 +144,9 @@ store = [*[s(2.3, .025, .46, 0, y, 0, STEEL) for y in (.12, .72, 1.32, 1.92)], *
     *[q for w, h, d, x, y, z, m, t in ((.5, .34, .36, -.8, .12, 0, "#b08a58 r0.9", 0), (.42, .28, .34, -.2, .12, .02, "#a07a48 r0.9", 4), (.6, .4, .38, .6, .12, 0, "#b08a58 r0.9", -2), (.44, .3, .18, -.82, .72, 0, "#6a2a24 r0.6", 0), (.46, .32, .17, -.3, .72, .04, "#4a5a54 r0.6", 5),
         (.4, .24, .3, .25, .72, 0, "#c9b384 r0.9", 0), (.38, .36, .36, .82, .72, 0, "#a07a48 r0.9", 7), (.5, .3, .34, -.7, 1.32, 0, "#a07a48 r0.9", -3), (.34, .22, .3, -.1, 1.32, .02, "#b08a58 r0.9", 0), (.34, .2, .28, -.1, 1.54, .02, "#c9b384 r0.9", 8), (.52, .34, .36, .66, 1.32, 0, "#b08a58 r0.9", 0), (.5, .2, .34, -.6, 1.92, 0, "#c9b384 r0.9", 2), (.44, .26, .34, .3, 1.92, 0, "#a07a48 r0.9", -4)) for q in ({"#6a2a24": file_box, "#4a5a54": file_box}.get(m[:7], carton)(w, h, d, x, y + .0255, z, t, {"#6a2a24": "rust", "#4a5a54": "gray"}.get(m[:7])))],
     ]
-box_ = [b(.3, .34, .16, 0, -.17, .08, "#a8482a r0.35", .015), b(.2, .015, .004, 0, .07, .162, BLACK), b(.22, .07, .003, 0, -.06, .161, CREAM)]
+box_ = [b(.3, .34, .16, 0, -.17, .08, "#a8482a r0.35", .015), b(.2, .015, .004, 0, .07, .162, BLACK), b(.22, .07, .003, 0, -.06, .161, CREAM),
+    b(.32, .025, .18, 0, .17, .086, "#8a3a22 r0.35", .01), b(.23, .012, .02, 0, .09, .168, "#d9b25a r0.3 m0.8", .004), cyl(.024, .008, 0, -.132, .163, "#d9b25a r0.3 m0.8", turn=flat), b(.004, .012, .002, 0, -.126, .168, BLACK),
+    *[cyl(.012, .006, x, y, .161, "chrome", turn=flat) for x in (-.125, .125) for y in (-.155, .14)]]
 ash = [cyl(.28, .02, 0, 0, 0, IRON), cyl(.04, .6, 0, .02, 0, STEEL), lathe([[0, 0], [.05, 0], [.12, .05], [.13, .06], [.11, .055], [0, .03]], 0, .6, 0, STEEL), hit(.2, .65, .2, 0, 0, 0)]
 # The painted line and the numbers on it, in the room's own coordinates.
 def stripe(x0, z0, x1, z1): return b(abs(x1 - x0) + .1, .004, abs(z1 - z0) + .1, (x0 + x1) / 2, .001, (z0 + z1) / 2, AMBER)

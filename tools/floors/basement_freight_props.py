@@ -4,7 +4,7 @@ import math, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from basement_kit import *
-from made_things import carton, parcel, stored
+from made_things import carton, fixed, parcel, stored
 
 SHELF, GREEN, DARK = "#707b69 r0.55 m0.2", "#5f6d5c r0.5 m0.2", "#2b2f2d r0.6 m0.3"
 CREAM, ORANGE, WOODY = "#cfc6a6 r0.7", "#c2862a r0.5 m0.1", "#8a6238 r0.7"
@@ -164,14 +164,29 @@ def stool():
 
 def bench():
     p = [b(1.8, 0.04, 0.1, 0, 0.43, -0.16 + i * 0.12, OAK) for i in range(4)] + [b(1.8, 0.1, 0.03, 0, 0.62 + i * 0.14, -0.23 - i * 0.02, OAK) for i in range(2)]
-    p += [b(0.05, 0.43, 0.42, x, 0, 0, GREEN) for x in (-0.75, 0.75)] + [b(0.05, 0.46, 0.04, x, 0.4, -0.24, GREEN, turn=[-6, 0, 0]) for x in (-0.75, 0.75)]
+    for x in (-0.75, 0.75): # Cast iron ends: splayed legs on feet, a seat bearer and the back's upright
+        p += [tube([[x, 0.02, 0.2], [x, 0.2, 0.14], [x, 0.42, 0.16]], 0.022, GREEN), tube([[x, 0.02, -0.25], [x, 0.22, -0.17], [x, 0.43, -0.19], [x, 0.66, -0.235], [x, 0.84, -0.275]], 0.022, GREEN),
+              b(0.04, 0.035, 0.42, x, 0.395, -0.01, GREEN, r=0.01), tube([[x, 0.19, -0.18], [x, 0.17, 0.0], [x, 0.19, 0.15]], 0.012, GREEN), cyl(0.07, 0.018, x, 0, 0.2, GREEN), cyl(0.07, 0.018, x, 0, -0.25, GREEN)]
+    p += [tube([[-0.75, 0.19, -0.02], [0.75, 0.19, -0.02]], 0.012, GREEN)]
     return prop(p + [hit(1.8, 0.47, 0.46, 0, 0, 0)], merge=True, seats=[{"at": [x, 0.47, 0], "size": [0.8, 0.9, 0.5]} for x in (-0.45, 0.45)])
 
 
 def lunch_table():
-    p = [b(1.6, 0.035, 0.8, 0, 0.72, 0, "#b9b08e r0.4"), b(1.61, 0.03, 0.81, 0, 0.7, 0, CHROME)] + [tube([[x * 0.9, 0, z * 1.05], [x, 0.7, z]], 0.02, CHROME) for x in (-0.7, 0.7) for z in (-0.32, 0.32)]
+    p = [b(1.6, 0.035, 0.8, 0, 0.72, 0, "#b9b08e r0.4"), b(1.61, 0.03, 0.81, 0, 0.7, 0, CHROME)] + [tube([[x * 0.9, 0.014, z * 1.05], [x, 0.7, z]], 0.02, CHROME) for x in (-0.7, 0.7) for z in (-0.32, 0.32)]
+    p += [cyl(0.05, 0.018, x * 0.9, 0, z * 1.05, BLACK) for x in (-0.7, 0.7) for z in (-0.32, 0.32)]
+    p += [b(1.44, 0.05, 0.02, 0, 0.65, z, CHROME, r=0.006) for z in (-0.33, 0.33)] + [tube([[x * 0.93, 0.22, -0.33], [x * 0.93, 0.22, 0.33]], 0.014, CHROME) for x in (-0.7, 0.7)] + [tube([[-0.65, 0.22, 0], [0.65, 0.22, 0]], 0.014, CHROME)]
     p += [cyl(0.09, 0.02, 0.3, 0.755, 0.1, "#8f9a92 r0.3"), cyl(0.012, 0.05, 0.31, 0.765, 0.1, "#e8e0d0 r0.8", turn=[0, 0, 80]), b(0.24, 0.004, 0.32, -0.35, 0.756, -0.05, "#ddd5c0 r0.95", turn=[0, 14, 0])]
     return prop(p + [hit(1.6, 0.75, 0.8, 0, 0, 0)], merge=True)
+
+
+def tube_frame(w, d, h, mat): # Round legs on rubber feet, a rail under the top and stretchers
+    q = []
+    for x in (-w/2, w/2):
+        for z in (-d/2, d/2):
+            q += [cyl(.036, h - .02, x, .02, z, mat), cyl(.048, .02, x, 0, z, BLACK), cyl(.052, .016, x, h - .016, z, mat)]
+        q += [b(.018, .05, d - .04, x, h - .06, 0, mat, r=.005), tube([[x, .16, -d/2], [x, .16, d/2]], .011, mat)]
+    q += [b(w - .04, .05, .018, 0, h - .06, z, mat, r=.005) for z in (-d/2, d/2)] + [tube([[-w/2, .16, 0], [w/2, .16, 0]], .011, mat)]
+    return q
 
 
 def lockers():
@@ -184,8 +199,8 @@ def locker_vents():
     return prop([b(0.2, 0.008, 0.004, 0, 1.5 + i * 0.03, 0.262, "#2a322a r0.8") for i in range(5)], merge=True)
 
 
-def tank(color):
-    return prop([cyl(0.57, 0.88, 0, 0, 0, color, solid=True)] + [cyl(0.585, 0.025, 0, y, 0, color) for y in (0, 0.29, 0.58, 0.86)], merge=True)
+def tank(name):
+    return prop([hit(0.57, 0.88, 0.57, 0, 0, 0), *fixed(name, 0, 0, 0)], merge=True)
 
 
 def carton_stack(seed):
@@ -377,10 +392,7 @@ def fire_point():
 
 
 def cage_drum_fan():
-    p = [lathe([[0.42, 0], [0.45, 0.02], [0.45, 0.22], [0.42, 0.24]], 0, 0.45, 0.02, GREEN, turn=[90, 0, 0]), cyl(0.12, 0.1, 0, 0.4, 0.12, DARK, turn=[90, 0, 0])]
-    p += [b(0.36, 0.14, 0.012, math.cos(a) * 0.2, 0.45 - 0.07 + math.sin(a) * 0.2, 0.12, DARK, turn=[18, 0, math.degrees(a)]) for a in (0, math.tau / 3, 2 * math.tau / 3)]
-    p += [b(0.86, 0.008, 0.008, 0, 0.12 + i * 0.11, 0.26, DARK) for i in range(7)]
-    return prop(p, merge=True)
+    return prop(fixed("fan", 0, 0, 0), merge=True)
 
 
 def crate_pile():
@@ -402,7 +414,7 @@ def props():
         "freight_forklift": forklift(), "freight_mail_cart": mail_cart(),
         "freight_hand_truck": prop([], [model("hand_truck", 0, 0, 0, 180)], S + "cart"),
         "freight_desk": desk(), "freight_chair": chair(), "freight_stool": stool(), "freight_bench": bench(), "freight_lunch_table": lunch_table(),
-        "freight_locker": lockers(), "freight_drum_blue": tank("#35566a r0.45 m0.2"), "freight_drum_red": tank("#7c3a2c r0.45 m0.2"),
+        "freight_locker": lockers(), "freight_drum_blue": tank("drum_blue"), "freight_drum_red": tank("drum_red"),
         "freight_cartons_a": carton_stack(4), "freight_cartons_b": carton_stack(9), "freight_crate_pile": crate_pile(), "freight_pipes": pipes(),
         "freight_counter": window_counter(), "freight_parcel_scale": bench_scale(), "freight_franker": franker(), "freight_stamps": prop([b(.62, .03, .34, 0, 0, 0, OAK, r=.01)], script=S + "stamps"),
         "freight_packing": packing_table(), "freight_tube_low": tube_station(3.0), "freight_tube_mid": tube_station(4.4), "freight_tube_tall": tube_station(5.0), "freight_tube_glass": tube_glass(),
@@ -431,7 +443,7 @@ def props():
         "freight_coats": coat_rail(), "freight_bicycle": bicycle(), "freight_canoe": canoe(), "freight_truck_side": truck_side(), "freight_fire_point": fire_point(), "freight_fan": cage_drum_fan(),
         "freight_spot": hazard(1.5, 1.5), "freight_keep_clear": hazard(5.0, 3.8), "freight_bay_lines": hazard(2.2, 3.8),
         "freight_urn_table": prop([b(1.5, .04, .55, 0, .86, 0, OAK), b(1.46, .82, .5, 0, .04, 0, GREEN), *[b(.7, .7, .012, x, .1, .256, "#69776a r0.5 m0.2") for x in (-.36, .36)], b(.3, .1, .22, .5, .9, 0, "#d8d0bc r0.4"), hit(1.5, .9, .55, 0, 0, 0)], script=S + "urn_table", merge=True),
-        "freight_end_table": prop([b(.62, .03, 1.2, 0, .75, 0, SHELF), *[b(.04, .75, .04, x, 0, z, SHELF) for x in (-.28, .28) for z in (-.56, .56)], lathe([[.07, 0], [.075, .015], [.015, .03], [.012, .34], [0, .34]], .05, .78, -.35, BRASS), lathe([[.13, 0], [.05, .13], [.045, .13], [.125, 0]], .05, 1.08, -.35, "#2f5a44 r0.4"), b(.06, .02, .06, .05, 1.1, -.35, "#ffe0a8 r0.4 g1.5"), hit(.62, .78, 1.2, 0, 0, 0)], merge=True),
+        "freight_end_table": prop([b(.62, .03, 1.2, 0, .75, 0, SHELF, r=.008), *tube_frame(.56, 1.12, .75, SHELF), lathe([[.07, 0], [.075, .015], [.015, .03], [.012, .34], [0, .34]], .05, .78, -.35, BRASS), lathe([[.13, 0], [.05, .13], [.045, .13], [.125, 0]], .05, 1.08, -.35, "#2f5a44 r0.4"), b(.06, .02, .06, .05, 1.1, -.35, "#ffe0a8 r0.4 g1.5"), hit(.62, .78, 1.2, 0, 0, 0)], merge=True),
         "freight_tube_run": prop([cyl(.13, 6.0, 0, -3.0, 0, BRASS, turn=[0, 0, 90]), *[b(.03, .3, .16, x, -.02, 0, DARK) for x in (-2.6, .4)]], merge=True),
         "freight_moving_blankets": prop([hit(.9, .5, .6, 0, 0, 0)], [thing("blanket_" + ["gray", "rust", "olive"][i % 3], 0, i * .1, 0, yaw=i * 3 - 4 + 180 * (i % 2)) for i in range(5)], merge=True),
         "freight_floor_lamp": prop([cyl(.28, .03, 0, 0, 0, BRASS), cyl(.02, 1.4, 0, .03, 0, BRASS), lathe([[.22, 0], [.14, .24], [.135, .24], [.21, 0]], 0, 1.3, 0, "#e0c890 r0.9 g0.7", sides=18)], merge=True),

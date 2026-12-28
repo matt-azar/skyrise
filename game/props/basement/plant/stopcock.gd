@@ -17,15 +17,9 @@ var _turning := false
 func _ready() -> void:
 	remember()
 	_wheel = pivot(at)
-	var made := BowlingAssembly.new()
-	var ring := PackedVector3Array()
-	for i: int in 21:
-		ring.append(Vector3(cos(TAU * i / 20.0), sin(TAU * i / 20.0), 0) * size / 2.0)
-	made.tube(ring, 0.016, "#7a1d14 r0.4", 6)
-	for i: int in 3:
-		made.box(Vector3(size, 0.022, 0.018), Vector3.ZERO, "#7a1d14 r0.4", Vector3(0, 0, i * 60))
-	made.cylinder(0.05, 0.05, Vector3.ZERO, PlantKit.BRASS, Vector3(90, 0, 0))
-	part(made.build(), Vector3.ZERO, _wheel).visibility_range_end = 40.0
+	var turned := part(PlantKit.works("handwheel"), Vector3.ZERO, _wheel)
+	turned.scale = Vector3.ONE * size
+	turned.visibility_range_end = 40.0
 	_hum = loop("loop_plant_pipe", at, -22.0, 9.0)
 	_steam = PlantKit.steam(self, at + Vector3(0, size * 0.3, -0.2), Vector3(0.4, 1, 0.3), 16, 1.6)
 	_steam.emitting = false

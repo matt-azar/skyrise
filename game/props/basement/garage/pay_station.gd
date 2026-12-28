@@ -22,6 +22,21 @@ func _ready() -> void:
 	box(Vector3(0.006, 0.05, 0.02), Vector3(0.16, 1.01, 0.216), "#0b0b0b r0.8")
 	words("QUARTERS", 0.026, Vector3(0.16, 1.085, 0.213), Color("f2e6c6"), "sign")
 	box(Vector3(0.3, 0.16, 0.03), Vector3(0.12, 0.6, 0.2), "#0b0b0b r0.7")
+	rounded(Vector3(0.78, 0.07, 0.52), 0.025, Vector3(0, 1.645, 0.03), "#7d3320 r0.45")
+	for x: float in [-0.335, 0.335]:
+		rounded(Vector3(0.03, 1.52, 0.03), 0.012, Vector3(x, 0.82, 0.2), "chrome")
+	for frame: Array in [[0.62, 0.22, 1.44], [0.54, 0.19, 1.2]]:
+		for side: int in [-1, 1]:
+			box(Vector3(frame[0], 0.012, 0.016), Vector3(0, frame[2] + side * frame[1] * 0.5, 0.218), "chrome")
+			box(Vector3(0.012, frame[1], 0.016), Vector3(side * frame[0] * 0.5, frame[2], 0.218), "chrome")
+	rounded(Vector3(0.19, 0.04, 0.012), 0.006, Vector3(-0.15, 1.0, 0.212), "chrome")
+	box(Vector3(0.15, 0.012, 0.01), Vector3(-0.15, 1.0, 0.218), "#0b0b0b r0.8")
+	rounded(Vector3(0.34, 0.03, 0.07), 0.01, Vector3(0.12, 0.525, 0.235), "chrome")
+	rounded(Vector3(0.34, 0.035, 0.035), 0.012, Vector3(0.12, 0.69, 0.22), "chrome")
+	cylinder(0.022, 0.014, Vector3(-0.22, 0.6, 0.212), "chrome").rotation.x = PI / 2.0
+	box(Vector3(0.004, 0.022, 0.006), Vector3(-0.22, 0.6, 0.22), "#0b0b0b r0.8")
+	for i: int in 5:
+		box(Vector3(0.36, 0.012, 0.008), Vector3(0, 0.22 + i * 0.035, 0.212), "#3a1a10 r0.8")
 	Blocks.add_shape(self, "Body", Vector3(0.72, 1.62, 0.42), Vector3(0, 0.81, 0))
 	handle("Put the ticket in", Vector3(0.6, 0.6, 0.12), Vector3(0, 1.1, 0.23), _on_used)
 	Blocks.light_from_probes(self)

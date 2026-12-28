@@ -23,8 +23,9 @@ CORK=[b(2.62,1.12,.02,0,.99,.012,"walnut",.008),b(2.5,1.0,.014,0,1.05,.024,"#7d6
 LINE=[tube([[-1.0,1.965,0],[-.5,1.93,0],[0,1.92,0],[.5,1.93,0],[1.0,1.965,0]],.0025,"#d8d2c0 r0.9"),*[p for x in (-1,1) for p in (cyl(.03,1.98,x,.02,0,"security_iron"),cyl(.3,.02,x,0,0,"security_iron"))],hit(.12,2,.12,-1,0,0),hit(.12,2,.12,1,0,0)]
 PRINTER=[s(.56,.44,.46,0,0,0,STEEL,.02),b(.5,.02,.4,0,.44,0,"#26312e r0.5",.006),b(.34,.03,.012,0,.29,.231,"#070a0a r0.8"),b(.3,.012,.2,0,.272,.33,"#26312e r0.5",.004),b(.16,.05,.004,-.14,.37,.231,"#0b2a1c r0.3 g0.6"),
   *[b(.012,.1,.004,.06+.03*i,.12,.231,"#101514 r0.8") for i in range(6)]]
-TABLE=[s(1.5,.04,.66,0,.72,0,"walnut",.008),*[b(.05,.72,.05,x,0,z,"security_iron") for x in (-.7,.7) for z in (-.28,.28)],b(1.4,.03,.5,0,.2,0,"security_iron")]
-LIGHTBOX=[s(.62,.09,.44,0,0,0,STEEL,.01),b(.54,.006,.36,0,.09,0,"#fff4dc r0.4 g1.1"),*[b(.035,.002,.3,-.18+.06*i,.0965,0,"#2a1f18 r0.3") for i in range(4)],cyl(.06,.045,.17,.097,.06,BR)]
+from room_intake import legs
+TABLE=[s(1.5,.04,.66,0,.72,0,"walnut",.008),*legs(1.44,.6,.72,"security_iron"),b(1.52,.016,.68,0,.732,0,STEEL,.006),b(1.4,.03,.5,0,.2,0,"security_iron")]
+LIGHTBOX=[s(.62,.09,.44,0,0,0,STEEL,.01),b(.54,.006,.36,0,.09,0,"#fff4dc r0.4 g1.1"),*[b(.035,.002,.3,-.18+.06*i,.0965,0,"#2a1f18 r0.3") for i in range(4)],cyl(.06,.045,.17,.097,.06,BR),b(.03,.02,.008,.26,.035,.221,"#a8482a r0.35",.003),b(.6,.008,.012,0,.082,.214,"chrome",.003),b(.6,.008,.012,0,.082,-.214,"chrome",.003),tube([[.2,.04,-.22],[.22,.02,-.3],[.34,.008,-.32]],.005,"#15120f r0.4")]
 PROPS={"sec_eye_desk":prop(DESK,script=E+"desk"),"sec_eye_switches":prop(BOARD,script=E+"switches"),"sec_eye_microphone":prop(MIC,script=E+"microphone"),
  "sec_eye_cork":prop(CORK,script=E+"pinboard"),"sec_eye_line":prop(LINE,script=E+"drying_line"),"sec_eye_printer":prop(PRINTER,script=E+"printer"),
  "sec_eye_table":prop(TABLE),"sec_eye_lightbox":prop(LIGHTBOX)}

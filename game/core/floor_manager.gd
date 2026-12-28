@@ -512,6 +512,7 @@ func _add(piece: Piece) -> void:
 	_step_began = Time.get_ticks_usec()
 	piece.parent.add_child(piece.node)
 	piece.node.owner = piece.owner
+	Fittings.dress(piece.node)
 	while _waiting > 0:
 		await _frame
 	if piece.node is ReflectionProbe:

@@ -22,6 +22,13 @@ func _ready() -> void:
 		var cup: Array[Vector2] = [Vector2(0, 0.04), Vector2(0.022, 0.04), Vector2(0.02, 0.048), Vector2(0.006, 0.058), Vector2(0.006, 0.078),
 				Vector2(0.016, 0.088), Vector2(0.032, 0.112), Vector2(0.038, 0.155), Vector2(0.035, 0.155), Vector2(0.029, 0.114), Vector2(0, 0.094)]
 		lathe(cup, Vector3.ZERO, "#c99d50 r0.26 m0.75", _lifted)
+		var gold := Blocks.material("#c99d50 r0.26 m0.75")
+		for side: float in [-1.0, 1.0]: # A handle on each side.
+			var bend := PackedVector3Array([Vector3(side * 0.033, 0.145, 0), Vector3(side * 0.052, 0.146, 0), Vector3(side * 0.057, 0.128, 0),
+					Vector3(side * 0.045, 0.107, 0), Vector3(side * 0.024, 0.097, 0)])
+			part(Shapes.tube(Shapes.bent(bend), 0.0032, gold, 8), Vector3.ZERO, _lifted)
+		var knop: Array[Vector2] = [Vector2(0, 0.062), Vector2(0.008, 0.063), Vector2(0.011, 0.068), Vector2(0.008, 0.073), Vector2(0, 0.074)]
+		lathe(knop, Vector3.ZERO, "#c99d50 r0.26 m0.75", _lifted)
 		if not engraving.is_empty():
 			words(engraving, 0.0075, Vector3(0, 0.02, 0.0365), Color("#1d140a"), "bold", _lifted).visibility_range_end = 2.5
 	else:

@@ -452,8 +452,9 @@ orders = [
 file = R / "data/props/freight.json"
 text = json.loads(file.read_text())
 text["props"].update({
-    "freight_sort_stand": prop([s(.5, .9, .4, 0, 0, 0, kit.GREEN), b(.54, .03, .44, 0, .9, 0, kit.OAK)]),
-    "freight_umbrella_stand": prop([lathe([[.15, 0], [.17, .02], [.17, .55], [.155, .55], [.15, .06], [0, .06]], 0, 0, 0, kit.BRASS)] + [hit(.34, .6, .34, 0, 0, 0)], [thing("umbrella_" + ["black", "red", "green"][i % 3], .07 * (i % 3 - 1), .52, .06 * (i // 3 - .5), turn=[6 * (i // 3 * 2 - 1), i * 70, 90 + 5 * (i % 3 - 1)]) for i in range(5)], merge=True),
+    "freight_sort_stand": prop([hit(.5, .9, .4, 0, 0, 0), b(.5, .84, .4, 0, .06, 0, kit.GREEN, r=.008), b(.46, .06, .36, 0, 0, 0, kit.DARK), b(.54, .03, .44, 0, .9, 0, kit.OAK, r=.008), b(.56, .012, .46, 0, .908, 0, kit.DARK, r=.004), b(.53, .004, .43, 0, .9282, 0, kit.OAK),
+        b(.42, .2, .014, 0, .64, .204, kit.GREEN, r=.004), b(.12, .022, .018, 0, .755, .218, kit.DARK, r=.006), b(.42, .5, .012, 0, .1, .203, kit.GREEN, r=.004), b(.34, .42, .008, 0, .14, .21, kit.GREEN, r=.003), b(.016, .1, .018, .17, .42, .22, kit.DARK, r=.006)], merge=True),
+    "freight_umbrella_stand": prop([lathe([[.15, 0], [.17, .02], [.17, .55], [.155, .55], [.15, .06], [0, .06]], 0, 0, 0, kit.BRASS)] + [hit(.34, .6, .34, 0, 0, 0)] + [lathe([[.168, 0], [.186, .006], [.186, .022], [.168, .028], [.168, 0]], 0, y, 0, kit.BRASS) for y in (0, .14, .522)], [thing("umbrella_" + ["black", "red", "green"][i % 3], .07 * (i % 3 - 1), .52, .06 * (i // 3 - .5), turn=[6 * (i // 3 * 2 - 1), i * 70, 90 + 5 * (i % 3 - 1)]) for i in range(5)], merge=True),
     "freight_oversize_mirror": prop([b(.98, 1.5, .03, 0, .55, .0, "#7a5a34 r0.5 m0.3"), b(.84, 1.36, .035, 0, .62, .0, "#aab4b2 r0.04 m1")]),
     "freight_oversize_bust": prop([hit(.45, 1.3, .45, 0, 0, 0), b(.4, .9, .4, 0, 0, 0, "#d8cfb8 r0.8"), b(.46, .05, .46, 0, .9, 0, "#d8cfb8 r0.8")], [model("marble_bust_01", 0, .97, 0)]),
     "freight_suitcases": prop([hit(.8, .74, .5, 0, 0, 0)], [thing("trunk_brown", scale=.95), thing("suitcase_blue", .03, .52, .19, turn=[-90, 9, 0], scale=1.05), thing("suitcase_tan", -.02, .7, .17, turn=[-90, -12, 0])], merge=True),
@@ -461,7 +462,9 @@ text["props"].update({
     "freight_step_ladder": prop([tube([[x, 0, .3], [x, 1.5, -.05]], .02, kit.OAK) for x in (-.24, .24)] + [tube([[x, 0, -.45], [x, 1.5, -.08]], .018, kit.OAK) for x in (-.22, .22)] + [b(.48, .025, .12, 0, .27 * i, .3 - .063 * i, kit.OAK) for i in range(1, 6)] + [hit(.5, 1.4, .6, 0, 0, 0)], merge=True),
     "freight_mezz_post": prop([s(.16, 3.65, .16, 0, 0, 0, kit.GREEN), b(.3, .02, .3, 0, 0, 0, kit.DARK), *[b(.17, .15, .17, 0, .02 + i * .3, 0, kit.ORANGE) for i in range(4)]], merge=True),
     "freight_mezz_beam": prop([b(13.8, .16, .14, 0, 3.46, 0, kit.GREEN)]),
-    "freight_drum_side": prop([cyl(.5, .6, 0, 0, 0, kit.OAK, solid=True)]),
+    "freight_drum_side": prop([hit(.5, .6, .5, 0, 0, 0), # A cable reel stood on end, used as a table
+        cyl(.5, .032, 0, 0, 0, kit.OAK), cyl(.5, .032, 0, .568, 0, kit.OAK), cyl(.26, .536, 0, .032, 0, "#6d5534 r0.9"), *[cyl(.285, .014, 0, y, 0, "#8a7a58 r0.95") for y in (.1 + .03 * i for i in range(13))],
+        *[cyl(.03, .008, .19 * math.cos(math.tau * i / 6), .6, .19 * math.sin(math.tau * i / 6), kit.DARK) for i in range(6)], cyl(.09, .006, 0, .6, 0, kit.DARK)], merge=True),
     "freight_holiday_tree": prop([hit(1.0, 2.0, 1.0, 0, 0, 0)], [thing("tree", scale=1.18)], merge=True),
 })
 wprops("freight", text["props"], apart=True)

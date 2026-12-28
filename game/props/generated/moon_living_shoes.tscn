@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 76f5cee5f6a943c648497af0d5f7ee7f as dd7f4f0be4149408b559ae94f5c9e791
+; built from a94772d82892c1991749c7a5d130adec as dd7f4f0be4149408b559ae94f5c9e791
 
 [ext_resource type="PackedScene" path="res://art/models/basement_shoes_brown/basement_shoes_brown.gltf" id="ext_1"]
 

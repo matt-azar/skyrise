@@ -16,6 +16,10 @@ func _ready() -> void:
 	var tilt := pivot(Vector3.ZERO)
 	tilt.rotation.x = -0.95
 	box(Vector3(PAGE * 2 + 0.02, PAGE + 0.02, 0.006), Vector3(0, 0, -0.006), "#3f6555 r0.6", tilt)
+	for side: float in [-1.0, 1.0]: # The leaves under each open page.
+		box(Vector3(PAGE - 0.002, PAGE - 0.002, 0.0046), Vector3(side * PAGE / 2.0, 0, -0.0026), "#e9e3d2 r0.9", tilt)
+	cylinder(0.006, PAGE + 0.022, Vector3(0, 0, -0.008), "#325246 r0.55", tilt)
+	_stand()
 	_left = part(null, Vector3(-PAGE / 2.0, 0, 0.001), tilt)
 	_right = part(null, Vector3(PAGE / 2.0, 0, 0.001), tilt)
 	_turning = pivot(Vector3(0, 0, 0.002), tilt)
@@ -30,6 +34,18 @@ func _ready() -> void:
 		elif event.is_action_pressed(&"left"):
 			turn(-1))
 	_show()
+
+
+## A wooden easel under it, on the table 0.11 below: a ledge for the foot of the book and a leg at each side.
+func _stand() -> void:
+	var wood := Blocks.material("maple")
+	var lean := Vector3(-0.95, 0, 0)
+	var ledge := box(Vector3(PAGE * 2 + 0.05, 0.014, 0.03), Vector3(0, -0.087, 0.107), "maple")
+	ledge.rotation.x = -0.95 + PI / 2.0
+	for x: float in [-0.17, 0.17]:
+		var up := Basis.from_euler(lean)
+		part(Shapes.tube(PackedVector3Array([Vector3(x, -0.103, 0.11), up * Vector3(x, -PAGE / 2.0, -0.02), up * Vector3(x, 0.07, -0.02),
+				Vector3(x, -0.103, -0.09), Vector3(x, -0.103, 0.11)]), 0.007, wood, 8), Vector3.ZERO)
 
 
 func turn(way: int) -> void:

@@ -39,9 +39,8 @@ func _ready() -> void:
 		Blocks.add_shape(_hinge, "LeafShape", size, middle)
 	else:
 		Blocks.add_box(_hinge, "Leaf", size, middle, material)
-	for side: float in ([-1.0, 1.0] if has_handles and model == null else []):
-		Blocks.add_mesh(_hinge, "Handle", Blocks.box_mesh(Vector3(0.13, 0.02, 0.03), "metal"),
-				Vector3(width - 0.12, 1.02, side * 0.05))
+	if model == null:
+		Fittings.furnish_door(_hinge, size, middle, material, has_handles, get_script() == Door)
 	Blocks.light_from_probes(self)
 	if Engine.is_editor_hint():
 		return

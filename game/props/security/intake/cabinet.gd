@@ -42,6 +42,14 @@ func _ready() -> void:
 	else:
 		made.box(door, middle, material, Vector3.ZERO, minf(door.z * 0.3, 0.008))
 	var front := door.z / 2.0
+	if not pane and not vents and label.is_empty() and door.x > 0.4: # A raised field.
+		var inner := Vector2(door.x - 0.12, door.y - 0.12)
+		for up: float in [-1.0, 1.0]:
+			made.box(Vector3(inner.x, 0.028, 0.012), middle + Vector3(0, up * (inner.y / 2.0 - 0.014), front + 0.004), material, Vector3.ZERO, 0.004)
+			made.box(Vector3(0.028, inner.y - 0.056, 0.012), middle + Vector3(up * (inner.x / 2.0 - 0.014), 0, front + 0.004), material, Vector3.ZERO, 0.004)
+		made.box(Vector3(inner.x - 0.12, inner.y - 0.12, 0.008), middle + Vector3(0, 0, front + 0.002), material, Vector3.ZERO, 0.003)
+	for up: float in [-1.0, 1.0]: # Hinges.
+		made.box(Vector3(0.012, minf(door.y * 0.14, 0.07), 0.012), Vector3(0, up * door.y * 0.34, front), "chrome", Vector3.ZERO, 0.005)
 	if vents:
 		for i: int in 5:
 			for up: float in [-1.0, 1.0]:

@@ -224,13 +224,21 @@ def volcano():
         return (c.lerp(Vector(kit._linear("#6d8250")), green)) * shade_
     tint(hill, painted)
     made.append(hill)
-    # Trees of dyed sponge on matchsticks, and a small fence of rocks.
+    # Trees of torn sponge, clumped on forked matchsticks.
     for i, (x, z, s) in enumerate(((.24, .2, 1), (-.25, .13, .85), (.2, -.245, .95), (.265, .155, .7), (-.23, -.23, .9), (-.2, .24, .75))):
-        made.append(lathe([(.0035, 0), (.003, .03)], "#8a6a42 r0.9", (x, .018, z), sides=5))
-        ball_ = lathe([(0, 0), (.02, .006), (.031, .022), (.031, .038), (.02, .054), (0, .06)], "#4f7a3f r0.9", (x, .036, z), (0, i * 50, 0), sides=12, crease=180)
-        rumple(ball_, .02 * s, .016, i)
-        tint(ball_, lambda p, c: c * (.85 + .6 * noise.noise(p * 60)))
-        made.append(ball_)
+        made.append(lathe([(.004, 0), (.0022, .032 * s)], "#8a6a42 r0.9", (x, .018, z), sides=5))
+        heart = Vector((x, .018 + .044 * s, z))
+        for k in range(7):
+            turn = k * 2.4 + i
+            out, up = (0 if k == 0 else .019 * s if k < 5 else .011 * s), (.014 * s if k == 0 else (-.005 + .002 * (k % 3)) * s if k < 5 else .008 * s)
+            middle = heart + Vector((math.cos(turn) * out, up, math.sin(turn) * out))
+            r = (.0135 - .0012 * (k % 3)) * s
+            if 0 < k < 4:
+                made.append(tube([(x, .018 + .022 * s, z), tuple(middle)], .0011, "#8a6a42 r0.9", sides=4))
+            clump = lathe([(0, -r), (r * .75, -r * .65), (r, 0), (r * .75, r * .65), (0, r)], ("#4f7a3f r0.95", "#5d8a42 r0.95", "#426b39 r0.95")[(i + k) % 3], tuple(middle), (0, k * 50, 0), sides=7, crease=180)
+            rumple(clump, r * .4, r * .55, i * 11 + k)
+            tint(clump, lambda p, c: c * (.85 + .7 * noise.noise(p * 190)))
+            made.append(clump)
     # Vinegar in a bottle and a box of soda.
     made += [lathe([(0, .124), (.0135, .124), (.0145, .121), (.0145, .107), (.0135, .105)], "#b23a2c r0.5", (-.42, 0, .1), sides=16), lathe([(.0288, .03), (.0288, .072)], "#efe6cc r0.5", (-.42, 0, .1), sides=24), lathe([(.029, .058), (.029, .066)], "#b23a2c r0.5", (-.42, 0, .1), sides=24)]
     made += [box((.09, .12, .05), (-.42, 0, -.06), "#d8733a r0.9", r=.0015, steps=1), box((.0905, .035, .0505), (-.42, .044, -.06), "#efe6cc r0.9", r=.0015, steps=1), box((.03, .0012, .05), (-.392, .12, -.06), "#efe6cc r0.9")]

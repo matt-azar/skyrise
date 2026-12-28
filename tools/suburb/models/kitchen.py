@@ -102,7 +102,16 @@ def fridge():
     made += [lathe([(0, 0), (.036, 0), (.04, .006), (.04, .07), (.034, .08), (0, .08)], "#a32f28 r0.25", (1.56, 1.254, 0), sides=18), lathe([(.036, .078), (.038, .08), (.038, .094), (.035, .097), (0, .097)], "#e8e4d8 r0.4", (1.56, 1.254, 0), sides=18)]
     made += [box((.19, .008, .11), (1.36, 1.254, 0), CHINA, r=.003), box((.13, .035, .055), (1.36, 1.262, 0), "#ecd98a r0.6", r=.004)]
     made += [lathe([(.06, 0), (.095, .05), (.1, .055), (.096, .06), (.05, .09), (.014, .095), (.014, .105), (.018, .112), (0, .115)], "#5f9a8c r0.25", (1.34, .454, 0), sides=26)]
-    made.append(box((.16, .035, .11), (1.56, .454, 0), "#cfc9ba r0.9", r=.008))
+    # Bacon in its paper: a card tray, rashers with their fat, and a printed band.
+    made.append(box((.16, .006, .11), (1.56, .454, 0), "#cfc9ba r0.9", r=.002, steps=1))
+    for k in range(6):
+        z = -.043 + .017 * k
+        made.append(tube([(1.49 + .0233 * j, .464 + .0025 * ((j + k) % 2), z + .002 * ((j + k) % 3)) for j in range(7)], .0055, "#a8483a r0.55", sides=5))
+        made.append(tube([(1.49 + .0233 * j, .468 + .0025 * ((j + k) % 2), z + .002 * ((j + k) % 3)) for j in range(7)], .0018, "#ecdcc4 r0.6", sides=4))
+    made.append(box((.05, .02, .113), (1.565, .46, 0), "#2f6a5c r0.6", r=.004, steps=1))
+    made.append(box((.03, .002, .07), (1.565, .48, 0), "#f1ebda r0.7", r=.0008, steps=1))
+    for s in (-1, 1):  # The butter's paper, folded at its ends.
+        made.append(box((.004, .03, .05), (1.36 + s * .067, 1.264, 0), "#f1ebda r0.7", r=.0012, steps=1))
     made += [lathe([(0, 0), (.014, .006), (.019, .02), (.014, .038), (0, .046)], "#efe3cf r0.5", (1.515 + .045 * a, .47, -.025 + .05 * c), sides=10) for a in range(3) for c in range(2)]
     return made
 

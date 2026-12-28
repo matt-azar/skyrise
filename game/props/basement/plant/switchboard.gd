@@ -125,12 +125,21 @@ func _build_board() -> void:
 	var made := BowlingAssembly.new()
 	made.text("TOWER LIGHT, HEAT & POWER", 0.17, Vector3(0, 2.77, 0.102), "#d9b566 r0.35 m0.7", "deco")
 	# The main switch: two jaws above, two hinges below.
-	made.box(Vector3(0.72, 1.16, 0.03), MAIN + Vector3(0, 0.5, -0.03), "#24282a r0.4")
+	made.rounded(Vector3(0.72, 1.16, 0.03), 0.01, MAIN + Vector3(0, 0.5, -0.03), "#2c3032 r0.45")
+	for x: float in [-0.33, 0.33]:
+		for y: float in [-0.05, 1.05]:
+			made.cylinder(0.022, 0.014, MAIN + Vector3(x, y, -0.012), PlantKit.BRASS, Vector3(90, 0, 0), 8)
 	for x: float in [-0.2, 0.0, 0.2]:
 		for y: float in [0.0, 0.82]:
-			made.box(Vector3(0.1, 0.14, 0.02), MAIN + Vector3(x, y, 0.0), "#a5622f r0.3 m0.8")
+			made.rounded(Vector3(0.11, 0.15, 0.022), 0.006, MAIN + Vector3(x, y, 0.0), "#a5622f r0.3 m0.8")
 			for side: float in [-1.0, 1.0]:
-				made.box(Vector3(0.012, 0.13, 0.1), MAIN + Vector3(x + side * 0.028, y, 0.05), "#a5622f r0.3 m0.8")
+				made.rounded(Vector3(0.012, 0.13, 0.1), 0.004, MAIN + Vector3(x + side * 0.028, y, 0.05), "#a5622f r0.3 m0.8")
+			made.cylinder(0.011, 0.076, MAIN + Vector3(x, y, 0.06), PlantKit.BRASS, Vector3(0, 0, 90), 8)
+			made.cylinder(0.017, 0.016, MAIN + Vector3(x, y + (0.052 if y > 0.1 else -0.052), 0.016), PlantKit.BRASS, Vector3(90, 0, 0), 6)
+		# A porcelain fuse under each pole.
+		made.lathe([Vector2(0, 0), Vector2(0.026, 0), Vector2(0.03, 0.012), Vector2(0.021, 0.024), Vector2(0.021, 0.096), Vector2(0.03, 0.108), Vector2(0.026, 0.12), Vector2(0, 0.12)], MAIN + Vector3(x, -0.3, 0.03), "#d9d5c6 r0.2", Vector3.ZERO, 12)
+		for y: float in [-0.312, -0.168]:
+			made.rounded(Vector3(0.042, 0.02, 0.03), 0.004, MAIN + Vector3(x, y, 0.01), PlantKit.BRASS)
 	made.text("MAIN", 0.09, MAIN + Vector3(0, 1.13, -0.03), "#d9b566 r0.35 m0.7", "deco")
 	# The synchroscope's face.
 	var at := Vector3(1, 2.06, 0.05)
@@ -149,10 +158,18 @@ func _build_board() -> void:
 		made.cylinder(0.045, 0.03, Vector3(x, 2.36, 0.065), PlantKit.BRASS, Vector3(90, 0, 0))
 	for i: int in FEEDERS.size():
 		var x := float(FEEDERS[i][1])
-		made.box(Vector3(0.32, 0.46, 0.02), Vector3(x, 1.4, 0.06), "#24282a r0.4")
+		made.rounded(Vector3(0.32, 0.46, 0.02), 0.008, Vector3(x, 1.4, 0.06), "#2c3032 r0.45")
+		for dx: float in [-0.137, 0.137]:
+			for y: float in [1.19, 1.61]:
+				made.cylinder(0.011, 0.01, Vector3(x + dx, y, 0.072), PlantKit.BRASS, Vector3(90, 0, 0), 8)
 		for y: float in [1.27, 1.55]:
 			for side: float in [-0.07, 0.07]:
-				made.box(Vector3(0.05, 0.07, 0.07), Vector3(x + side, y, 0.09), "#a5622f r0.3 m0.8")
+				made.rounded(Vector3(0.05, 0.05, 0.014), 0.004, Vector3(x + side, y, 0.076), "#a5622f r0.3 m0.8")
+				for cheek: float in [-0.013, 0.013]:
+					made.rounded(Vector3(0.008, 0.066, 0.05), 0.003, Vector3(x + side + cheek, y, 0.105), "#a5622f r0.3 m0.8")
+				made.cylinder(0.009, 0.042, Vector3(x + side, y, 0.11), PlantKit.BRASS, Vector3(0, 0, 90), 8)
+		for side: float in [-0.07, 0.07]:
+			made.cylinder(0.02, 0.07, Vector3(x + side, 1.205, 0.09), "#d9d5c6 r0.2", Vector3(0, 0, 90), 10)
 		made.rounded(Vector3(0.62, 0.12, 0.012), 0.004, Vector3(x, 1.74, 0.056), "#151716 r0.42")
 		made.text(FEEDERS[i][0], 0.06, Vector3(x, 1.74, 0.063), "#e0bf74 r0.5", "deco")
 	made.box(Vector3(0.2, 0.28, 0.02), Vector3(4.2, 0.62, 0.06), "#24282a r0.4")
@@ -187,17 +204,14 @@ func _build_desk() -> void:
 		still.text(words_at[0], 0.045, Vector3(words_at[1], 0.877, 1.52), "#1a1814 r0.6", "deco", Vector3(-90, 0, 0))
 	still.cylinder(0.05, 0.12, Vector3(-0.8, 0.93, 1.25), PlantKit.BRASS)
 	still.cylinder(0.06, 0.06, Vector3(0, 0.9, 1.25), PlantKit.BRASS)
-	still.cylinder(0.1, 0.03, Vector3(0.8, 0.885, 1.25), PlantKit.BRASS)
+	still.lathe([Vector2(0, 0), Vector2(0.105, 0), Vector2(0.11, 0.008), Vector2(0.092, 0.016), Vector2(0, 0.018)], Vector3(0.8, 0.868, 1.25), PlantKit.BRASS)
+	still.lathe([Vector2(0.052, 0), Vector2(0.058, 0.012), Vector2(0.05, 0.05), Vector2(0.03, 0.058), Vector2(0, 0.06)], Vector3(0.8, 0.886, 1.25), PlantKit.BLACK, Vector3.ZERO, 10)
+	still.box(Vector3(0.008, 0.006, 0.05), Vector3(0.8, 0.947, 1.226), PlantKit.BRASS)
 	part(still.build(), Vector3.ZERO)
 	_valve = pivot(Vector3(-0.8, 1.0, 1.25))
-	var wheel := BowlingAssembly.new()
-	var ring: Array[Vector3] = []
-	for i: int in 17:
-		ring.append(Vector3(cos(TAU * i / 16.0), 0, sin(TAU * i / 16.0)) * 0.16)
-	wheel.tube(ring, 0.014, "#8c1d14 r0.35")
-	for i: int in 3:
-		wheel.box(Vector3(0.31, 0.014, 0.022), Vector3.ZERO, "#8c1d14 r0.35", Vector3(0, i * 60, 0))
-	part(wheel.build(), Vector3.ZERO, _valve)
+	var turned := part(PlantKit.works("handwheel"), Vector3.ZERO, _valve)
+	turned.scale = Vector3.ONE * 0.33
+	turned.rotation_degrees.x = -90.0
 	_governor = pivot(Vector3(0, 0.92, 1.25))
 	var lever := BowlingAssembly.new()
 	lever.cylinder(0.014, 0.3, Vector3(0, 0.15, 0), PlantKit.STEEL)
@@ -215,7 +229,8 @@ func _build_feeder(i: int) -> void:
 	for side: float in ([-0.03, 0.03] if odd else [-0.07, 0.07]):
 		made.box(Vector3(0.016, tall, 0.03), Vector3(side, tall / 2.0, 0.01), "#c07a3e r0.25 m0.85")
 	made.box(Vector3(0.1 if odd else 0.2, 0.03, 0.025), Vector3(0, tall * 0.88, 0.03), PlantKit.BLACK)
-	made.cylinder(0.014, 0.1, Vector3(0, tall * 0.88, 0.09), PlantKit.BLACK, Vector3(90, 0, 0))
+	made.cylinder(0.011, 0.05, Vector3(0, tall * 0.88, 0.065), PlantKit.BRASS, Vector3(90, 0, 0), 8)
+	made.lathe([Vector2(0, 0), Vector2(0.016, 0.005), Vector2(0.022, 0.03), Vector2(0.017, 0.055), Vector2(0.021, 0.07), Vector2(0, 0.08)], Vector3(0, tall * 0.88, 0.085), "#6b4527 r0.5", Vector3(90, 0, 0), 10)
 	part(made.build(), Vector3.ZERO, blade)
 	_feeders.append(blade)
 	_feeder_lamps.append(part(Shapes.sphere(Vector3.ONE * (0.03 if odd else 0.055), null, 12), at + (Vector3(0.0, 0.225, -0.03) if odd else Vector3(0.24, 0.3, -0.03))))
