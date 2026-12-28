@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/inferno/b13_wheel.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/inferno_b13/wheel.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/wood/normal.jpg" id="3"]
+
+[resource]
+resource_name = "inferno_b13_wheel_face"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/picture = ExtResource("2")
+shader_parameter/bumps = ExtResource("3")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/rough = 0.4
+shader_parameter/metal = 0.0
+shader_parameter/shine = 0.4
+shader_parameter/bump = 0.15

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+; built from ac7b619d4312f1148234bf868f5d0a29 as 6da148d3e02ba9973f9f149cdfc08eac
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b13/halls.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.66, 4.6, 0.66)
+
+[node name="InfernoB13Column" type="StaticBody3D" unique_id=316499289]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+shape = SubResource("box_1")
+
+[node name="Halls1" parent="." unique_id=1082424167 instance=ExtResource("ext_1")]
+
+[node name="card_room" parent="Halls1" index="0" unique_id=280830799]
+visible = false
+
+[node name="ceiling_card_room" parent="Halls1" index="1" unique_id=1527015049]
+visible = false
+
+[node name="ceiling_east" parent="Halls1" index="2" unique_id=1322037600]
+visible = false
+
+[node name="ceiling_north" parent="Halls1" index="3" unique_id=688743262]
+visible = false
+
+[node name="ceiling_south" parent="Halls1" index="4" unique_id=694676134]
+visible = false
+
+[node name="ceiling_west" parent="Halls1" index="5" unique_id=1322688822]
+visible = false
+
+[node name="east" parent="Halls1" index="7" unique_id=1342495334]
+visible = false
+
+[node name="front" parent="Halls1" index="8" unique_id=1354465474]
+visible = false
+
+[node name="south" parent="Halls1" index="9" unique_id=1369781356]
+visible = false
+
+[node name="west" parent="Halls1" index="10" unique_id=1343146556]
+visible = false
+
+[editable path="Halls1"]

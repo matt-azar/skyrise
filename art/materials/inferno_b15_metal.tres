@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/inferno/b15_metal.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/metal/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/metal/normal.jpg" id="3"]
+
+[resource]
+resource_name = "inferno_b15_metal"
+render_priority = 0
+shader = ExtResource("1")
+shader_parameter/picture = ExtResource("2")
+shader_parameter/bumps = ExtResource("3")
+shader_parameter/dark = Color(0.05, 0.045, 0.042, 1)
+shader_parameter/bright = Color(0.62, 0.42, 0.2, 1)
+shader_parameter/rough = 0.42
+shader_parameter/bump = 0.5
+shader_parameter/meters = 1.0

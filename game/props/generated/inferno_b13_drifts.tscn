@@ -1,0 +1,42 @@
+[gd_scene format=3]
+; built from eb1871f31e71491da9c91b6f082644d3 as ee1b70c8cc107d70a5f8c22495efa1a3
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b13/drifts.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/inferno/b13_drifts.gd" id="ext_2"]
+
+[node name="InfernoB13Drifts" type="StaticBody3D" unique_id=359068535]
+script = ExtResource("ext_2")
+
+[node name="Drifts0" parent="." unique_id=1150886174 instance=ExtResource("ext_1")]
+
+[node name="solid_card_room" parent="Drifts0" index="5" unique_id=1584493696]
+visible = false
+
+[node name="solid_east" parent="Drifts0" index="6" unique_id=1033136375]
+visible = false
+
+[node name="solid_north" parent="Drifts0" index="7" unique_id=1892421077]
+visible = false
+
+[node name="solid_north_east" parent="Drifts0" index="8" unique_id=455549185]
+visible = false
+
+[node name="solid_north_west" parent="Drifts0" index="9" unique_id=456200407]
+visible = false
+
+[node name="solid_south" parent="Drifts0" index="10" unique_id=1898353949]
+visible = false
+
+[node name="solid_south_east" parent="Drifts0" index="11" unique_id=1948349769]
+visible = false
+
+[node name="solid_south_west" parent="Drifts0" index="12" unique_id=1949000991]
+visible = false
+
+[node name="solid_vault" parent="Drifts0" index="13" unique_id=1901408342]
+visible = false
+
+[node name="solid_west" parent="Drifts0" index="14" unique_id=1033787597]
+visible = false
+
+[editable path="Drifts0"]

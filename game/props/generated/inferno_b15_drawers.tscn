@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from ce3a7b259942be33ab9703d16b244100 as 156ef215f8bfdeb542881ae246e0b41f
+
+[ext_resource type="Script" path="res://game/props/inferno/b15_drawers.gd" id="ext_1"]
+
+[node name="InfernoB15Drawers" type="StaticBody3D" unique_id=440490757]
+script = ExtResource("ext_1")

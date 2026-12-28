@@ -1,0 +1,15 @@
+[gd_scene format=3]
+; built from 04e9840e424fb3bac90463a01011c54f as 7393cba47091f6f7b9825d8e9bc578a2
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b13/wheel.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/inferno/b13_wheel.gd" id="ext_2"]
+
+[node name="InfernoB13Wheel" type="StaticBody3D" unique_id=879028000]
+script = ExtResource("ext_2")
+
+[node name="Wheel0" parent="." unique_id=1677497095 instance=ExtResource("ext_1")]
+
+[node name="wheel" parent="Wheel0" index="1" unique_id=1195166062]
+visible = false
+
+[editable path="Wheel0"]
