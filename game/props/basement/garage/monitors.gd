@@ -21,6 +21,20 @@ var _awake := false
 func _ready() -> void:
 	rounded(Vector3(0.62, 0.52, 0.5), 0.04, Vector3(0, 0.29, -0.02), "#3a3d3a r0.6")
 	rounded(Vector3(0.56, 0.44, 0.03), 0.03, Vector3(0, 0.3, 0.235), "#141515 r0.5")
+	for side: int in [-1, 1]:
+		rounded(Vector3(0.5, 0.022, 0.024), 0.008, Vector3(0, 0.3 + side * 0.194, 0.255), "#8a8d88 r0.4 m0.6")
+		rounded(Vector3(0.022, 0.41, 0.024), 0.008, Vector3(side * 0.248, 0.3, 0.255), "#8a8d88 r0.4 m0.6")
+		for i: int in 7:
+			box(Vector3(0.006, 0.014, 0.3), Vector3(side * 0.311, 0.2 + i * 0.032, -0.07), "#0d0e0e r0.8")
+	for i: int in 8:
+		box(Vector3(0.028, 0.006, 0.26), Vector3(-0.19 + i * 0.054, 0.551, -0.06), "#0d0e0e r0.8")
+	rounded(Vector3(0.36, 0.3, 0.09), 0.04, Vector3(0, 0.27, -0.29), "#2c2f2c r0.7")
+	for x: float in [-0.23, 0.23]:
+		rounded(Vector3(0.09, 0.035, 0.38), 0.012, Vector3(x, 0.018, -0.02), "#141515 r0.6")
+	for x: float in [-0.2, -0.15]:
+		cylinder(0.014, 0.022, Vector3(x, 0.085, 0.245), "#8a8d88 r0.4 m0.6").rotation.x = PI / 2.0
+		box(Vector3(0.003, 0.012, 0.004), Vector3(x, 0.092, 0.258), "#141515 r0.6")
+	cylinder(0.007, 0.01, Vector3(-0.09, 0.085, 0.245), "#b31d10 r0.3 g1.5").rotation.x = PI / 2.0
 	var quad := QuadMesh.new()
 	quad.size = Vector2(0.46, 0.345)
 	var shader := Shader.new()

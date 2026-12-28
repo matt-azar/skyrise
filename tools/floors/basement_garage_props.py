@@ -92,7 +92,8 @@ def build(ramp):
             s(.45, .05, 1.5, 1.33, .92, 0, "#6b4322 r0.5"), b(.04, .9, 1.4, 1.5, 0, 0, "#6b4322 r0.6"),
             b(3.2, .02, 1.6, 0, .0, 0, "#3a2f28 r0.9"), hit(.06, 2.3, .5, -1.62, 0, -.58),
         ], merge=False),
-        "garage_stool": prop([cyl(.36, .06, 0, .66, 0, "#7a1f18 r0.5"), cyl(.05, .66, 0, 0, 0, STEEL), cyl(.4, .03, 0, 0, 0, STEEL), lathe([[.17, .0], [.185, .012], [.17, .024]], 0, .25, 0, "chrome"), hit(.34, .7, .34, 0, 0, 0)], merge=True, seats=[{"at": [0, .72, 0], "size": [.45, .8, .45]}]),
+        "garage_stool": prop([lathe([[.165, 0], [.182, .014], [.182, .05], [.165, .072], [.1, .086], [0, .09]], 0, .645, 0, "#7a1f18 r0.5"), lathe([[.17, 0], [.188, .006], [.188, .022], [.17, .028]], 0, .636, 0, "chrome"), cyl(.05, .64, 0, 0, 0, STEEL), lathe([[.2, 0], [.19, .018], [.11, .03], [.05, .055], [.028, .09]], 0, 0, 0, STEEL), lathe([[.17, .0], [.185, .012], [.17, .024]], 0, .25, 0, "chrome")]
+            + [tube([[0, 0, 0], [.17 * math.cos(a), 0, .17 * math.sin(a)]], .008, "chrome", 0, .262, 0, 6) for a in (0, math.tau / 3, 2 * math.tau / 3)] + [hit(.34, .7, .34, 0, 0, 0)], merge=True, seats=[{"at": [0, .72, 0], "size": [.45, .8, .45]}]),
         "garage_phone": prop(models=[thing("telephone")], merge=True),
         "garage_raffle": prop([b(1.1, .84, .02, 0, 1.0, 0, "#efe3c4 r0.8"), b(.05, 1.9, .05, -.6, 0, 0, STEEL), b(.05, 1.9, .05, .6, 0, 0, STEEL), b(1.3, .04, .5, 0, 0, 0, STEEL), hit(1.25, 1.9, .2, 0, 0, 0)], node={"scene": "res://game/props/basement/garage/raffle.tscn", "at": [0, 1.42, .015]}, merge=True),
         "garage_rates": prop([b(1.14, 1.06, .03, 0, -.03, .015, "#6b4322 r0.6")], node={"scene": "res://game/props/basement/garage/rates.tscn", "at": [0, .5, .034]}),
@@ -107,7 +108,9 @@ def build(ramp):
         "garage_bench": prop([s(2.0, .06, .42, 0, .42, 0, "none"), s(2.0, .34, .08, 0, .56, -.22, "none"), *fixed("padded_bench", 0, 0, 0)], merge=True,
                              seats=[{"at": [x, .48, .02], "size": [.62, .9, .5]} for x in (-.66, 0, .66)]),
         "garage_locker": prop([s(1.2, 1.96, .5, 0, 0, 0, "#5a7a78 r0.5 m0.2")] + [q for i in range(4) for q in (b(.285, 1.82, .02, -.45 + .3 * i, .1, .25, "#66898a r0.45 m0.2"), b(.16, .012, .01, -.45 + .3 * i, 1.7, .262, "#22302f r0.8"), b(.16, .012, .01, -.45 + .3 * i, 1.66, .262, "#22302f r0.8"), b(.02, .08, .02, -.35 + .3 * i, 1.05, .266, "chrome"))], merge=True),
-        "garage_table": prop([s(1.5, .04, .8, 0, .72, 0, "#d8c9a8 r0.4", r=.015), b(1.52, .035, .82, 0, .7, 0, "chrome", r=.015)] + [b(.04, .72, .04, x, 0, z, STEEL) for x in (-.68, .68) for z in (-.33, .33)], merge=True),
+        "garage_table": prop([s(1.5, .04, .8, 0, .72, 0, "#d8c9a8 r0.4", r=.015), b(1.52, .035, .82, 0, .7, 0, "chrome", r=.015), b(.7, .03, .3, 0, .67, 0, STEEL)]
+            + [q for x in (-.42, .42) for q in (cyl(.07, .64, x, .03, 0, "chrome"), lathe([[.11, 0], [.075, .025], [.036, .07]], x, .03, 0, STEEL), lathe([[.036, 0], [.065, .03], [.1, .045]], x, .63, 0, STEEL),
+                                                b(.09, .035, .56, x, 0, 0, STEEL, r=.012))], merge=True),
         "garage_desk": prop([s(1.8, .05, .8, 0, .74, 0, "none"), hit(1.8, .74, .7, 0, 0, 0), *fixed("steel_desk", 0, 0, 0)], merge=True),
         "garage_workbench": prop([s(3.0, .08, .8, 0, .82, 0, "none"), hit(3, .82, .7, 0, 0, 0), *fixed("workbench", 0, 0, 0, scale=[1.25, .978, 1.0]),
                                   *fixed("toolboard", 0, 1.02, -.425, scale=[1.25, .85, 1.0]), b(.3, .03, .16, 1.32, 2.05, -.34, "#6b4322 r0.6"), *stored("tool_box_green", .42, .22, .2, .15, .901, -.12, 6), *carton(.3, .16, .22, .6, .901, -.08, -8, seed=2)],
@@ -117,14 +120,24 @@ def build(ramp):
         "garage_crate": prop([s(.6, .4, .4, 0, 0, 0, "none"), *stored("crate_pine", .62, .4, .42, 0, 0, 0)], merge=True),
         "garage_boxes": prop([s(.6, .45, .5, 0, 0, 0, "none"), {**s(.5, .4, .45, .08, .45, 0, "none"), "turn": [0, 14, 0]}, s(.55, .5, .5, -.68, 0, .05, "none"), *carton(.6, .45, .5, 0, 0, 0, seed=0), *carton(.5, .4, .45, .08, .451, 0, 14, seed=3), *carton(.55, .5, .5, -.68, 0, .05, seed=1)], merge=True),
         "garage_blanket": prop(models=[thing("blanket_olive", scale=.95), thing("blanket_rust", -.1, .09, 0, 12, .55)], merge=True),
-        "garage_floor_lamp": prop([cyl(.3, .03, 0, 0, 0, "metal_dark"), cyl(.03, 1.45, 0, 0, 0, "brass"), lathe([[.21, 0], [.13, .26]], 0, 1.32, 0, "#f0b060 r0.7 g1.2")], merge=True),
+        "garage_floor_lamp": prop([lathe([[.16, 0], [.155, .018], [.11, .026], [.09, .05], [.03, .07], [.015, .1]], 0, 0, 0, "metal_dark"), cyl(.028, 1.4, 0, .08, 0, "brass"),
+            lathe([[.014, 0], [.032, .025], [.014, .05]], 0, .45, 0, "brass"), lathe([[.014, 0], [.028, .02], [.014, .04]], 0, 1.2, 0, "brass"),
+            lathe([[.21, 0], [.19, .05], [.155, .15], [.13, .26]], 0, 1.32, 0, "#f0b060 r0.7 g1.2"), lathe([[.214, 0], [.212, .022]], 0, 1.32, 0, "#8f4a1c r0.7"), lathe([[.134, 0], [.132, .018]], 0, 1.562, 0, "#8f4a1c r0.7"),
+            cyl(.012, .13, 0, 1.48, 0, "brass"), lathe([[.006, 0], [.018, .015], [.004, .035]], 0, 1.605, 0, "brass"), cyl(.003, .17, .08, 1.18, .05, "brass"), lathe([[.002, 0], [.011, .012], [.003, .024]], .08, 1.155, .05, "brass")], merge=True),
         "garage_hubcaps": prop([{**lathe([[0, .05], [.03 + .01 * (i % 3), .045], [.07, .02], [.13 + .005 * (i % 4), .035], [.165 + .01 * (i % 2), .0]], x, y, .01, ["chrome", "steel", "#c9c4b4 r0.35 m0.6"][i % 3], 18), "turn": [90, 0, 0]} for i, (x, y) in enumerate([(-.9 + .45 * a, .45 * c) for c in range(3) for a in range(5)]) if i != 7], merge=True),
         # Sign panels for the reserved bay.
         "garage_reserved": prop([b(.5, .34, .015, 0, 0, .01, "#efe9d8 r0.5"), b(.52, .36, .01, 0, -.01, .005, "metal_dark")], node={"scene": "res://game/props/basement/garage/reserved.tscn", "at": [0, .17, .02]}),
-        "garage_street_cable": prop([b(.12, .8, .06, 0, 0, 0, "#c79a28 r0.6", r=.02), cyl(.05, .04, 0, .55, .04, "#1f7a3a r0.4", turn=[90, 0, 0]), cyl(.05, .04, 0, .3, .04, "#8f1c12 r0.4", turn=[90, 0, 0])], merge=True),
+        "garage_street_cable": prop([b(.12, .8, .06, 0, 0, 0, "#c79a28 r0.6", r=.02), b(.135, .035, .072, 0, .01, 0, "metal_dark", r=.012), b(.135, .035, .072, 0, .755, 0, "metal_dark", r=.012),
+            lathe([[.032, 0], [.02, .04], [.014, .07]], 0, .8, 0, "plastic_black"), tube([[0, 0, 0], [0, .16, 0], [.03, .3, -.015]], .009, "plastic_black", 0, .86, 0, 8),
+            cyl(.072, .016, 0, .55, .03, "metal_dark", turn=[90, 0, 0]), cyl(.072, .016, 0, .3, .03, "metal_dark", turn=[90, 0, 0]),
+            cyl(.05, .04, 0, .55, .04, "#1f7a3a r0.4", turn=[90, 0, 0]), cyl(.05, .04, 0, .3, .04, "#8f1c12 r0.4", turn=[90, 0, 0]),
+            b(.06, .03, .004, 0, .63, .031, "#e9e4d4 r0.6"), b(.06, .03, .004, 0, .19, .031, "#e9e4d4 r0.6")] + [cyl(.008, .006, x, y, .03, "chrome", turn=[90, 0, 0]) for x in (-.04, .04) for y in (.08, .71)], merge=True),
         # What was here before: a stable.
         "garage_stall": prop([s(.12, 1.6, 2.6, 0, 0, 0, "#4a3524 r0.9"), b(.16, .1, 2.66, 0, 1.58, 0, "#33241a r0.8", r=.03), cyl(.18, 2.0, 0, 0, 1.35, "#33241a r0.85"), sph(.22, .2, .22, 0, 1.95, 1.35, "basement_rust")], merge=True),
-        "garage_trough": prop([s(1.7, .5, .6, 0, 0, 0, "stone_dark", r=.03), b(1.5, .02, .42, 0, .49, 0, "garage_puddle")], merge=False),
+        "garage_trough": prop([hit(1.7, .5, .6, 0, 0, 0), b(1.62, .1, .52, 0, .08, 0, "stone_dark", r=.02)] + [b(.22, .08, .56, x, 0, 0, "stone_dark", r=.015) for x in (-.6, .6)]
+            + [b(1.66, .34, .08, 0, .14, z, "stone_dark", r=.025) for z in (-.26, .26)] + [b(.08, .34, .44, x, .14, 0, "stone_dark", r=.025) for x in (-.79, .79)]
+            + [b(1.72, .06, .11, 0, .46, z, "stone_dark", r=.025) for z in (-.26, .26)] + [b(.11, .06, .42, x, .46, 0, "stone_dark", r=.025) for x in (-.805, .805)]
+            + [b(1.52, .02, .44, 0, .42, 0, "garage_puddle")], merge=False),
         "garage_ring": prop([cyl(.12, .02, 0, 0, .01, "basement_rust", turn=[90, 0, 0]), tube([[.09 * math.sin(math.tau * i / 16), .03 + .09 * math.cos(math.tau * i / 16) - .09, .04] for i in range(17)], .011, "basement_rust")], merge=True),
         "garage_arch": prop([prism([[-1.5, 0]] + [[1.5 * -math.cos(math.pi * i / 14), 1.6 + 1.1 * math.sin(math.pi * i / 14)] for i in range(15)] + [[1.5, 0]], .1, 0, 0, .03, "greenhouse_brick"),
                              *[{**b(.24, .34, .16, 1.62 * -math.cos(math.pi * i / 12), 1.6 + 1.22 * math.sin(math.pi * i / 12) - .17, .06, "stone", r=.02), "turn": [0, 0, 90 - 180 * i / 12]} for i in range(13)],

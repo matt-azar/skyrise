@@ -9,6 +9,18 @@ func _ready() -> void:
 	box(Vector3(0.78, 0.04, 0.5), Vector3(0, 1.07, 0), "#2b1a14 r0.35")
 	box(Vector3(0.6, 0.5, 0.01), Vector3(0, 0.62, 0.212), "#d8782a r0.6")
 	box(Vector3(0.6, 0.1, 0.012), Vector3(0, 0.42, 0.212), "#7d3b1c r0.6")
+	rounded(Vector3(0.76, 0.09, 0.48), 0.02, Vector3(0, 0.045, 0), "#2b1a14 r0.4")
+	rounded(Vector3(0.74, 0.04, 0.46), 0.012, Vector3(0, 1.03, 0), "#2b1a14 r0.4")
+	for x: float in [-0.335, 0.335]:
+		cylinder(0.022, 0.94, Vector3(x, 0.55, 0.205), "#2b1a14 r0.4")
+	for side: int in [-1, 1]:
+		box(Vector3(0.62, 0.014, 0.012), Vector3(0, 0.62 + side * 0.25, 0.218), "brass")
+		box(Vector3(0.014, 0.514, 0.012), Vector3(side * 0.303, 0.62, 0.218), "brass")
+	for i: int in 3:
+		var z := -0.11 + i * 0.11
+		cylinder(0.006, 0.03, Vector3(0.362, 0.86, z), "brass").rotation.z = PI / 2.0
+		tube([Vector3(0.372, 0.86, z), Vector3(0.374, 0.82, z + 0.012), Vector3(0.374, 0.805, z)], 0.003, "chrome")
+		rounded(Vector3(0.012, 0.055, 0.035), 0.005, Vector3(0.374, 0.775, z), "#a02818 r0.5")
 	words("VALET", 0.17, Vector3(0, 0.68, 0.22), Color("f2e6c6"), "bold")
 	Blocks.add_shape(self, "Body", Vector3(0.74, 1.09, 0.46), Vector3(0, 0.545, 0))
 	var bell := pivot(Vector3(0.24, 1.09, 0.08))
