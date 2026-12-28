@@ -2,7 +2,7 @@ class_name LibWallsClock
 extends Prop
 ## The clock over the fire. It goes, and it is right.
 
-const FACE := Vector3(0, 0.17, 0.0385)
+const FACE := Vector3(0, 0.17, 0.0401) # On the dial, not in it.
 
 var _hour: Node3D
 var _minute: Node3D

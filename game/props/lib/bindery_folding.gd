@@ -21,7 +21,10 @@ func _ready() -> void:
 	_cloth = rounded(Vector3(0.36, 0.05, 0.46), 0.02, Vector3(-1.13, TOP + 0.09, -0.02), "#b9b2a0 r1")
 	_under = box(Vector3(0.3, 0.05, 0.4), Vector3(-1.13, TOP + 0.05, -0.02), LibBinderyBook.PAPER)
 	_bone = pivot(AT)
-	part(Ironwork.box(Vector3(0.024, 0.005, 0.16), 0.0024, "#e9e0c8 r0.35"), Vector3(0, 0.004, 0), _bone)
+	var folder := Shapes.prism(PackedVector2Array([Vector2(-0.006, 0.0), Vector2(0.006, 0.0), Vector2(0.011, 0.008),
+		Vector2(0.012, 0.11), Vector2(0.008, 0.14), Vector2(0.0, 0.163), Vector2(-0.008, 0.14), Vector2(-0.012, 0.11),
+		Vector2(-0.011, 0.008)]), 0.005, Blocks.material("#e9e0c8 r0.35"))
+	part(folder, Vector3(0, 0.004, 0.08), _bone).rotation.x = -PI / 2.0
 	bench("Fold the sheets", Vector3(1.1, 0.24, 0.56), Vector3(-0.72, TOP + 0.08, 0.02), AT + Vector3(0.0, 0.66, 0.46), AT + Vector3(0, 0, -0.02))
 	for i: int in SHEETS:
 		steps.append({"say": "Sheet %d of %d. Hold [E]: fold it over" % [i + 1, SHEETS], "seconds": 0.8, "sound": "sheet", "move": _fold.bind(i)})
