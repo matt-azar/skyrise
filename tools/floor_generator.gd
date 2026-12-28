@@ -1039,8 +1039,11 @@ func _part(root: Node3D, id: String, part: Dictionary) -> void:
 	var first := root.get_child_count()
 	var shape: String = part.get("shape", "box")
 	if shape == "model":
-		_mesh(root, id, "model %s %s %s%s" % [part.scene, part.only, size, " fit %s" % [part.fit] if part.has("fit") else ""], at, _model_mesh.bind(part, size))
-		root.get_child(-1).set_meta(&"pictured", true)
+		var key := "model %s %s %s%s" % [part.scene, part.only, size, " fit %s" % [part.fit] if part.has("fit") else ""]
+		for surface: int in _surfaces(part): # One mesh for each, so that merging keeps them all.
+			_mesh(root, id if surface == 0 else "%s_%d" % [id, surface + 1], key if surface == 0 else "%s surface %d" % [key, surface], at,
+					_model_mesh.bind(part, size, surface))
+			root.get_child(-1).set_meta(&"pictured", true)
 	elif part.material == NOTHING:
 		pass
 	elif shape in ["lathe", "sphere", "tube", "prism"]:
@@ -1087,16 +1090,25 @@ func _turned_mesh(shape: String, part: Dictionary, size: Vector3) -> Mesh:
 	return _with_light_uvs(mesh)
 
 
-## One mesh of a downloaded model, as high as the part, or stretched by its `fit` along each axis.
-## Its foot is on y = 0 in its file.
-func _model_mesh(part: Dictionary, size: Vector3) -> Mesh:
+## How many materials the model's part has. 1 where there is no such part, which _model_mesh reports.
+func _surfaces(part: Dictionary) -> int:
+	var scene := _instance(part.scene)
+	var found := scene.get_node_or_null(NodePath(String(part.only))) as MeshInstance3D
+	var count := found.mesh.get_surface_count() if found != null else 1
+	scene.free()
+	return count
+
+
+## One surface of one mesh of a downloaded model, as high as the whole part, or stretched by its `fit`
+## along each axis. Its foot is on y = 0 in its file.
+func _model_mesh(part: Dictionary, size: Vector3, surface: int) -> Mesh:
 	var scene := _instance(part.scene)
 	var found := scene.get_node_or_null(NodePath(String(part.only))) as MeshInstance3D
 	if found == null:
 		problems.append("%s: no part called %s" % [part.scene, part.only])
 		scene.free()
 		return BoxMesh.new()
-	var arrays := found.mesh.surface_get_arrays(0)
+	var arrays := found.mesh.surface_get_arrays(surface)
 	var points := arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array
 	var bounds := found.mesh.get_aabb()
 	var scale := Vector3.ONE * (size.y / bounds.end.y)
@@ -1113,7 +1125,7 @@ func _model_mesh(part: Dictionary, size: Vector3) -> Mesh:
 		arrays[extra] = null
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-	mesh.surface_set_material(0, found.mesh.surface_get_material(0))
+	mesh.surface_set_material(0, found.mesh.surface_get_material(surface))
 	scene.free()
 	return _with_light_uvs(mesh)
 
