@@ -72,7 +72,8 @@ def hassock():
         made.append(surface([side(0, -.006), side(.012, 0), side(.03, .003)], CLOTH + COBALT, closed=True, crease=80))
         made.append(surface([side(.03, .003), side(.042, .0035)], CLOTH + GOLD, closed=True, crease=80))
         made.append(surface([side(.042, .003), side(.072, 0)], CLOTH + COBALT, closed=True, crease=80))
-        made.append(tube([side(.072, .001)[i % len(ring)] for i in range(len(ring) + 1)], .003, CLOTH + GOLD, sides=4, caps=False))
+        if not hung: # Its cord, too fine to see on a pew's back
+            made.append(tube([side(.072, .001)[i % len(ring)] for i in range(len(ring) + 1)], .003, CLOTH + GOLD, sides=4, caps=False))
         flat = lambda places, color: panel([[x, .0995 if abs(x) < .1 else .098, z] for x, z in places], CLOTH + color)
         made.append(flat([(-.085, .02), (-.05, .055), (.05, .055), (.085, .02), (.045, .03), (-.045, .03)], "#e0cf9c")) # The hull
         made.append(flat([(-.004, .024), (.004, .024), (.004, -.07), (-.004, -.07)], "#e0cf9c"))
@@ -80,7 +81,7 @@ def hassock():
         made.append(flat([(-.01, .016), (-.01, -.045), (-.044, .012)], "#e8e2d2"))
         for z in (.07, .08):
             made.append(flat([(-.09, z), (.09, z), (.09, z - .004), (-.09, z - .004)], "#8fa6d6"))
-        for thing in made[5:]: # Facing up
+        for thing in made[4 if hung else 5:]: # Facing up
             if thing.data.polygons[0].normal.z < 0:
                 thing.data.flip_normals()
         if hung:

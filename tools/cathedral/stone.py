@@ -26,6 +26,7 @@ def circle(r, sides=8, at=(0, 0), start=0.0):
 RIB = [(-0.1, -0.05), (-0.1, 0.06), (-0.055, 0.1), (-0.045, 0.16), (0, 0.2), (0.045, 0.16), (0.055, 0.1), (0.1, 0.06), (0.1, -0.05)]
 WIDE_RIB = [(q[0] * 1.9, q[1] * 1.25) for q in RIB]
 SMALL_RIB = [(q[0] * 0.72, q[1] * 0.7) for q in RIB]
+CRYPT_RIB = [(q[0] * 1.36, q[1]) for q in RIB] # Stands proud of the walls it runs down, so the two never lie in one plane
 STRING = [(-0.05, 0), (-0.05, 0.05), (0.0, 0.11), (0.05, 0.13), (0.09, 0.11), (0.1, 0.0)]
 
 
@@ -198,6 +199,14 @@ def _side(path, sx):
     return side[0] * sx > 0
 
 
+def hall_window():
+    """The window in the stair hall: two lancets, and a stone sill that sits over the floor's plain one."""
+    m = tracery(0.55, 1.1, 2.75, 0.65, 2, 0.12, 0.05, wall=0.3)
+    m.box((1.34, 0.06, 0.40), (0, 1.07, 0), CARVED)
+    m.box((1.26, 0.04, 0.36), (0, 1.02, 0), CARVED)
+    return m
+
+
 def tracery(half, sill, spring, rise, lights, thick=0.16, bar=0.07, wall=0.0):
     """The stone bars of a window with `lights` lancets, their heads, and foils above. With `wall`, it also fills
     the corners of the square hole that the floor's data leaves in a wall that thick."""
@@ -332,8 +341,9 @@ PARTS = {
     "vault_porch": lambda: vault(LOFT_BAY / 2, HALF, ARCADE_RISE - 0.05, SMALL_RIB, RIB, 7, 0.16),
     "vault_aisle_wide": lambda: vault(CROSS_HALF, AISLE / 2, ARCADE_RISE - 0.05, SMALL_RIB, RIB, 7, 0.12), "vault_aisle_choir": lambda: vault(CHOIR_BAY / 2, AISLE / 2, ARCADE_RISE - 0.05, SMALL_RIB, RIB, 7, 0.12),
     "vault_chapel": lambda: vault(TRANSEPT_BAY / 2, CHOIR_BAY / 2, ARCADE_RISE - 0.05, SMALL_RIB, RIB, 7, 0.12),
-    "vault_crypt": lambda: vault(2.0, 2.0, 1.55, SMALL_RIB, RIB, 7, 0.0, cross=False),
+    "vault_crypt": lambda: vault(2.0, 2.0, 1.55, SMALL_RIB, CRYPT_RIB, 7, 0.0, cross=False),
     "crypt_column": crypt_column, "buttress": buttress, "parapet": parapet,
+    "tracery_hall": hall_window,
     "tracery_clere": lambda: tracery(CLERE_HALF, CLERE_SILL, CLERE_SPRING, CLERE_RISE, 3), "tracery_aisle": lambda: tracery(*AISLE_WINDOW, 2, wall=0.3), "tracery_tri": lambda: tracery(*TRI_WINDOW, 2, 0.12, 0.05, wall=0.3),
     "tracery_east": lambda: tracery(*EAST_WINDOW, 5, 0.26, 0.1, wall=0.3), "tracery_north": lambda: tracery(*NORTH_WINDOW, 4, 0.2, 0.08, wall=0.3), "rose": lambda: rose(ROSE[1]), "loft_front": loft_front,
 }

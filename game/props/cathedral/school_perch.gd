@@ -3,7 +3,7 @@ extends Prop
 ## Tolliver's folding chair above the nave, with tea in a flask and a pair of
 ## opera glasses that find whatever is worth finding.
 
-const CRATE := Vector3(0.52, 0.40, -0.02)
+const CRATE := Vector3(0.52, 0.40, -0.02) # The middle of its lid. tools/floors/cathedral_school.py puts it there.
 const EYE := Vector3(0.8, 1.5, 1.28)
 const HINT := "Look about      [W] [S]  Nearer or farther      [Esc]  Put them down"
 const CLOSE := 7.0
@@ -21,17 +21,10 @@ var _glasses: Node3D
 
 
 func _ready() -> void:
-	var red := "#7d1d2a r0.4"
-	var steel := "#a9adb2 r0.3 m0.9"
-	part(Ironwork.join([[Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.042, 0), Vector2(0.044, 0.01), Vector2(0.044, 0.2), Vector2(0.034, 0.225), Vector2(0.034, 0.24), Vector2(0, 0.24)]), Blocks.material(red), 18), Vector3.ZERO], [Shapes.lathe(PackedVector2Array([Vector2(0, 0.235), Vector2(0.038, 0.235), Vector2(0.034, 0.295), Vector2(0, 0.298)]), Blocks.material(steel), 18), Vector3.ZERO]]), CRATE + Vector3(-0.1, 0, -0.07))
 	handle("Pour some tea", Vector3(0.12, 0.32, 0.12), CRATE + Vector3(-0.1, 0.16, -0.07), func(player: Player) -> void: _pour(player))
 	_glasses = pivot(CRATE + Vector3(0.09, 0.03, 0.07))
 	_glasses.rotation.y = 0.5
-	var brass := "#a8843f r0.32 m0.9"
-	var pieces: Array[Array] = [[Ironwork.rod(Vector3(-0.03, 0, 0), Vector3(0.03, 0, 0), 0.006, brass), Vector3.ZERO]]
-	for x: float in [-0.03, 0.03]:
-		pieces.append([Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.019, 0), Vector2(0.019, 0.012), Vector2(0.014, 0.02), Vector2(0.015, 0.05), Vector2(0.024, 0.075), Vector2(0.026, 0.09), Vector2(0, 0.088)]), Blocks.material("#1c1f2a r0.45"), 14), Transform3D(Basis(Vector3.RIGHT, PI / 2.0), Vector3(x, 0, -0.045))])
-	part(Ironwork.join(pieces), Vector3.ZERO, _glasses)
+	part(CathedralSchoolKit.carved("passage", "glasses"), Vector3.ZERO, _glasses)
 	var note := Document.new()
 	note.text = "cathedral_school/perch"
 	note.position = CRATE + Vector3(-0.02, 0.003, 0.09)

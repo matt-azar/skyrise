@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from fc5f11f48e9473535e8d48ab9e3b894c as 87c2bfebb2667584ed0af04705d00d2b
+; built from d1d78241a22f010a54b6b721e8ba00a3 as 058a79870b3687c8fa8b8a2f71a67c7f
 
 [ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_1"]
-[ext_resource type="PackedScene" path="res://art/models/cathedral_nave_painted/cathedral_nave_painted.gltf" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_fc56069db5"]
-resource_name = "#33231a r0.6"
-albedo_color = Color(0.2, 0.13725491, 0.101960786, 1)
-roughness = 0.6
+[ext_resource type="Material" path="res://art/materials/cathedral_oak_dark.tres" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_nave_painted/cathedral_nave_painted.gltf" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_b48f08b7cc"]
 resource_name = "#e9e3d3 r0.9"
@@ -55,8 +51,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_fc56069db5"),
-"name": "#33231a r0.6",
+"material": ExtResource("ext_2"),
+"name": "cathedral_oak_dark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -147,7 +143,7 @@ shape = SubResource("box_2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, -0.05)
 shape = SubResource("box_3")
 
-[node name="CathedralNavePainted3" parent="." unique_id=1079227660 instance=ExtResource("ext_2")]
+[node name="CathedralNavePainted3" parent="." unique_id=1079227660 instance=ExtResource("ext_3")]
 transform = Transform3D(0.92, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 0, 0.846, -0.1)
 
 [node name="anne" parent="CathedralNavePainted3" index="1" unique_id=228180448]

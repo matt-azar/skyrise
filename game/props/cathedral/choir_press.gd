@@ -23,11 +23,15 @@ var _next := 0
 func _ready() -> void:
 	remember()
 	for side: float in [-1.0, 1.0]:
-		var hinge := pivot(Vector3(side * 0.56, 0.12, 0.40))
-		rounded(Vector3(0.55, 1.02, 0.026), 0.006, Vector3(-side * 0.279, 0.51, 0), "cathedral_oak_loose", hinge)
-		rounded(Vector3(0.36, 0.34, 0.012), 0.004, Vector3(-side * 0.279, 0.28, 0.015), "cathedral_oak_loose", hinge)
-		rounded(Vector3(0.36, 0.34, 0.012), 0.004, Vector3(-side * 0.279, 0.74, 0.015), "cathedral_oak_loose", hinge)
-		ball(0.014, Vector3(-side * 0.52, 0.51, 0.028), "cathedral_iron", hinge)
+		var hinge := pivot(Vector3(side * 0.586, 0.12, 0.4045))
+		rounded(Vector3(0.583, 1.02, 0.026), 0.006, Vector3(-side * 0.2925, 0.51, 0), "cathedral_oak_loose", hinge)
+		for y: float in [0.27, 0.75]: # A sunk panel in a molding
+			var middle := Vector3(-side * 0.30, y, 0.0135)
+			box(Vector3(0.36, 0.38, 0.003), middle, "cathedral_oak_dark", hinge)
+			for way: float in [-1.0, 1.0]:
+				rounded(Vector3(0.022, 0.402, 0.018), 0.006, middle + Vector3(way * 0.19, 0, 0.003), "cathedral_oak_loose", hinge)
+				rounded(Vector3(0.402, 0.022, 0.017), 0.006, middle + Vector3(0, way * 0.20, 0.003), "cathedral_oak_loose", hinge)
+		ball(0.014, Vector3(-side * 0.555, 0.51, 0.028), "cathedral_iron", hinge)
 		_doors.append(hinge)
 	_latch = handle("", Vector3(1.1, 1.0, 0.06), Vector3(0, 0.63, 0.42), func(_player: Player) -> void: _swing(true))
 	_shelf = handle("Look through the part books", Vector3(1.04, 0.95, 0.2), Vector3(0, 0.63, 0.3), func(_player: Player) -> void:

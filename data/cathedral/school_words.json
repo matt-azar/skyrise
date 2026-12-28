@@ -169,5 +169,87 @@
   "simeon": "Simeon, who held the infant Jesus in the temple. Luke 2:25-35.",
   "zechariah": "Zechariah, the father of John the Baptist. Luke 1:5-25.",
   "nicholas": "Saint Nicholas, Bishop of Myra."
+ },
+ "harmonium": "Hymn 100. “All People That on Earth Do Dwell.”",
+ "signs": {
+  "honors": [
+   {
+    "text": "CHOIRMASTERS",
+    "high": 0.058,
+    "y": 0.5
+   },
+   {
+    "text": "OF THE CATHEDRAL",
+    "high": 0.034,
+    "y": 0.425
+   },
+   {
+    "text": "OF SAINT PETER",
+    "high": 0.034,
+    "y": 0.372
+   },
+   {
+    "text": "Edwin Marsh",
+    "high": 0.044,
+    "y": 0.24
+   },
+   {
+    "text": "1909 to 1922",
+    "high": 0.03,
+    "y": 0.185
+   },
+   {
+    "text": "Walter Penrose",
+    "high": 0.044,
+    "y": 0.075
+   },
+   {
+    "text": "1922 to 1934",
+    "high": 0.03,
+    "y": 0.02
+   },
+   {
+    "text": "Arthur Lyle",
+    "high": 0.044,
+    "y": -0.09
+   },
+   {
+    "text": "1934 to 1951",
+    "high": 0.03,
+    "y": -0.145
+   },
+   {
+    "text": "Fenwick Hale",
+    "high": 0.044,
+    "y": -0.255
+   },
+   {
+    "text": "1951",
+    "high": 0.03,
+    "y": -0.31
+   }
+  ],
+  "hymns": [
+   {
+    "text": "100",
+    "high": 0.085,
+    "y": 0.15
+   },
+   {
+    "text": "24",
+    "high": 0.085,
+    "y": 0.012
+   },
+   {
+    "text": "63",
+    "high": 0.085,
+    "y": -0.126
+   },
+   {
+    "text": "142",
+    "high": 0.085,
+    "y": -0.264
+   }
+  ]
  }
 }

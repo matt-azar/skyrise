@@ -219,3 +219,20 @@ func test_cathedral_school_small_things() -> void:
 	var drawers := await enter("SchoolDrawers", 78) as CathedralSchoolDrawers
 	drawers.pull(4)
 	equal(drawers.out, 4, "a drawer out")
+
+
+func test_cathedral_school_harmonium() -> void:
+	var harmonium := await enter("SchoolHarmonium", 77) as CathedralSchoolHarmonium
+	await stand(harmonium, Vector3(0, 0, 1.1))
+	await use(prompted(harmonium, "Play the harmonium"), "the keys")
+	await key(KEY_Z)
+	equal(harmonium.sounding(), 1, "notes while a key is held")
+	await key(KEY_Z, false)
+	equal(harmonium.sounding(), 0, "notes once it is let go")
+	game.player.station.leave()
+	var hymn := prompted(harmonium, "Play Hymn")
+	hymn.use(game.player)
+	await wait_until(func() -> bool: return harmonium.sounding() > 1, 6.0, "the hymn")
+	check(harmonium.sounding() > 1, "the hymn should sound in parts")
+	hymn.use(game.player)
+	check(not harmonium.is_playing and harmonium.sounding() == 0, "the hymn should stop")

@@ -1,0 +1,74 @@
+[gd_scene format=3]
+; built from 3306ced8e4172e0690a178b18712a899 as 7ff5fc3a43eedb075b9f95d44f46a50f
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_workshop/tools.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.3, 0.8, 0.05)
+
+[node name="CathedralPipesToolsMetal" type="StaticBody3D" unique_id=1284586785]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0.03)
+shape = SubResource("box_1")
+
+[node name="Tools1" parent="." unique_id=1568759588 instance=ExtResource("ext_1")]
+
+[node name="board_wood" parent="Tools1" index="1" unique_id=163621526]
+visible = false
+
+[node name="cramp" parent="Tools1" index="2" unique_id=1931409673]
+visible = false
+
+[node name="drawings" parent="Tools1" index="3" unique_id=2078416213]
+visible = false
+
+[node name="furnace" parent="Tools1" index="4" unique_id=635668922]
+visible = false
+
+[node name="hood" parent="Tools1" index="5" unique_id=644381792]
+visible = false
+
+[node name="ingot" parent="Tools1" index="6" unique_id=1938388055]
+visible = false
+
+[node name="jack" parent="Tools1" index="7" unique_id=644438031]
+visible = false
+
+[node name="keys" parent="Tools1" index="8" unique_id=644479058]
+visible = false
+
+[node name="knife_tray" parent="Tools1" index="9" unique_id=38449218]
+visible = false
+
+[node name="ladle" parent="Tools1" index="10" unique_id=1941475256]
+visible = false
+
+[node name="lip" parent="Tools1" index="11" unique_id=84606139]
+visible = false
+
+[node name="mandrels" parent="Tools1" index="12" unique_id=1251252428]
+visible = false
+
+[node name="meter" parent="Tools1" index="13" unique_id=1942822131]
+visible = false
+
+[node name="planing_plane" parent="Tools1" index="14" unique_id=1826902542]
+visible = false
+
+[node name="rag" parent="Tools1" index="15" unique_id=84612400]
+visible = false
+
+[node name="sconce" parent="Tools1" index="16" unique_id=2068374769]
+visible = false
+
+[node name="trays" parent="Tools1" index="17" unique_id=1951570729]
+visible = false
+
+[node name="trough" parent="Tools1" index="18" unique_id=2125306735]
+visible = false
+
+[node name="tuning_knife" parent="Tools1" index="19" unique_id=338131511]
+visible = false
+
+[editable path="Tools1"]

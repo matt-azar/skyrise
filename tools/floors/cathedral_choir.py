@@ -33,10 +33,10 @@ def stalls():
     for i in range(8):
         x = (i - 3.5) * 0.68
         q += [lathe([[0, 0], [.034, 0], [.036, .006], [.014, .012], [.014, .03], [0, .03]], x, PLATFORM + 0.984, 1.385, GILDED, 12), cyl(0.022, 0.058, x, PLATFORM + 1.012, 1.385, WAXEN)]
-    # Books that are shut
-    for i, (x, z) in enumerate(((-2.0, 1.27), (0.05, 1.25), (2.2, 1.26))):
-        q.append(b(0.17, 0.025, 0.23, x, PLATFORM + 0.958, z, [BLUE, "#4a2c1e r0.6", "#7d1d2a r0.6"][i], r=0.004, turn=[-12, 6 - 5 * i, 0]))
-    q.append(b(0.15, 0.028, 0.20, -1.55, 0.44, 1.60, "#23483a r0.6", r=0.004, turn=[0, 24, 0]))
+    # Books that are shut, on the desk's slope and on the bench
+    slope = (ROW, .025, .30, 0, PLATFORM + 0.933, 1.265)
+    q += [rested(name, slope, -12, x, v, 180 + yaw) for name, x, v, yaw in (("Anthems", -2.0, .0, 6), ("HymnRed", .05, -.015, 1), ("Anthems", 2.2, .0, -4))]
+    q.append(laid("HymnGreen", -1.55, .44, 1.60, 204))
     arms = [model_of("stall_arm", (i - 3) * PITCH, PLATFORM, 0.035) for i in range(7)]
     ends = [model_of("stall_end", side * (ROW / 2 - 0.02), PLATFORM, 0.0) for side in (-1, 1)]
     places = [{"at": [rn((i - 2.5) * 0.80), 0.44, 1.60], "size": [0.70, 1.0, 0.36]} for i in range(6)]
@@ -83,11 +83,11 @@ def bench(long, seats, back=True):
 
 
 def chest():
-    q = [s(1.60, .06, .56, 0, 0, .31, OAK), b(1.58, .66, .035, 0, .06, .572, OAK), b(1.58, .66, .035, 0, .06, .048, OAK), b(.035, .66, .50, -.772, .06, .31, OAK), b(.035, .66, .50, .772, .06, .31, OAK), b(1.52, .02, .50, 0, .37, .31, "#4a4238 r0.95")]
+    q = [s(1.60, .06, .56, 0, 0, .31, OAK), b(1.58, .678, .035, 0, .06, .572, OAK), b(1.58, .678, .035, 0, .06, .048, OAK), b(.035, .678, .50, -.772, .06, .31, OAK), b(.035, .678, .50, .772, .06, .31, OAK), b(1.52, .02, .50, 0, .37, .31, "#4a4238 r0.95")]
     q += [hit(1.60, .38, .54, 0, 0, .31), hit(1.60, .70, .05, 0, 0, .05), hit(.05, .70, .54, -.77, 0, .31), hit(.05, .70, .54, .77, 0, .31)]
-    q += [b(.05, .66, .008, x, .06, .592, IRON_MAT) for x in (-.55, .55)] + [b(.12, .14, .008, 0, .54, .592, IRON_MAT, r=.003)]
+    q += [b(.05, .66, .008, x, .06, .595, IRON_MAT) for x in (-.68, .68)] + [b(.12, .14, .008, 0, .54, .595, IRON_MAT, r=.003)]
     for i in range(4): # Arches cut in the front, much rubbed
-        q.append(prism([[p[0], p[1]] for p in pointed_outline(.12, .24, .16, 0, 5)], .012, (-1.5 + i) * .29 + (.0 if abs(-1.5 + i) < 1 else .0), .14, .590, SHADE))
+        q += recess(.135, .54, (-1.5 + i) * .29, .12, .5895)
     q += [b(1.66, .05, .60, 0, 0, .31, OAK, r=.012)]
     # The stool beside it
     q += [cyl(.36, .035, 1.12, .60, .29, OAK), hit(.32, .62, .32, 1.12, 0, .29)] + [b(.035, .61, .035, 1.12 + .12 * math.cos(a), 0, .29 + .12 * math.sin(a), OAK, turn=[-5 * math.sin(a), 0, 5 * math.cos(a)]) for a in (.6, 2.7, 4.8)]
@@ -103,15 +103,14 @@ def standard():
 def press():
     q = [s(1.20, .12, .44, 0, 0, .22, OAK), hit(1.16, 1.14, .16, 0, .10, .09), hit(.05, 1.14, .40, -.57, .10, .21), hit(.05, 1.14, .40, .57, .10, .21), b(1.14, 1.06, .02, 0, .12, .02, DARKOAK), b(1.26, .05, .48, 0, 1.18, .23, OAK, r=.012), b(1.20, .04, .44, 0, 1.14, .21, OAK)]
     q += [b(.03, 1.04, .38, side * .575, .12, .20, OAK) for side in (-1, 1)] + [b(1.12, .02, .34, 0, y, .19, OAK) for y in (.46, .80)]
-    paints = [BLUE, "#7d1d2a r0.6", "#23483a r0.6", "#4a2c1e r0.6", "#23376e r0.6"]
-    for row, y in enumerate((.12, .48, .82)): # Part books
-        x, k = -.52, 0
-        while x < .50:
-            w = .018 + .009 * ((k * 7 + row * 3) % 4)
-            h = .23 + .012 * ((k * 5 + row) % 5)
-            if (k + row * 4) % 11 != 7:
-                q.append(b(w, h, .17, x + w / 2, y, .18, paints[(k // 5 + row) % 5]))
-            x, k = x + w + .0025, k + 1
+    for row, y in enumerate((.12, .48, .82)): # Part books and scores, standing with their backs out, some leaning at the end of a row
+        x, k = -.545, 0
+        while x < .47:
+            name = ("Anthems", "Anthems", "HymnGreen", "Anthems", "Bible", "HymnBlue", "Anthems", "HymnRed")[(k + row * 3) % 8]
+            if (k + row * 4) % 13 == 9:
+                x += .05
+            q.append(shelved(name, x, y, .285))
+            x, k = x + PRINTED[name][1] + .0015, k + 1
     return prop(q, script=SCRIPT + "press")
 
 
@@ -135,6 +134,7 @@ PROPS = {
     C + "lamp": prop([], script=SCRIPT + "lamp"), C + "standard": standard(),
     C + "credence": prop([hit(.90, .86, .42, 0, 0, .21)], models=[model_of("credence")], script=SCRIPT + "credence"),
     C + "chest": chest(), C + "press": press(), C + "pegs": pegs(),
+    C + "psalm_board": prop([b(2.62, .52, .030, 0, 0, .015, OAK), b(2.76, .055, .055, 0, .50, .0275, OAK, r=.014), b(2.80, .025, .075, 0, .55, .0375, OAK, r=.008), b(2.76, .055, .055, 0, -.035, .0275, OAK, r=.014)] + [b(.055, .50, .050, side * 1.345, .01, .025, OAK, r=.014) for side in (-1, 1)] + [b(.05, .10, .06, side * 1.0, -.11, .03, OAK, r=.012) for side in (-1, 1)] + [b(2.52, .006, .003, 0, y, .0315, GILT) for y in (.045, .475)] + [b(.006, .436, .003, side * 1.257, .045, .0315, GILT) for side in (-1, 1)]),
     C + "bench": bench(1.9, 3), C + "form": bench(1.5, 2, False),
 }
 
@@ -162,7 +162,8 @@ def place():
         paper("choir_hale", 3.25, 9.30, 196, 0.445, "cathedral_choir/hale", NAVE), paper("choir_leaflet", 3.3, 7.02, 12, 0.445, "cathedral_choir/seats", NAVE), paper("choir_words", 7.9, 9.31, 172, 0.445, "cathedral_choir/words", NAVE),
         {**P("choir_list", "document", 10.0, 14.83, 180, 1.55, text="cathedral_choir/list", standing=True), "storey": NAVE},
         paper("choir_evensong", 7.0, 7.02, 4, 0.445, "cathedral_choir/evensong", NAVE),
-        *[carve(f"choir_psalm_{i}", 15.0, 14.845, 180, 2.05 - 0.22 * i, line, h, NAVE, spacing=0.06, depth=0.012) for i, (line, h) in enumerate((("SERVE THE LORD WITH GLADNESS", 0.11), ("PSALM 100", 0.08)))],
+        {**P("choir_psalm_board", C + "psalm_board", 15.0, 14.85, 180, 1.72), "storey": NAVE},
+        *[carve(f"choir_psalm_{i}", 15.0, 14.809, 180, 2.03 - 0.19 * i, line, h, NAVE, material=GILT, spacing=0.06, depth=0.006) for i, (line, h) in enumerate((("SERVE THE LORD WITH GLADNESS", 0.11), ("PSALM 100", 0.08)))],
     ]
     lights = [glow("choir_stall_glow_n", ROW_X, 6.9, 1.7, 0.5, 4.5, storey=NAVE), glow("choir_stall_glow_s", ROW_X, 9.4, 1.7, 0.5, 4.5, storey=NAVE), glow("choir_altar_glow", 18.0, MIDDLE, 2.6, 0.7, 6, storey=NAVE), glow("choir_aisle_glow", 12.4, 13.4, 2.4, 0.5, 5, storey=NAVE)]
     return {"props": props, "lights": lights}

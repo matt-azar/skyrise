@@ -1,67 +1,123 @@
-[gd_scene format=4]
-; built from 8844a153f6603aef0e093358953130e2 as c6cd0a55378465b9680755d747030d84
+[gd_scene format=3]
+; built from 1d4b079a7b8a23662caa5edb89d8e8ef as 2b592c42e044b68fa19b1be7a6b668f7
 
-[ext_resource type="Material" path="res://art/materials/cathedral_carved.tres" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_books/fittings.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/cathedral_cloister_skep/cathedral_cloister_skep.gltf" id="ext_2"]
 [ext_resource type="Script" path="res://game/props/cathedral/cloister_bees.gd" id="ext_3"]
 
-[sub_resource type="ArrayMesh" id="box_1"]
-_surfaces = [{
-"aabb": AABB(-0.695, 0, -0.26999998, 1.39, 0.55, 0.53999996),
-"attribute_data": PackedByteArray("rRvMPuGDTz/JZ9074YNPP60bzD4IHzw/yWfdOwgfPD/CFDk/ED74O8IUOT822eQ+psgnPxA++DumyCc/NtnkPpHPOj6rqmo/yWfdO6uqaj+Rzzo+hA9+P8ln3TuED34/B1NkPoQPfj+tG8w+hA9+PwdTZD6rqmo/rRvMPquqaj/JZx0/NtnkPslnHT8QPvg7aN3gPjbZ5D5o3eA+ED74O60bzD4ffDA/yWfdOx98MD+tG8w+CB/8Psln3TsIH/w+N5hiP6OLbj8cTFE/o4tuPzeYYj8IHzw/HExRPwgfPD8cTFE/NtnkPjeYYj822eQ+HExRPwAAgD43mGI/AACAPmjd4D4IHzw/aN3gPsIHXz/JZx0/CB88P8lnHT/CB18/PutGP6OLbj+myCc/o4tuPz7rRj8IHzw/psgnPwgfPD8wRX4/yiZbPxX5bD/KJls/MEV+P4QPfj8V+Ww/hA9+PzBFfj/CB58+FflsP8IHnz4wRX4/NtnkPhX5bD822eQ+N5hiP110UT4cTFE/XXRRPjeYYj8QPvg7HExRPxA++DufdUM/H3wwP7vBVD8ffDA/n3VDPwgf/D67wVQ/CB/8Pmjd4D4IH/w+TJEPPwgf/D5o3eA+H3wwP0yRDz8ffDA/whQ5Px98MD8q8hk/H3wwP8IUOT8IH/w+KvIZPwgf/D4wRX4/ED74OxX5bD8QPvg7MEV+P9lkEz4V+Ww/2WQTPrRucD8IH/w+mCJfPwgf/D60bnA/PvggP5giXz8++CA/rRvMPsIHXz/JZ907wgdfP60bzD7KJls/yWfdO8omWz8+60Y/ED74Oz7rRj822eQ+n3VDPxA++DufdUM/NtnkPrvBVD+MLno/psgnP4wuej+7wVQ/hA9+P6bIJz+ED34/aN3gPoQPfj/JZx0/hA9+P2jd4D6MLno/yWcdP4wuej+tG8w+NtnkPsln3Ts22eQ+rRvMPgAAgD7JZ907AACAPq0bzD5ddFE+yWfdO110UT6tG8w+ED74O8ln3TsQPvg7"),
-"format": 34359742503,
-"index_count": 144,
-"index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4AMAAxADIAMQAzADIANAA1ADYANQA3ADYAOAA5ADoAOQA7ADoAPAA9AD4APQA/AD4AQABBAEIAQQBDAEIARABFAEYARQBHAEYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A"),
-"lods": [0.32546127, PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYASABJAEoASQBLAEoATABNAE4ATQBPAE4AUABRAFIAUQBTAFIAVABVAFYAVQBXAFYAWABZAFoAWQBbAFoAXABdAF4AXQBfAF4A")],
-"material": ExtResource("ext_1"),
-"name": "cathedral_carved",
-"primitive": 3,
-"uv_scale": Vector4(0, 0, 0, 0),
-"vertex_count": 96,
-"vertex_data": PackedByteArray("zcwsv83MDD8AAIA+zcwsP83MDD8AAIA+zcwsv4/C9T4AAIA+zcwsP4/C9T4AAIA+zcwsP83MDD8AAIC+zcwsv83MDD8AAIC+zcwsP4/C9T4AAIC+zcwsv4/C9T4AAIC+zcwsP83MDD8AAIA+zcwsP83MDD8AAIC+zcwsP4/C9T4AAIA+zcwsP4/C9T4AAIC+zcwsv83MDD8AAIC+zcwsv83MDD8AAIA+zcwsv4/C9T4AAIC+zcwsv4/C9T4AAIA+zcwsP83MDD8AAIA+zcwsv83MDD8AAIA+zcwsP83MDD8AAIC+zcwsv83MDD8AAIC+zcwsv4/C9T4AAIA+zcwsP4/C9T4AAIA+zcwsv4/C9T4AAIC+zcwsP4/C9T4AAIC+pHAdv4/C9T49Clc+7FH4vo/C9T49Clc+pHAdvwAAAAA9Clc+7FH4vgAAAAA9Clc+7FH4vo/C9T49Cle+pHAdv4/C9T49Cle+7FH4vgAAAAA9Cle+pHAdvwAAAAA9Cle+7FH4vo/C9T49Clc+7FH4vo/C9T49Cle+7FH4vgAAAAA9Clc+7FH4vgAAAAA9Cle+pHAdv4/C9T49Cle+pHAdv4/C9T49Clc+pHAdvwAAAAA9Cle+pHAdvwAAAAA9Clc+7FH4vo/C9T49Clc+pHAdv4/C9T49Clc+7FH4vo/C9T49Cle+pHAdv4/C9T49Cle+pHAdvwAAAAA9Clc+7FH4vgAAAAA9Clc+pHAdvwAAAAA9Cle+7FH4vgAAAAA9Cle+7FH4Po/C9T49Clc+pHAdP4/C9T49Clc+7FH4PgAAAAA9Clc+pHAdPwAAAAA9Clc+pHAdP4/C9T49Cle+7FH4Po/C9T49Cle+pHAdPwAAAAA9Cle+7FH4PgAAAAA9Cle+pHAdP4/C9T49Clc+pHAdP4/C9T49Cle+pHAdPwAAAAA9Clc+pHAdPwAAAAA9Cle+7FH4Po/C9T49Cle+7FH4Po/C9T49Clc+7FH4PgAAAAA9Cle+7FH4PgAAAAA9Clc+pHAdP4/C9T49Clc+7FH4Po/C9T49Clc+pHAdP4/C9T49Cle+7FH4Po/C9T49Cle+7FH4PgAAAAA9Clc+pHAdPwAAAAA9Clc+7FH4PgAAAAA9Cle+pHAdPwAAAAA9Cle+hesxv+tR+D5wPYo+hesxP+tR+D5wPYo+hesxv8P16D5wPYo+hesxP8P16D5wPYo+hesxP+tR+D5wPYq+hesxv+tR+D5wPYq+hesxP8P16D5wPYq+hesxv8P16D5wPYq+hesxP+tR+D5wPYo+hesxP+tR+D5wPYq+hesxP8P16D5wPYo+hesxP8P16D5wPYq+hesxv+tR+D5wPYq+hesxv+tR+D5wPYo+hesxv8P16D5wPYq+hesxv8P16D5wPYo+hesxP+tR+D5wPYo+hesxv+tR+D5wPYo+hesxP+tR+D5wPYq+hesxv+tR+D5wPYq+hesxv8P16D5wPYo+hesxP8P16D5wPYo+hesxv8P16D5wPYq+hesxP8P16D5wPYq+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+//3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
-}]
-blend_shape_mode = 0
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(1.39, 0.07, 0.54)
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(1.35, 0.07, 0.5)
+size = Vector3(0.15, 0.48, 0.36)
 
 [sub_resource type="BoxShape3D" id="box_3"]
-size = Vector3(0.13, 0.48, 0.42)
-
-[sub_resource type="BoxShape3D" id="box_4"]
 size = Vector3(0.4, 0.38, 0.4)
 
-[sub_resource type="BoxShape3D" id="box_5"]
+[sub_resource type="BoxShape3D" id="box_4"]
 size = Vector3(0.36, 0.34, 0.36)
 
 [node name="CathedralCloisterSkeps" type="StaticBody3D" unique_id=1474237799]
 script = ExtResource("ext_3")
 
-[node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
-mesh = SubResource("box_1")
-
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.515, 0)
-shape = SubResource("box_2")
+shape = SubResource("box_1")
 
 [node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.24, 0)
-shape = SubResource("box_3")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.24, 0)
+shape = SubResource("box_2")
 
 [node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.24, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.24, 0)
+shape = SubResource("box_2")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.74, -0.02)
 shape = SubResource("box_3")
 
 [node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.74, -0.02)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.72, -0.02)
 shape = SubResource("box_4")
 
-[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.28, 0.72, -0.02)
-shape = SubResource("box_5")
+[node name="Fittings5" parent="." unique_id=1487817055 instance=ExtResource("ext_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.474, 0)
 
-[node name="CathedralCloisterSkep6" parent="." unique_id=801857080 instance=ExtResource("ext_2")]
+[node name="alms" parent="Fittings5" index="0" unique_id=1108872446]
+visible = false
+
+[node name="leaflets" parent="Fittings5" index="1" unique_id=1753393217]
+visible = false
+
+[node name="leg" parent="Fittings5" index="2" unique_id=1270043913]
+visible = false
+
+[node name="panel" parent="Fittings5" index="3" unique_id=102962945]
+visible = false
+
+[node name="slab_250" parent="Fittings5" index="5" unique_id=2027339625]
+visible = false
+
+[node name="twin" parent="Fittings5" index="6" unique_id=1109567091]
+visible = false
+
+[node name="vise" parent="Fittings5" index="7" unique_id=1109624040]
+visible = false
+
+[node name="Fittings6" parent="." unique_id=1487817056 instance=ExtResource("ext_1")]
+transform = Transform3D(1.13, 0, 0, 0, 1.13, 0, 0, 0, 1.13, -0.48, 0, 0)
+
+[node name="alms" parent="Fittings6" index="0" unique_id=1148007839]
+visible = false
+
+[node name="leaflets" parent="Fittings6" index="1" unique_id=1821194594]
+visible = false
+
+[node name="panel" parent="Fittings6" index="3" unique_id=1394430914]
+visible = false
+
+[node name="slab_135" parent="Fittings6" index="4" unique_id=2095139852]
+visible = false
+
+[node name="slab_250" parent="Fittings6" index="5" unique_id=2095141002]
+visible = false
+
+[node name="twin" parent="Fittings6" index="6" unique_id=1148702484]
+visible = false
+
+[node name="vise" parent="Fittings6" index="7" unique_id=1148759433]
+visible = false
+
+[node name="Fittings7" parent="." unique_id=1487817057 instance=ExtResource("ext_1")]
+transform = Transform3D(1.13, 0, 0, 0, 1.13, 0, 0, 0, 1.13, 0.48, 0, 0)
+
+[node name="alms" parent="Fittings7" index="0" unique_id=1187143232]
+visible = false
+
+[node name="leaflets" parent="Fittings7" index="1" unique_id=1888995971]
+visible = false
+
+[node name="panel" parent="Fittings7" index="3" unique_id=538415235]
+visible = false
+
+[node name="slab_135" parent="Fittings7" index="4" unique_id=15457581]
+visible = false
+
+[node name="slab_250" parent="Fittings7" index="5" unique_id=15458731]
+visible = false
+
+[node name="twin" parent="Fittings7" index="6" unique_id=1187837877]
+visible = false
+
+[node name="vise" parent="Fittings7" index="7" unique_id=1187894826]
+visible = false
+
+[node name="CathedralCloisterSkep8" parent="." unique_id=801857082 instance=ExtResource("ext_2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 0.55, -0.02)
 
-[node name="CathedralCloisterSkep7" parent="." unique_id=801857081 instance=ExtResource("ext_2")]
+[node name="CathedralCloisterSkep9" parent="." unique_id=801857083 instance=ExtResource("ext_2")]
 transform = Transform3D(-0.68943995, 0, 0.57850885, 0, 0.9, 0, -0.57850885, 0, -0.68943995, 0.28, 0.55, -0.02)
+
+[editable path="Fittings5"]
+[editable path="Fittings6"]
+[editable path="Fittings7"]

@@ -3,7 +3,8 @@ extends Prop
 ## The cathedral at a twentieth of its size, cut open down the nave. A brass pointer
 ## chooses a storey, whose candles light, and the eye goes down to look into it.
 ##
-## The still parts are in tools/floors/cathedral_school.py, which uses the same numbers.
+## tools/cathedral/school_sculpt.py makes the cathedral, and its table is in
+## tools/floors/cathedral_school.py. Both use the same numbers.
 
 const BASE := 0.80
 const SMALL_BY := 1.0 / 20.0
@@ -12,11 +13,11 @@ const HINT := "[W] [S]  Another storey      [A] [D]  Look along      [Esc]  Step
 const REACH := 0.72
 ## Where the flames of each storey are: [x, height above its floor, z] in the model.
 const FLAMES: Array[Array] = [
-	[[-0.8, 0.07, 0.3], [-0.55, 0.05, 0.42], [-0.2, 0.08, 0.2], [0.2, 0.08, 0.2], [0.0, 0.05, 0.40], [0.55, 0.06, 0.3], [0.8, 0.07, 0.24]],
-	[[-0.9, 0.09, 0.2], [-0.57, 0.11, 0.16], [-0.38, 0.11, 0.16], [-0.19, 0.11, 0.16], [0.0, 0.11, 0.16], [0.19, 0.11, 0.16], [0.38, 0.11, 0.16], [0.60, 0.07, 0.34], [0.615, 0.075, 0.35], [0.63, 0.07, 0.34], [0.645, 0.065, 0.35], [0.865, 0.085, 0.31], [0.935, 0.085, 0.31]],
-	[[-0.72, 0.06, 0.42], [-0.57, 0.09, 0.15], [-0.30, 0.055, 0.17], [0.0, 0.09, 0.15], [0.31, 0.09, 0.15], [0.9, 0.09, 0.2]],
-	[[-0.9, 0.09, 0.15], [-0.45, 0.09, 0.15], [-0.17, 0.03, 0.29], [0.17, 0.09, 0.15], [0.45, 0.09, 0.15]],
-	[[-0.8, 0.05, 0.2], [-0.3, 0.05, 0.3], [0.2, 0.05, 0.3], [0.7, 0.05, 0.3]],
+	[[-0.8, 0.047, 0.36], [-0.6, 0.047, 0.36], [-0.03, 0.058, 0.39], [0.03, 0.058, 0.39], [0.3, 0.05, 0.2], [0.7, 0.03, 0.34], [-0.3, 0.05, 0.2]],
+	[[-0.665, 0.115, 0.325], [-0.475, 0.115, 0.325], [-0.285, 0.115, 0.325], [-0.095, 0.115, 0.325], [0.095, 0.115, 0.325], [0.285, 0.115, 0.325], [0.475, 0.115, 0.325], [0.962, 0.083, 0.375], [0.962, 0.083, 0.445]],
+	[[-0.79, 0.046, 0.47], [-0.57, 0.07, 0.15], [-0.30, 0.066, 0.145], [0.0, 0.07, 0.15], [0.31, 0.1, 0.15], [0.9, 0.07, 0.2]],
+	[[-0.9, 0.07, 0.15], [-0.45, 0.07, 0.15], [-0.17, 0.07, 0.2], [0.17, 0.07, 0.15], [0.45, 0.07, 0.15], [0.62, 0.07, 0.15]],
+	[[-0.52, 0.05, 0.4], [-0.3, 0.05, 0.36], [0.2, 0.05, 0.36], [0.7, 0.05, 0.36]],
 ]
 
 var storey := 1
@@ -35,8 +36,9 @@ func _ready() -> void:
 		for flame: Array in FLAMES[i]:
 			var at := Vector3(flame[0], height(i) + float(flame[1]), flame[2])
 			pieces.append([Shapes.sphere(Vector3(0.006, 0.013, 0.006), Blocks.material("#ffd48a g4"), 6), at])
-		# Light on the wall behind, as candles would throw it
-		pieces.append([Blocks.box_mesh(Vector3(1.95, (4.3 if i != 1 else 4.6) * SMALL_BY, 0.001), "#c98d4e r1 g0.55"), Vector3(0, height(i) + 2.3 * SMALL_BY, 0.109)])
+		# Light on the wall behind, as candles would throw it. The roof slopes down to where that wall would be.
+		if i < 4:
+			pieces.append([Blocks.box_mesh(Vector3(1.95, (4.3 if i != 1 else 4.6) * SMALL_BY, 0.001), "#c98d4e r1 g0.55"), Vector3(0, height(i) + 2.3 * SMALL_BY, 0.109)])
 		var lights := part(Ironwork.join(pieces), Vector3.ZERO)
 		_lit.append(lights)
 	_pointer = pivot(Vector3(1.055, height(storey), 0.47))

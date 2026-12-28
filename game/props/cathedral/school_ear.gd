@@ -1,6 +1,6 @@
 class_name CathedralSchoolEar
 extends Prop
-## One of two bronze dishes in the wall of the north passage, 25 m apart. The curved vault carries
+## One of two brass dishes in the wall of the north passage, 25 m apart. The curved vault carries
 ## sound from one to the other: the transept's clock to the west one, the wind at the west end to
 ## the east one. A tap, and the player's own steps, come back a moment later.
 
@@ -25,8 +25,10 @@ var _organ_at := -INF
 func _ready() -> void:
 	add_to_group(PAIR)
 	_far = loop("loop_cathedral_nave_wind" if east else "loop_cathedral_transept_tick", MOUTH, SILENT, 5.0)
-	handle("Tap the bronze dish", Vector3(0.44, 0.5, 0.1), Vector3(0, 1.62, 0.05), func(_player: Player) -> void: tap())
-	handle("Listen at the bronze dish", Vector3(0.6, 0.62, 0.08), Vector3(0, 1.05, 0.04), func(_player: Player) -> void: listen())
+	handle("Tap the brass dish", Vector3(0.4, 0.4, 0.1), Vector3(0, 1.5, 0.06), func(_player: Player) -> void: tap())
+	handle("Listen at the brass dish", Vector3(0.56, 0.2, 0.09), Vector3(0, 1.2, 0.05), func(_player: Player) -> void: listen())
+	var carved := words("WHISPER HERE", 0.042, Vector3(0, 0.0075, 0.664), Color("c79a45"), "serif_bold")
+	carved.rotation.x = -PI / 2.0
 	FloorManager.when_complete(_start)
 
 

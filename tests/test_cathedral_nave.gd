@@ -108,7 +108,7 @@ func test_cathedral_nave_pews() -> void:
 	await stand(board, Vector3(0.0, 0, 1.5))
 	await use(_handle(board, "Change"), "the hymn board")
 	equal(int(board.rows[0]), 63, "the next hymn")
-	var seat := (await enter("NavePewsNorth_2_1")).find_children("*", "Seat", true, false)[0] as Seat
+	var seat := (await enter("NavePewNorth2")).find_children("*", "Seat", true, false)[0] as Seat
 	seat.use(game.player)
 	await settle()
 	var hymnal := _handle(things, "Open a hymnal")
@@ -123,6 +123,20 @@ func test_cathedral_nave_pews() -> void:
 	things.restore(things.capture())
 	check(things.down.has(0), "not remembered")
 	game.player.stand()
+
+
+## Matt: "There should be enough space to walk through rows."
+func test_cathedral_nave_rows_can_be_walked_through() -> void:
+	var ahead := await enter("NavePewNorth2")
+	var behind := await enter("NavePewNorth3")
+	var x := (ahead.global_position.x - 0.37 + behind.global_position.x + 0.27) / 2.0
+	var from := Vector3(x, ahead.global_position.y, ahead.global_position.z + 1.6)
+	game.player.place(from, 0.0, 0.0) # In the middle way, facing north into the row.
+	await settle()
+	Input.action_press(&"forward")
+	await wait_until(func() -> bool: return game.player.global_position.z < ahead.global_position.z - 1.0, 6.0, "the far end of the row")
+	Input.action_release(&"forward")
+	check(absf(game.player.global_position.x - x) < 0.15, "pushed aside in the row")
 
 
 func test_cathedral_nave_pulpit_can_be_climbed() -> void:

@@ -56,7 +56,7 @@ func _ready() -> void:
 	remember()
 	rounded(Vector3(SPREAD.x + 0.03, 0.01, SPREAD.y + 0.02), 0.003, Vector3(0, 0.005, 0), "cathedral_transept_blue")
 	rounded(Vector3(SPREAD.x + 0.004, 0.02, SPREAD.y), 0.004, Vector3(0, 0.02, 0), "#d9cda8 r0.95")
-	box(Vector3(0.012, 0.002, 0.12), Vector3(0.02, 0.031, SPREAD.y / 2.0 + 0.03), "#7d1d2a r0.7")
+	box(Vector3(0.012, 0.0015, 0.12), Vector3(0.02, 0.026, SPREAD.y / 2.0 + 0.03), "#7d1d2a r0.7")
 	_sheet = SubViewport.new()
 	_sheet.size = PIXELS
 	_sheet.disable_3d = true
@@ -72,7 +72,7 @@ func _ready() -> void:
 	material.emission_energy_multiplier = 0.1
 	material.roughness = 0.85
 	material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
-	part(CathedralTransept.sheet(SPREAD, material), Vector3(0, 0.0308, 0)).rotation.x = -PI / 2.0
+	part(CathedralNaveLeaves.leaves(SPREAD, material, 0.0345), Vector3.ZERO)
 	var pen := pivot(Vector3(0.34, 0.012, 0.02))
 	pen.rotation.y = 0.25
 	tube([Vector3(0, 0, 0.09), Vector3(0, 0.004, 0), Vector3(0.012, 0.02, -0.11)], 0.0025, "#d8d2c2 r0.8", pen)

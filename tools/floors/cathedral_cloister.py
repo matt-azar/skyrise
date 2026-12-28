@@ -143,8 +143,8 @@ def mary():
 
 def skeps():
     """Two straw hives on a stone shelf, with a card about the candles."""
-    q = [s(1.35, 0.07, 0.5, 0, 0.48, 0, CARVED), *[s(0.13, 0.48, 0.42, x, 0, 0, CARVED) for x in (-0.55, 0.55)], b(1.39, 0.03, 0.54, 0, 0.455, 0, CARVED), hit(0.4, 0.38, 0.4, -0.34, 0.55, -0.02), hit(0.36, 0.34, 0.36, 0.28, 0.55, -0.02)]
-    return prop(q, models=[scan("skep", -0.34, 0.55, -0.02), scan("skep", 0.28, 0.55, -0.02, 140, 0.9)], script=SCRIPT + "bees")
+    q = [hit(1.39, 0.07, 0.54, 0, 0.48, 0), *[hit(0.15, 0.48, 0.36, x, 0, 0) for x in (-0.48, 0.48)], hit(0.4, 0.38, 0.4, -0.34, 0.55, -0.02), hit(0.36, 0.34, 0.36, 0.28, 0.55, -0.02)]
+    return prop(q, models=[fitting("slab_135", 0, 0.474, 0), *[{**fitting("leg", x), "scale": 1.13} for x in (-0.48, 0.48)], scan("skep", -0.34, 0.55, -0.02), scan("skep", 0.28, 0.55, -0.02, 140, 0.9)], script=SCRIPT + "bees")
 
 
 def sundial():
@@ -153,14 +153,15 @@ def sundial():
 
 
 def garden_bench():
-    q = [s(1.5, 0.05, 0.42, 0, 0.42, 0, OAK_LOOSE, r=0.012), *[s(0.09, 0.42, 0.36, x, 0, 0, CARVED) for x in (-0.58, 0.58)]]
+    q = [s(1.5, 0.05, 0.42, 0, 0.42, 0, OAK_LOOSE, r=0.012), *[hit(0.15, 0.42, 0.34, x, 0, 0) for x in (-0.54, 0.54)]]
     q += [b(1.5, 0.09, 0.03, 0, y, -0.21 - (y - 0.5) * 0.18, OAK_LOOSE, r=0.008) for y in (0.55, 0.69, 0.83)] + [b(0.06, 0.5, 0.045, x, 0.44, -0.235, OAK_LOOSE, turn=[-9, 0, 0]) for x in (-0.6, 0, 0.6)]
-    return prop(q, seats=[{"at": [x, 0.47, 0.02], "size": [0.62, 0.9, 0.5]} for x in (-0.36, 0.36)], merge=True)
+    return prop(q, seats=[{"at": [x, 0.47, 0.02], "size": [0.62, 0.9, 0.5]} for x in (-0.36, 0.36)], models=[fitting("leg", x) for x in (-0.54, 0.54)], merge=True)
 
 
 def wall_bench(long, seats):
-    q = [s(long, 0.09, 0.42, 0, 0.37, 0.21, CARVED), b(long, 0.03, 0.45, 0, 0.45, 0.225, CARVED, r=0.01)] + [s(0.16, 0.38, 0.36, x, 0, 0.18, CARVED) for x in [(-0.5 + i / (seats - 1)) * (long - 0.4) for i in range(seats)]]
-    return prop(q, seats=[{"at": [rn((i - (seats - 1) / 2) * 0.78), 0.48, 0.23], "size": [0.66, 0.9, 0.5]} for i in range(seats)], merge=True)
+    """A stone bench 2.5 m long on three scrolled feet, its back at z = 0."""
+    q = [hit(long, 0.09, 0.42, 0, 0.40, 0.22), *[hit(0.15, 0.40, 0.33, x, 0, 0.22) for x in (-0.95, 0, 0.95)]]
+    return prop(q, models=[fitting("slab_250", 0, 0.402, 0.225), *[{**fitting("leg", x, 0, 0.225), "scale": 0.965} for x in (-0.95, 0, 0.95)]], seats=[{"at": [rn((i - (seats - 1) / 2) * 0.78), 0.48, 0.23], "size": [0.66, 0.9, 0.5]} for i in range(seats)])
 
 
 def carrel():

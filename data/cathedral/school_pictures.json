@@ -35,6 +35,14 @@
   "about": "Saint Jerome in His Study. Albrecht Dürer, 1514.",
   "ratio": 0.76
  },
+ "gradual": {
+  "about": "Mary as Queen of Heaven, in the first letter of a chant. A leaf from a gradual, about 1425.",
+  "ratio": 0.7611
+ },
+ "nativity": {
+  "about": "The Nativity. Gerard David, about 1485.",
+  "ratio": 0.7033
+ },
  "david": {
   "about": "David Playing the Harp before Saul. Lucas van Leyden, about 1508.",
   "ratio": 0.7244

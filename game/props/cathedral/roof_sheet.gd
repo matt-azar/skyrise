@@ -12,10 +12,12 @@ const PATH := "res://art/pictures/cathedral_roof/%s.jpg"
 @export var width := 0.8
 @export var height := 1.6
 @export var cloth := true ## Hangs in folds and has a back, with a crossbar and a pole behind it.
+@export var lying := 0.0 ## Degrees that it leans back, for a drawing on a desk.
 @export var pole := 2.35 ## How tall the pole is, or 0 for none.
 
 
 func _ready() -> void:
+	rotate_object_local(Vector3.RIGHT, -deg_to_rad(lying))
 	var paint := StandardMaterial3D.new()
 	paint.albedo_texture = load(PATH % picture) as Texture2D
 	paint.roughness = 0.85

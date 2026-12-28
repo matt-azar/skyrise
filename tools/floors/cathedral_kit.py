@@ -108,6 +108,84 @@ def standing(names, x, y, z):
     return made
 
 
+def open_book(x, y, z, yaw=0, turn=None, scale=None):
+    """A book lying open, with old pages, from tools/cathedral/engine_models.py. `y` is what it lies on."""
+    return {**model("cathedral_book", x, y, z, yaw, scale, turn=turn), "scene": "res://art/models/cathedral_engine/book.glb"}
+
+
+# --- Books for the pews and desks, from tools/cathedral/book_models.py. A book lies with its spine to -X and its head to -Z.
+
+PRINTED = {"HymnBlue": (.132, .0272, .192), "HymnRed": (.132, .0272, .192), "HymnGreen": (.132, .0262, .192), "PrayerBlack": (.104, .0222, .152), "PrayerTan": (.108, .0242, .158), "Bible": (.158, .0442, .225), "Anthems": (.176, .0172, .244)}
+
+
+def printed(name, middle, tilt=0.0, yaw=0.0):
+    """One of them round its middle, turned by `yaw` on a surface that is then tilted by `tilt` about X."""
+    w, h, d = PRINTED[name]
+    a, c = math.radians(tilt), math.radians(yaw)
+    # The angles as Godot takes them, around y, then x, then z.
+    turn = [math.degrees(math.asin(max(-1, min(1, math.sin(a) * math.cos(c))))), math.degrees(math.atan2(math.sin(c), math.cos(a) * math.cos(c))), math.degrees(math.atan2(math.sin(a) * math.sin(c), math.cos(a)))]
+    x, y, z = middle
+    return b(w, h, d, x, y - h / 2, z, "none", turn=[rn(t) for t in turn], solid=False, shape="model", scene="res://art/models/cathedral_books/cathedral_books.glb", only=name)
+
+
+def laid(name, x, y, z, yaw=0.0):
+    """Lying flat at height `y`."""
+    return printed(name, (x, y + PRINTED[name][1] / 2, z), 0, yaw)
+
+
+def on_slope(board, tilt, u, v, up=0.0):
+    """A place on a sloping board, given as size and `at` in the way of `b`: `u` along X and `v` down the slope from its middle, `up` off its face."""
+    (_, h, _), (x, y, z), a = board[0:3], board[3:6], math.radians(tilt)
+    up += h / 2
+    return x + u, y + h / 2 + up * math.cos(a) - v * math.sin(a), z + up * math.sin(a) + v * math.cos(a)
+
+
+def rested(name, board, tilt, u, v, yaw=0.0):
+    """Lying on a sloping board."""
+    return printed(name, on_slope(board, tilt, u, v, PRINTED[name][1] / 2 + .0004), tilt, yaw)
+
+
+def lip(board, tilt, wide, mat, way=1, high=.022, deep=.016):
+    """The strip along a sloping board's low edge that keeps books from sliding off. `way` is where that edge is, +Z or -Z."""
+    x, y, z = on_slope(board, tilt, 0, way * (board[2] / 2 - deep / 2 + .002), high / 2 - .004)
+    return b(wide, high, deep, x, y - high / 2, z, mat, turn=[tilt, 0, 0])
+
+
+FITTINGS = "res://art/models/cathedral_books/fittings.glb" # From the same file
+FITTED = {"panel": (.23, .56, .024), "twin": (.44, .60, .016)}
+
+
+def carved(only, half, high, x, y, z, turn=0):
+    """A traceried panel against a board whose face is at `z`, `half` as wide as it is and `high`, turned about the upright axis."""
+    w, h, d = FITTED[only]
+    return b(half * 2, high, d, x, y, z, "none", turn=[0, turn, 0] if turn else None, solid=False, shape="model", scene=FITTINGS, only=only, fit=[rn(half * 2 / w), rn(high / h), 1])
+
+
+def recess(half, high, x, y, z, turn=0, dark="cathedral_oak_dark"):
+    """A traceried arch over darker wood, on a face that looks toward `turn`."""
+    a = math.radians(turn)
+    return [prism(pointed_outline(half * .9, high * .63, high * .34, 0, 4), .004, x + math.sin(a) * .002, y + high * .01, z + math.cos(a) * .002, dark, turn=[0, turn, 0]), carved("panel", half, high, x + math.sin(a) * .001, y, z + math.cos(a) * .001, turn)]
+
+
+def fitting(only, x=0, y=0, z=0, yaw=0, turn=None):
+    """Another of its parts, for a prop's `models`."""
+    return {**model("cathedral_books", x, y, z, yaw, only=[only], turn=turn), "scene": FITTINGS}
+
+
+def shelved(name, x, y, front):
+    """Standing on a shelf from `x` on, with its back out to +Z at `front`."""
+    w, h, d = PRINTED[name]
+    return b(w, h, d, x + h / 2, y + d / 2 - h / 2, front - w / 2, "none", turn=[90, 90, 0], solid=False, shape="model", scene="res://art/models/cathedral_books/cathedral_books.glb", only=name)
+
+
+def racked(name, x, y, back, askew=0.0, lean=7.0):
+    """Standing on a shelf at `y`, leaning on a board whose face is at z = `back`, its front cover to -Z."""
+    w, h, d = PRINTED[name]
+    a, t = math.radians(lean), math.radians(abs(askew))
+    middle = y + (d / 2 * math.cos(t) + w / 2 * math.sin(t)) * math.cos(a) + h / 2 * math.sin(a)
+    return printed(name, (x, middle, back - h / 2 * math.cos(a) - d / 2 * math.sin(a) - .001), lean - 90, 180 + askew)
+
+
 def glow(id, x, z, y=2.4, e=1.0, r=7.0, c=CANDLE, storey=0, rep=None):
     """Baked light from candles, a lamp or a window. It costs nothing once the floor is baked."""
     return {**Lt(id, x, z, y, (0.2, 0.2), e, r, c, panel=False, rep=rep), **({"storey": storey} if storey else {})}

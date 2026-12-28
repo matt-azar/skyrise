@@ -49,10 +49,10 @@ def edge_pier(wide=0.52):
 def pendant():
     """Hangs where a vault comes down with nothing under it, in front of the elevator."""
     m = Mesh()
-    m.lathe([[0, 1.87], [0.035, 1.875], [0.05, 1.90], [0.03, 1.925], [0.06, 1.945], [0.13, 1.985], [0.19, 2.035], [0.215, 2.09], [0.215, 2.12], [0.17, 2.14], [0.16, 2.2]], (0, 0, 0), CARVED, 16)
+    m.lathe([[0, 2.13], [0.04, 2.134], [0.09, 2.15], [0.15, 2.17], [0.17, 2.185], [0.16, 2.2]], (0, 0, 0), CARVED, 16)
     for i in range(8): # Leaves
         a = math.pi * i / 4
-        m.ball((0.028, 0.055, 0.045), (0.165 * math.sin(a), 2.03, 0.165 * math.cos(a)), CARVED, 8)
+        m.ball((0.03, 0.022, 0.035), (0.13 * math.sin(a), 2.168, 0.13 * math.cos(a)), CARVED, 8)
     return m
 
 
@@ -395,7 +395,10 @@ def basin():
     hole = opening(0.36, 1.45, 0.42, 0.98, 0, 12)
     path = np.column_stack([np.vstack([[(0.36, 0.95)], arch(0.36, 0.42, (0, 1.45), 12), [(-0.36, 0.95)]]), np.zeros(27)])
     m.sweep(path, [(-0.015, 0), (-0.015, 0.04), (0.01, 0.055), (0.03, 0.04), (0.05, 0.075), (0.085, 0.075), (0.10, 0.04), (0.10, 0)], CARVED, up=(0, 0, 1), sharp=50)
-    m.slab(hole, 0.012, "cathedral_ashlar", z=0.006, faces="front")
+    # The back goes down into the bowl, so that the wall's rough stones don't show inside it.
+    inner = [(0.31, 0.945), (0.295, 0.93), (0.27, 0.85), (0.18, 0.80), (0.0, 0.785)]
+    bowl = Polygon([(r * 1.05, y) for r, y in inner] + [(-r * 1.05, y) for r, y in inner[-2::-1]] + [(-0.325, 0.985), (0.325, 0.985)])
+    m.slab(hole.union(bowl), 0.012, "cathedral_ashlar", z=0.006, faces="front")
     # Half a bowl standing out from the wall, on a tapering foot
     t = np.linspace(-math.pi / 2, math.pi / 2, 25)
     prof = [[0.05, 0.50], [0.07, 0.52], [0.09, 0.56], [0.075, 0.60], [0.14, 0.66], [0.25, 0.73], [0.33, 0.80], [0.36, 0.86], [0.375, 0.87], [0.375, 0.93], [0.36, 0.945], [0.31, 0.945], [0.295, 0.93], [0.27, 0.85], [0.18, 0.80], [0.0, 0.785]]

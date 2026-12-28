@@ -1,13 +1,9 @@
 [gd_scene format=4]
-; built from d99ab41ef307467b1d9baaa3610bf6a7 as e261d5191dddf9ce95c32b8f051ca8de
+; built from 2bac02752e07786a6c189b0364d5262e as 95fbf495e6276980855547a78831947e
 
 [ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_1"]
-[ext_resource type="Script" path="res://game/props/cathedral/nave_staff.gd" id="ext_2"]
-
-[sub_resource type="StandardMaterial3D" id="paint_8fb06b153f"]
-resource_name = "#3a281c r0.5"
-albedo_color = Color(0.22745098, 0.15686275, 0.10980392, 1)
-roughness = 0.5
+[ext_resource type="Material" path="res://art/materials/cathedral_oak_dark.tres" id="ext_2"]
+[ext_resource type="Script" path="res://game/props/cathedral/nave_staff.gd" id="ext_3"]
 
 [sub_resource type="StandardMaterial3D" id="paint_7d8f4baf6c"]
 resource_name = "#25272a r0.55 m0.7"
@@ -34,8 +30,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 36,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYA"),
-"material": SubResource("paint_8fb06b153f"),
-"name": "#3a281c r0.5",
+"material": ExtResource("ext_2"),
+"name": "cathedral_oak_dark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
@@ -59,7 +55,7 @@ blend_shape_mode = 0
 size = Vector3(0.4, 1.2, 0.1)
 
 [node name="CathedralNaveStaff" type="StaticBody3D" unique_id=1467366362]
-script = ExtResource("ext_2")
+script = ExtResource("ext_3")
 
 [node name="Model" type="MeshInstance3D" parent="." unique_id=1275654483]
 mesh = SubResource("box_1")

@@ -47,6 +47,14 @@ def table(w, d, h, mat=OAK_LOOSE):
     return [s(w, .05, d, 0, h-.05, 0, mat, r=.012), *legs(w-.08, d-.08, h-.05, mat), b(w-.14, .08, .025, 0, h-.13, d/2-.07, mat), b(w-.14, .08, .025, 0, h-.13, -d/2+.07, mat), b(w-.16, .05, .04, 0, .12, 0, mat), hit(w-.1, h, d-.1, 0, 0, 0)]
 
 
+LODGE = "res://art/models/cathedral_workshop/lodge.glb"
+
+
+def made(part, x=0, y=0, z=0, yaw=0, scale=1.0):
+    """One of the masons' things from tools/cathedral/workshop_models.py."""
+    return {**model(part, x, y, z, yaw, scale=scale, only=[part]), "scene": LODGE}
+
+
 def stool(h=.46):
     return prop([hit(.3, h-.04, .3, 0, 0, 0)], models=[made_of("stool_plain", scale=rn(h / .478))], seats=[{"at": [0, h, 0], "size": [.5, .8, .5]}], merge=True)
 
@@ -108,10 +116,8 @@ def crane():
 
 
 def eye():
-    q = [b(.62, .012, .05, 0, 0, z, OAK) for z in (-.29, .29)] + [b(.05, .012, .6, x, 0, 0, OAK) for x in (-.29, .29)] + [b(.5, .004, .48, 0, .002, 0, "#0d0b0a r1")]
-    q += [lathe([[0, .01], [.06, 0], [.12, .04], [.15, .1], [.143, .1], [.11, .045], [0, .02]], .72, 0, .5, "#7a5a3a r0.6", 20)]
-    q += [b(.03, .003, .045, .72+.055*math.sin(i*2.4)*(i % 3)/2, .03+.004*(i % 5), .5+.055*math.cos(i*2.4)*(i % 4)/3, "#b3202c r0.8", turn=[12*(i % 3), 50*i, 9*(i % 4)]) for i in range(16)]
-    return scripted("eye", q)
+    q = [b(.5, .004, .48, 0, .002, 0, "#0d0b0a r1")]
+    return scripted("eye", q, models=[made("hatch"), made("petal_bowl", .72, 0, .5)])
 
 
 def bosses():
@@ -158,23 +164,9 @@ def ladder():
     return scripted("ladder", q, merge=True)
 
 
-def centering(half=1.1, rise=1.7):
+def centering():
     """The timber form an arch is built on, leaning on a wall."""
-    q = []
-    for z in (0, .42):
-        c = (rise*rise-half*half)/(2*half); r = half+c; last = math.atan2(rise, c)
-        for sx in (-1, 1):
-            for i in range(6):
-                a0, a1 = last*i/6, last*(i+1)/6
-                pts = [[sx*(r*math.cos(a)-c), .12+r*math.sin(a)] for a in (a0, a1)]+[[sx*((r-.15)*math.cos(a)-c), .12+(r-.15)*math.sin(a)] for a in (a1, a0)]
-                q.append(prism(pts, .045, 0, 0, z, PALEOAK))
-        q += [b(2*half, .14, .05, 0, 0, z, PALEOAK), b(.1, rise-.1, .05, 0, .1, z, PALEOAK), b(.08, 1.15, .05, -.42, .12, z, PALEOAK, turn=[0, 0, -28]), b(.08, 1.15, .05, .42, .12, z, PALEOAK, turn=[0, 0, 28])]
-    c = (rise*rise-half*half)/(2*half); r = half+c; last = math.atan2(rise, c)
-    for sx in (-1, 1): # Laggings
-        for i in range(11):
-            a = last*(i+.5)/11
-            q.append(b(.12, .025, .5, sx*(r*math.cos(a)-c), .12+r*math.sin(a)-.0, .21, PLANK, turn=[0, 0, sx*(math.degrees(a)-90)]))
-    return prop(q+[hit(2*half, 1.7, .5, 0, 0, .21)], merge=True)
+    return prop([hit(2.2, 1.7, .5, 0, 0, .21)], models=[made("centering")], merge=True)
 
 
 def planks():
@@ -195,37 +187,32 @@ def bucket(x, z, full=None):
 
 def yard():
     """What stands about where people work: buckets, a broom, a coil of rope."""
-    q = [*bucket(0, 0, "#cfc7b2 r0.95"), *bucket(.34, .1), tube([[-.42, 0, -.02], [-.3, 1.4, -.26]], .012, PALEOAK), lathe([[0, 0], [.07, 0], [.05, .2], [.015, .3], [0, .3]], -.44, 0, 0, STRAW, 10)]
-    q += [tube([[.75+(.19-.008*k)*math.cos(a*math.tau/14), .02+.03*k, .1+(.19-.008*k)*math.sin(a*math.tau/14)] for a in range(15)], .016, ROPEY, sides=6) for k in range(5)]
-    return prop(q, merge=True)
+    q = [*bucket(0, 0, "#cfc7b2 r0.95"), *bucket(.34, .1)]
+    return prop(q, models=[model("mall_broom", -.42, .0, .02, turn=[-9, 12, 3]), made("coil", .75, 0, .1)], merge=True)
 
 
 def banker():
     top = .62
     q = [b(.96, .09, .62, 0, top-.09, 0, OAK_LOOSE, r=.01), *[b(.14, top-.09, .14, x, 0, z, OAK_LOOSE) for x in (-.36, .36) for z in (-.2, .2)], b(.8, .1, .06, 0, .14, -.2, OAK_LOOSE), b(.8, .1, .06, 0, .14, .2, OAK_LOOSE)]
-    q += [b(.52, .03, .3, 0, top, .0, "#6d5a3c r0.95"), b(.09, .5, .06, 0, top, -.23, OAK_LOOSE, turn=[-14, 0, 0]), hit(.96, top, .62, 0, 0, 0), hit(.46, .42, .2, 0, top, -.06)]
+    q += [b(.09, .36, .06, 0, top, -.23, OAK_LOOSE, turn=[-14, 0, 0]), hit(.96, top, .62, 0, 0, 0), hit(.46, .42, .2, 0, top, -.06)]
     # The heap of fresh blocks beside it.
     q += [b(.44, .2, .44, .94, 0, -.05, CARVED_LOOSE, r=.012), b(.43, .2, .43, 1.0, .205, 0, CARVED_LOOSE, r=.012, turn=[0, 12, 0]), b(.42, .2, .42, .95, .41, -.04, CARVED_LOOSE, r=.012, turn=[0, -7, 0]), hit(.55, .62, .5, .97, 0, -.02)]
-    q += chips(1.7, 1.2, 40, 0, .75)
-    return scripted("banker", q, merge=True)
-
-
-def chips(w, d, n, x=0, z=0):
-    return [b(.012+.02*((i*7) % 5)/5, .006+.006*(i % 3), .012+.014*((i*3) % 4)/4, x+w*((i*.7548777) % 1-.5)*(.45+.55*((i*.31) % 1)), 0, z+d*((i*.5698403) % 1-.5)*(.45+.55*((i*.47) % 1)), ["#d8cdb4 r0.95", "#c4b89c r0.95"][i % 2], turn=[0, 41*i, 0]) for i in range(n)]
+    return scripted("banker", q, models=[made("sacking", 0, top, 0), made("spalls", 0, 0, .75)], merge=True)
 
 
 def old_banker():
     """The second bench, with a boss that has only its dome, a square and a pencil."""
     q = [s(1.3, .1, .7, 0, .52, 0, OAK_LOOSE, r=.01), *[b(.16, .52, .16, x, 0, z, OAK_LOOSE) for x in (-.5, .5) for z in (-.22, .22)], hit(1.3, .52, .7, 0, 0, 0), hit(.7, .3, .6, -.2, .62, 0)]
-    q += [b(.3, .004, .03, .42, .62, .1, STEEL_), b(.03, .004, .2, .285, .62, .185, STEEL_), tube([[.3, .626, -.1], [.47, .626, -.06]], .004, "#7d1d2a r0.5", sides=6), *chips(1.6, 1.0, 26, 0, .7)]
-    return prop(q, models=[cut("roof_boss_blank", -.2, .62, 0)], merge=True)
+    q += [b(.3, .004, .03, .42, .62, .1, STEEL_), b(.03, .004, .2, .285, .62, .185, STEEL_), tube([[.3, .626, -.1], [.47, .626, -.06]], .004, "#7d1d2a r0.5", sides=6)]
+    return prop(q, models=[made("boss_half", -.2, .62, 0), made("spalls_b", 0, 0, .7)], merge=True)
 
 
 STEEL_ = "#8b9298 r0.35 m0.85"
 
 
 def rack():
-    q = [s(1.75, .1, .05, 0, 1.52, .03, OAK_LOOSE), b(1.75, .06, .08, 0, 1.1, .04, OAK_LOOSE), b(1.8, .9, .02, 0, .95, .01, PALEOAK), b(1.86, .05, .14, 0, 1.85, .06, OAK_LOOSE)]
+    q = [s(1.75, .1, .05, 0, 1.52, .03, OAK_LOOSE), b(1.75, .06, .08, 0, 1.1, .04, OAK_LOOSE), b(1.86, .05, .14, 0, 1.85, .06, OAK_LOOSE)]
+    q += [b(1.74, .174, .018, 0, .953 + .179 * i, .01, "cathedral_pipes_deal") for i in range(5)] + [b(.06, .9, .045, x, .95, .0225, OAK_LOOSE) for x in (-.9, .9)]
     q += [cyl(.012, .1, x, 1.5, .08, IRON, turn=[80, 0, 0]) for x in (-.685, -.555, -.465, -.335)]
     return scripted("tools", q, merge=True)
 
@@ -256,10 +243,7 @@ def profiles():
 
 def desk():
     q = table(1.5, .7, .76)
-    q += [b(1.0, .02, .5, -.1, .79, -.03, OAK_LOOSE, turn=[7, 0, 0]), b(.72, .003, .42, -.12, .815, -.03, PAPER, turn=[7, 0, 0])]
-    # The drawing of the niche
-    ink = "#3a2c20 r0.95"
-    q += [b(.004, .001, .2, x, .8185, .0, ink, turn=[7, 0, 0]) for x in (-.3, -.2)] + [b(.004, .001, .13, -.275, .8245, -.115, ink, turn=[7, -25, 0]), b(.1, .001, .004, -.25, .806, .1, ink, turn=[7, 0, 0])]
+    q += [b(1.0, .02, .5, -.1, .79, -.03, OAK_LOOSE, turn=[7, 0, 0]), b(.36, .003, .46, .20, .810, -.03, PAPER, turn=[7, 5, 0])]
     q += [cyl(.07, .1, .6, .76, -.2, BRONZE), *[tube([[.6, .84, -.2], [.6+.03*math.sin(i*2), .98, -.2+.03*math.cos(i*2)]], .004, c, sides=6) for i, c in enumerate(("#7d1d2a r0.5", "#1f3f94 r0.5", PALEOAK, PALEOAK))]]
     return prop(q, merge=True)
 
@@ -272,8 +256,7 @@ def tea_table(): return scripted("tea", table(.8, .5, .74), merge=True)
 
 
 def trunk():
-    q = [s(.95, .42, .5, 0, .04, 0, "#3d4a3a r0.8", r=.015), b(.97, .05, .52, 0, .42, 0, "#33402f r0.8", r=.015), *[b(.05, .45, .53, x, .035, 0, LEATHER) for x in (-.3, .3)], b(.09, .1, .02, 0, .32, .255, BRASS), *[b(.9, .04, .05, 0, 0, z, OAK_LOOSE) for z in (-.18, .18)]]
-    return scripted("radio", q, merge=True)
+    return scripted("radio", [hit(.94, .5, .5, 0, 0, 0)], models=[model("basement_trunk_green", 0, 0, 0, scale=1.12)])
 
 
 def chess_table(): return scripted("chess", [lathe([[0, 0], [.2, 0], [.21, .03], [.06, .08], [.04, .2], [.05, .5], [.12, .66], [0, .66]], 0, 0, 0, OAK_LOOSE, 18), s(.66, .04, .66, 0, .66, 0, OAK_LOOSE, r=.012), hit(.5, .66, .5, 0, 0, 0)], merge=True)
@@ -283,16 +266,12 @@ def shelf():
     q = [b(.03, 1.5, .26, x, 0, 0, OAK_LOOSE) for x in (-.55, .55)] + [b(1.1, .03, .26, 0, y, 0, OAK_LOOSE) for y in (.08, .5, .92, 1.34)] + [b(1.1, 1.5, .015, 0, 0, -.13, OAK_LOOSE), hit(1.13, 1.5, .28, 0, 0, 0)]
     q += standing(["Blue", "Brown", "Red", "Ochre", "Plum", "Sage", "Oxblood", "Blue", "Red", "Sage", "Ochre"], -.5, .95, .02) + [closed("Green", .24, .95, .0, 97), closed("Ochre", .24, .985, .0, 84)]
     q += standing(["Sage", "Ochre", "Plum", "Green", "Blue", "Red", "Sage", "Brown", "Plum", "Blue"], -.1, .53, .02) + standing(["Plum", "Red", "Blue", "Ochre", "Brown", "Sage", "Red"], -.5, .11, .02) + [closed("Brown", -.34, .53, .0, 92), closed("Red", -.34, .573, .0, 80)]
-    q += [lathe([[0, 0], [.05, 0], [.055, .02], [.05, .12], [.04, .14], [.04, .15], [0, .15]], .36, 1.37, 0, "#1f3f94 r0.35", 16), b(.2, .1, .14, -.32, 1.37, 0, "#b9ab8b r0.9"), lathe([[0, 0], [.04, 0], [.04, .09], [0, .09]], .02, 1.37, 0, "#7d1d2a r0.6", 14)]
-    return prop(q, merge=True)
+    return prop(q, models=[made("jars", 0, 1.37, 0)], merge=True)
 
 
 def horse():
-    """A shaving horse, for making pegs, and the pegs."""
-    q = [s(1.5, .07, .28, 0, .42, 0, PALEOAK, r=.02), *[tube([[x, 0, z*1.7], [x*.86, .44, z]], .025, PALEOAK, sides=7) for x in (-.62, .62) for z in (-.09, .09)], b(.55, .04, .2, .38, .6, 0, PALEOAK, turn=[0, 0, 12]), b(.05, .16, .16, .2, .47, 0, PALEOAK), b(.07, .72, .04, .5, .14, .13, PALEOAK, turn=[0, 0, -8]), b(.07, .72, .04, .5, .14, -.13, PALEOAK, turn=[0, 0, -8]), b(.08, .07, .3, .555, .78, 0, PALEOAK), hit(.7, .42, .26, .3, 0, 0)]
-    q += [b(.025, .025, .22, .35+.04*(i % 7), .0+.026*(i//7), .42+.02*(i % 3), "#c9b48c r0.8", turn=[0, 7*(i % 5), 0]) for i in range(20)]
-    q += [b(.05, .004, .02, -.3+.9*((i*31) % 47)/47, 0, .2+.4*((i*17) % 29)/29, "#d8c49a r0.9", turn=[20*(i % 3), 47*i, 0]) for i in range(30)]
-    return prop(q, seats=[{"at": [-.42, .5, 0], "yaw": 90, "size": [.5, .9, .5]}], merge=True)
+    """A shaving horse, for making pegs and shingles, with what has come off it."""
+    return prop([hit(.7, .42, .26, .3, 0, 0)], models=[made("shaving_horse")], seats=[{"at": [-.42, .5, 0], "yaw": 90, "size": [.5, .9, .5]}], merge=True)
 
 
 def lodge_beams():
@@ -315,15 +294,7 @@ def works():
 
 def ribs():
     """Boards sawn to the curve of ribs, leaning on a wall."""
-    def bow(r, sweep, wide):
-        n = 9
-        outer = [[r*math.sin(sweep*(i/n-.5)), r*math.cos(sweep*(i/n-.5))] for i in range(n+1)]
-        inner = [[(r-wide)*math.sin(sweep*(i/n-.5)), (r-wide)*math.cos(sweep*(i/n-.5))] for i in range(n, -1, -1)]
-        low = min(p[1] for p in inner)
-        return [[rn(x), rn(y-low)] for x, y in outer+inner]
-    q = [prism(bow(rr, a, w), .018, x, .01, .05+.022*i, m, turn=[-5, 0, 0]) for i, (x, rr, a, w, m) in enumerate(((-1.05, .95, 2.0, .2, PLANK), (.25, 1.3, 1.5, .16, PALEOAK), (1.35, .8, 2.1, .18, OLD)))]
-    q += [prism([[-.34, 0], [.34, 0], [0, 1.28]], .016, .72, .01, .14, PALEOAK, turn=[-6, 0, 0])]
-    return prop(q, merge=True)
+    return prop([hit(3.4, 1.2, .25, 0, 0, .1)], models=[made("templates")], merge=True)
 
 
 def cast_shelves():
@@ -352,9 +323,9 @@ def cast_cross():
 def copy_bench():
     """A capital being copied: the plaster on the left, the new stone on the right with its lower half still square."""
     q = table(1.5, .66, .62)
-    q += [scan("casts", "capital_tall", -.36, .62, 0, 0, 1.1), s(.44, .22, .44, .36, .62, 0, CARVED_LOOSE, r=.01), scan("casts", "capital_tall", .36, .64, 0, 0, 1.08), *chips(1.7, 1.1, 46, 0, .5)]
+    q += [scan("casts", "capital_tall", -.36, .62, 0, 0, 1.1), s(.44, .22, .44, .36, .62, 0, CARVED_LOOSE, r=.01), scan("casts", "capital_tall", .36, .64, 0, 0, 1.08)]
     q += [tube([[-.05, .627, .2], [.0, .627, .02], [.05, .627, .2]], .005, STEEL_, sides=6), b(.03, .004, .26, .02, .622, -.12, STEEL_), b(.2, .004, .03, .105, .6225, -.235, STEEL_)]
-    return prop(q+[hit(1.2, .5, .5, 0, .62, 0)], merge=True)
+    return prop(q+[hit(1.2, .5, .5, 0, .62, 0)], models=[made("spalls_b", .1, 0, .5, 180)], merge=True)
 
 
 def blocks():
@@ -498,8 +469,8 @@ def attic():
     # Along the north wall: the banners between the stairs and the elevator, crosses and lead east of it.
     a += [K(f"banner_{i}", "banner", rn(-7.5+1.05*i), 1.62, 0, which=i) for i in range(5)] + [K("cross_stand", "cross_stand", 3.6, 1.62), K("lead", "lead", 5.9, 1.95), K("planks_north", "planks", 8.6, 1.95), K("planks_west", "planks", -18.9, 3.2, 90)]
     # The masons' corner, for their breaks.
-    a += [K("rug", "rug", -17.6, 8.5), K("trunk", "trunk", -19.35, 6.2, 90, high=.47), K("den_tea", "tea", -19.4, 7.9, 90), K("shelf", "shelf", -19.62, 9.7, 90), K("chess", "chess", -17.6, 10.2, high=.7), K("stool_1", "stool", -17.6, 9.35), K("stool_2", "stool", -18.4, 10.3), K("stool_3", "stool", -18.55, 7.75), K("den_chair", "chair", -18.3, 6.5, 20)]
-    a += [paper("roof_den_note", -19.3, 6.62, 75, .478, "cathedral_roof/den", ROOF), paper("roof_chess_card", -17.37, 10.43, 20, .705, "cathedral_roof/chess", ROOF), paper("roof_bosses_list", -1.9, 4.72, 180, 1.5, "cathedral_roof/bosses", ROOF, standing=True)]
+    a += [K("rug", "rug", -17.6, 8.5), K("trunk", "trunk", -19.35, 6.2, 90, high=.5), K("den_tea", "tea", -19.4, 7.9, 90), K("shelf", "shelf", -19.62, 9.7, 90), K("chess", "chess", -17.6, 10.2, high=.7), K("stool_1", "stool", -17.6, 9.35), K("stool_2", "stool", -18.4, 10.3), K("stool_3", "stool", -18.55, 7.75), K("den_chair", "chair", -18.3, 6.5, 20)]
+    a += [paper("roof_den_note", -19.34, 6.58, 75, .512, "cathedral_roof/den", ROOF), paper("roof_chess_card", -17.37, 10.43, 20, .705, "cathedral_roof/chess", ROOF), paper("roof_bosses_list", -1.9, 4.72, 180, 1.5, "cathedral_roof/bosses", ROOF, standing=True)]
     a += [paper("roof_eye_note", -4.5, 7.75, 20, .004, "cathedral_roof/eye", ROOF), paper("roof_wheel_card", 10.93, 6.87, 0, 1.18, "cathedral_roof/wheel", ROOF, standing=True)]
     a += [K("horse", "horse", 18.2, 9.4, 200), K("planks_east", "planks", 17.9, 6.6, 90), K("yard_east", "yard", 16.4, 10.5), K("wind_attic", "wind", 0, LANE, spots=[[-10, 3.8, 0], [10, 3.8, 0]], noise="loop_cathedral_roof_attic", loudness=-12.0, extent=[20.5, 4.0, 5.5])]
     return a
@@ -520,11 +491,11 @@ def lodge():
     """The masons' lodge: benches along the north light, the tracing floor and desk to the south, and the casts in the southeast."""
     a = [K(f"beam_{i}", "beam", x, -10) for i, x in enumerate((-6, -2, 2, 6))]
     a += [K("banker", "banker", -1.6, -14.2), K("old_banker", "old_banker", -3.6, -12.3), K("rack", "rack", 1.7, -14.83), K("grindstone", "grindstone", 3.9, -13.7), K("tracing", "tracing", -.7, -6.8, 180), K("profiles", "profiles", -7.88, -13.0, 90), K("blocks", "blocks", 6.5, -14.4), K("copy_bench", "copy_bench", 2.6, -11.7, 90)]
-    a += [K("desk", "desk", -5.6, -5.55, 180), K("desk_chair", "chair", -5.6, -6.3, 0), K("lodge_shelf", "shelf", -7.72, -7.3, 90), K("lodge_yard", "yard", -7.0, -14.4), K("ribs", "ribs", 7.88, -12.3, -90)]
+    a += [K("desk", "desk", -5.6, -5.55, 180), K("desk_drawing", "drawing", -5.42, -5.728, 180, .790, picture="drawings", which=1, down=1, width=.3, height=.42, cloth=False, pole=0.0, lying=83.0), K("desk_chair", "chair", -5.6, -6.3, 0), K("lodge_shelf", "shelf", -7.72, -7.3, 90), K("lodge_yard", "yard", -7.0, -14.4), K("ribs", "ribs", 7.88, -12.3, -90)]
     a += [K("casts", "casts", 5.0, -5.62, 180), K("cast_lady", "cast_lady", 7.45, -7.3, -90), K("cast_david", "cast_david", 2.45, -5.45, 180), K("cast_cross", "cast_cross", 7.86, -10.75, -90, 1.5)]
     a += [K("drawing_rose", "drawing", -6.35, -5.12, 180, 1.35, picture="drawings", which=0, down=1, width=.7, height=.98, cloth=False, pole=0.0), K("drawing_arches", "drawing", 1.35, -5.12, 180, 1.35, picture="drawings", which=1, down=1, width=.7, height=.98, cloth=False, pole=0.0), K("drawing_pier", "drawing", -5.5, -5.12, 180, 1.35, picture="drawings", which=2, down=1, width=.7, height=.98, cloth=False, pole=0.0)]
     a += [K("lodge_lantern", "lantern_long", -2, -12.9, 0, 2.45, real=True), K("lodge_lantern_2", "lantern_long", 6, -7.2, 0, 2.45)]
-    a += [paper("roof_osric_1", -5.25, -5.7, 170, .765, "cathedral_roof/osric_1", ROOF), paper("roof_osric_2", -6.22, -5.75, 200, .765, "cathedral_roof/osric_2", ROOF), paper("roof_osric_3", -.86, -14.03, 12, .626, "cathedral_roof/osric_3", ROOF), paper("roof_tracing_card", 1.42, -5.25, 180, 1.0, "cathedral_roof/tracing", ROOF, standing=True)]
+    a += [paper("roof_osric_1", -5.25, -5.7, 170, .765, "cathedral_roof/osric_1", ROOF), paper("roof_osric_2", -6.22, -5.75, 200, .765, "cathedral_roof/osric_2", ROOF), paper("roof_osric_3", -.65, -14.23, 12, .612, "cathedral_roof/osric_3", ROOF), paper("roof_tracing_card", 1.42, -5.25, 180, 1.0, "cathedral_roof/tracing", ROOF, standing=True)]
     return a
 
 
@@ -541,4 +512,4 @@ station = lambda name, level, x, z, node: view(name, level, x, z, 0, station=f"G
 VIEWS = [view("walk", 78, 8.6, 13.6, 80, 0), view("cross", 78, -14.8, 13.4, 88, 6), view("saints", 78, 0.3, 13.1, 66, 0), view("angel", 78, -6.5, 13.6, 139, -4), view("lion", 78, -10.4, 13.6, 142, -4), view("spout", 78, -12.0, 13.4, 40, -4), view("vane", 78, 16.9, 12.4, 235, 20), view("shoes", 78, -11.4, 14.4, 0, -48),
     view("attic", 79, 0, 2.3, 118, 6), view("banners", 79, -2.6, 4.0, 62, 0), view("crane", 79, 6.4, 9.9, 312, 6), view("bosses", 79, -3.9, 2.6, 176, -20), view("den", 79, -14.6, 6.6, 118, -10), view("store", 79, 14.4, .4, 2, 0), view("palm", 79, 14.9, -10.0, 22, -4), view("shelves", 79, 11.2, -11.4, 62, -8), view("repair", 79, 17.0, -4.2, 282, -10),
     view("lodge", 79, 7.2, -8.8, 72, -4), view("benches", 79, .4, -10.6, 24, -10), view("casts", 79, 3.9, -8.6, 206, -10), view("lodge_desk", 79, -3.4, -8.4, 142, -8), view("blocks", 79, 2.8, -10.2, 318, -8),
-    station("carving", 79, -1.6, -13, "RoofBanker"), station("tracing", 79, -.7, -8, "RoofTracing"), station("wheel", 79, 12.4, 7.2, "RoofCrane"), station("peephole", 79, -3.8, 8.6, "RoofEye"), station("chess", 79, -17.6, 9.3, "RoofChess")]
+    view("boss", 79, -3.95, -11.45, -8, -38), view("horse", 79, 17.55, 8.25, 212, -30), view("hatch", 79, -3.35, MIDDLE+1.25, 0, -50), station("carving", 79, -1.6, -13, "RoofBanker"), station("tracing", 79, -.7, -8, "RoofTracing"), station("wheel", 79, 12.4, 7.2, "RoofCrane"), station("peephole", 79, -3.8, 8.6, "RoofEye"), station("chess", 79, -17.6, 9.3, "RoofChess")]

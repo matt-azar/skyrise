@@ -27,5 +27,4 @@ func _ready() -> void:
 func _make(parent: Node3D, place: Vector3) -> void:
 	var lying := pivot(place + Vector3(-0.07, 0.012, 0), parent)
 	lying.rotation = Vector3(0, 0, -PI / 2.0)
-	lathe([Vector2(0.003, 0), Vector2(0.011, 0.045), Vector2(0.011, 0.15), Vector2(0.0, 0.149)], Vector3.ZERO, "cathedral_pipes_metal", lying)
-	box(Vector3(0.012, 0.005, 0.004), Vector3(0, 0.048, 0.01), "#080706 r1", lying)
+	part(CathedralPipesKit.meshes()["whistle"], Vector3.ZERO, lying).rotation.y = PI / 2.0 # Mouth up

@@ -29,11 +29,11 @@ func _ready() -> void:
 	var radius: float = data.radius
 	# A disc of dark stone, with the path laid on it.
 	var disc := Shapes.lathe(PackedVector2Array([Vector2(radius + 0.05, 0), Vector2(radius + 0.05, 0.003), Vector2(0, 0.0031)]), Blocks.material("#2b2d33 r0.5"), 64)
-	part(disc, Vector3.ZERO)
-	part(Shapes.lathe(PackedVector2Array([Vector2(radius + 0.16, 0), Vector2(radius + 0.16, 0.0025), Vector2(radius + 0.05, 0.0026)]), Blocks.material("#a99a78 r0.6"), 64), Vector3.ZERO)
+	_lay(disc)
+	_lay(Shapes.lathe(PackedVector2Array([Vector2(radius + 0.16, 0), Vector2(radius + 0.16, 0.0025), Vector2(radius + 0.05, 0.0026)]), Blocks.material("#a99a78 r0.6"), 64))
 	_look = ShaderMaterial.new()
 	_look.shader = load("res://game/props/cathedral/nave_labyrinth.gdshader") as Shader
-	part(_ribbon(float(data.lane) / 2.0 - 0.035), Vector3.ZERO)
+	_lay(_ribbon(float(data.lane) / 2.0 - 0.035))
 	_middle(float(data.middle))
 	var near := Area3D.new()
 	near.collision_layer = 0
@@ -54,6 +54,11 @@ func _ready() -> void:
 		if body == _player:
 			_leave())
 	set_process(false)
+
+
+## The stones lie in layers of a millimeter or so. Twice that keeps them from flickering when seen from the gallery.
+func _lay(mesh: Mesh) -> void:
+	part(mesh, Vector3.ZERO).scale.y = 2.0
 
 
 func _ribbon(half: float) -> ArrayMesh:
@@ -98,7 +103,7 @@ func _middle(radius: float) -> void:
 	var arm := radius * 0.055
 	made.prism(PackedVector2Array([Vector2(-arm, -long), Vector2(arm, -long), Vector2(arm, arm), Vector2(long * 0.68, arm), Vector2(long * 0.68, arm * 3.0), Vector2(arm, arm * 3.0), Vector2(arm, long), Vector2(-arm, long),
 			Vector2(-arm, arm * 3.0), Vector2(-long * 0.68, arm * 3.0), Vector2(-long * 0.68, arm), Vector2(-arm, arm)]), 0.002, Vector3(0, 0.0066, 0), "#d8cba6 r0.6", Vector3(-90, -90, 0))
-	part(made.build(), Vector3.ZERO)
+	_lay(made.build())
 
 
 func _process(delta: float) -> void:

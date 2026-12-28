@@ -53,7 +53,7 @@ static func place_of(i: int) -> Vector3:
 func _build_cups() -> void:
 	var glass := ShaderMaterial.new()
 	glass.shader = load("res://game/props/cathedral/nave_cup.gdshader") as Shader
-	var cup := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.024, 0), Vector2(0.031, 0.03), Vector2(0.033, 0.072), Vector2(0.030, 0.072), Vector2(0.028, 0.045), Vector2(0, 0.044)]), glass, 12)
+	var cup := Shapes.lathe(PackedVector2Array([Vector2(0, 0), Vector2(0.024, 0), Vector2(0.031, 0.03), Vector2(0.033, 0.072), Vector2(0.030, 0.072), Vector2(0.028, 0.045), Vector2(0, 0.044)]), glass, 8)
 	_cups = MultiMesh.new()
 	_cups.transform_format = MultiMesh.TRANSFORM_3D
 	_cups.use_colors = true

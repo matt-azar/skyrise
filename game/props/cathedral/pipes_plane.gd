@@ -39,10 +39,7 @@ func _ready() -> void:
 	flat.material = _look
 	_sheet = part(flat, Vector3(0, TOP + 0.004, 0))
 	_plane = pivot(Vector3(-LONG / 2.0 + 0.1, TOP + 0.006, 0.3))
-	rounded(Vector3(0.24, 0.055, 0.07), 0.01, Vector3(0, 0.03, 0), "#6f4a2a r0.4", _plane)
-	box(Vector3(0.012, 0.1, 0.05), Vector3(0.01, 0.075, 0), "#8d9196 r0.3 m0.8", _plane).rotation.z = 0.5
-	rounded(Vector3(0.035, 0.08, 0.03), 0.012, Vector3(-0.08, 0.09, 0), "#6f4a2a r0.4", _plane)
-	ball(0.02, Vector3(0.09, 0.07, 0), "#6f4a2a r0.4", _plane)
+	part(CathedralPipesKit.tool("planing_plane"), Vector3.ZERO, _plane)
 	var curl := Shapes.tube(PackedVector3Array(_spiral()), 0.0022, Blocks.material("#d3d6da r0.25 m0.6"), 4)
 	var places: Array[Transform3D] = []
 	for i: int in CURLS:

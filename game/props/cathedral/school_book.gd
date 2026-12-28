@@ -46,12 +46,29 @@ func _ready() -> void:
 	_body = pivot(Vector3(-_page.x / 2.0, 0.004, 0), desk)
 	var tall := _page.y + 0.016
 	var brass := "#a8843f r0.32 m0.9"
-	part(Ironwork.join(_board(1.0, leather, brass, 0.0) + ([
+	var bands: Array[Array] = []
+	for k: int in 4:
+		var z := tall * (-0.33 + k * 0.22)
+		bands.append([Shapes.tube(PackedVector3Array([Vector3(-0.004, 0.03, z - 0.006), Vector3(-0.004, 0.03, z + 0.006)]), 0.031, Blocks.material(leather), 12), Vector3.ZERO])
+	part(Ironwork.join(bands + _board(1.0, leather, brass, 0.0) + ([
 		[Ironwork.box(Vector3(_page.x - 0.004, _thick, _page.y - 0.004), 0.003, "#cbb98f r0.95"), Vector3(_page.x / 2.0, 0.006 + _thick / 2.0, 0)],
 		[Shapes.tube(PackedVector3Array([Vector3(-0.004, 0.03, -tall / 2.0), Vector3(-0.004, 0.03, tall / 2.0)]), 0.027, Blocks.material(leather), 12), Vector3.ZERO],
 	] as Array[Array])), Vector3.ZERO, _body)
 	_cover = pivot(Vector3(0, 0.006 + _thick, 0), _body)
-	part(Ironwork.join(_board(1.0, leather, brass, 0.001) + ([
+	var dressed: Array[Array] = []
+	var gold := Blocks.material("#c39a4a r0.35 m0.7")
+	for inset: float in [0.034, 0.05]: # Two gilt lines round the board
+		var x0 := inset
+		var x1 := _page.x + 0.01 - inset
+		var z := tall / 2.0 - inset
+		dressed.append([Shapes.tube(PackedVector3Array([Vector3(x0, 0.0067, -z), Vector3(x1, 0.0067, -z), Vector3(x1, 0.0067, z), Vector3(x0, 0.0067, z), Vector3(x0, 0.0067, -z)]), 0.0012, gold, 4), Vector3.ZERO])
+	for x: float in [0.016, _page.x - 0.006]: # A boss on each corner plate, and two on the clasps
+		for z: float in [-tall / 2.0 + 0.016, tall / 2.0 - 0.016]:
+			dressed.append([Shapes.sphere(Vector3(0.018, 0.012, 0.018), Blocks.material(brass), 8), Vector3(x, 0.0085, z)])
+	for z: float in [-tall * 0.22, tall * 0.22]:
+		dressed.append([Ironwork.box(Vector3(0.055, 0.006, 0.024), 0.002, "#3a2418 r0.7"), Vector3(_page.x - 0.014, 0.0085, z)])
+		dressed.append([Ironwork.box(Vector3(0.012, 0.01, 0.028), 0.002, brass), Vector3(_page.x + 0.01, 0.0075, z)])
+	part(Ironwork.join(dressed + _board(1.0, leather, brass, 0.001) + ([
 		[Blocks.box_mesh(Vector3(0.05, 0.007, 0.05), brass), Transform3D(Basis(Vector3.UP, PI / 4.0), Vector3(_page.x / 2.0, 0.006, 0))],
 	] as Array[Array])), Vector3.ZERO, _cover)
 	_left = part(_sheet(-1.0), Vector3(0, 0.0, 0), _body)
@@ -76,7 +93,7 @@ func _ready() -> void:
 	for i: int in 9:
 		var t := i / 8.0
 		links.append(Vector3(_page.x * 0.42, 0.02 - 0.05 * sin(t * PI) + t * 0.29, -_page.y / 2.0 + 0.03 - t * 0.03))
-	part(Shapes.tube(links, 0.005, Blocks.material("#25272a r0.55 m0.7"), 5), Vector3.ZERO)
+	part(CathedralSchoolKit.chain(links), Vector3.ZERO)
 	_pose()
 
 

@@ -5401,7 +5401,8 @@ art/pictures/cathedral_school_leaves/chant_5.jpg,"Leaf from a Gradual: Decorated
 art/fonts/cathedral_school_black.ttf,UnifrakturMaguntia,https://fonts.google.com/specimen/UnifrakturMaguntia,"j. ""mach"" wust and Peter Wiegel",SIL OFL 1.1
 art/textures/cathedral_school_sky/earth.jpg,An old globe drawn by tools/cathedral/school_globes.py over the penthouse globe's map,https://www.naturalearthdata.com/,Natural Earth and Skyrise,Public domain
 art/textures/cathedral_school_sky/sky.png,A globe of the stars drawn by tools/cathedral/school_globes.py,http://tdc-www.harvard.edu/catalogs/bsc5.html,Yale Bright Star Catalogue and Skyrise,Public domain
-art/models/cathedral_school/,Sea birds and old instruments made by tools/cathedral/school_models.py,Made for Skyrise,Skyrise,Own work
+art/textures/cathedral_school_rugs/,Woven rugs drawn by tools/cathedral/school_rugs.py,Made for Skyrise,Skyrise,Own work
+art/models/cathedral_school/,"The cathedral's model, old instruments and their case, a harmonium, benches, a desk, a chest, stands, boards, a trolley, a folding chair, a flask, opera glasses and the whispering dishes made by tools/cathedral/school_sculpt.py",Made for Skyrise,Skyrise,Own work
 art/sounds/cathedral_school_*.ogg,"Bells, voices of the choir, paper, chalk and other small sounds made by tools/audio/cathedral_school.py",Made for Skyrise,Skyrise,Own work
 art/sounds/loop_cathedral_school_*.ogg,"Serpent, viol, hurdy-gurdy, fire and other steady sounds made by tools/audio/cathedral_school.py",Made for Skyrise,Skyrise,Own work
 art/pictures/cathedral_transept/dais.jpg,"The ring under the pendulum, drawn by tools/cathedral/transept_art.py",Made for Skyrise,Skyrise,Own work
@@ -6888,6 +6889,8 @@ art/pictures/cathedral_school_prints/wells.jpg,"Wells Cathedral , c. 1930",https
 art/pictures/cathedral_school_prints/canterbury.jpg,"Canterbury Cathedral, c. 1930",https://clevelandart.org/art/2014.266,"Herbert Gordon Warlow (British, 1885–1942), Cleveland Museum of Art",CC0
 art/pictures/cathedral_school_prints/lincoln.jpg,"Lincoln Cathedral, Interior, 1900–1942",https://clevelandart.org/art/1958.153,"Herbert Gordon Warlow (British, 1885–1942), Cleveland Museum of Art",CC0
 art/pictures/cathedral_school_prints/jerome.jpg,"St. Jerome in his Study, 1514",https://clevelandart.org/art/1972.29,"Albrecht Dürer (German, 1471–1528), Cleveland Museum of Art",CC0
+art/pictures/cathedral_school_prints/gradual.jpg,"Leaf from a Gradual with Historiated Initial (G): Mary as Queen of Heaven, c. 1425–1450",https://clevelandart.org/art/1928.652,Cleveland Museum of Art,CC0
+art/pictures/cathedral_school_prints/nativity.jpg,"The Nativity, c. 1485–90",https://clevelandart.org/art/1958.320,"Gerard David (Netherlandish, 1450/60–1523), Cleveland Museum of Art",CC0
 art/pictures/cathedral_school_prints/david.jpg,"David Playing the Harp before Saul, c. 1508",https://clevelandart.org/art/1923.774,"Lucas van Leyden (Netherlandish, 1494–about 1533), Cleveland Museum of Art",CC0
 art/pictures/cathedral_school_prints/cecilia.jpg,"Saint Cecilia and an Angel, c. 1617/1618 and c. 1621/1627",https://www.nga.gov/artworks/46172-saint-cecilia-and-angel,"Orazio Gentileschi and Giovanni Lanfranco, National Gallery of Art 1961.9.73",CC0
 art/pictures/cathedral_school_prints/rome.jpg,"Interior of Saint Peter's, Rome, c. 1754",https://www.nga.gov/artworks/50884-interior-saint-peters-rome,"Giovanni Paolo Panini, National Gallery of Art 1968.13.2",CC0
@@ -7065,3 +7068,6 @@ art/models/lab_files/,"The secret lab's crate store, briefing room and colonel's
 art/models/lab_front/,"The secret lab's front office, airlock and passages: counter, desks, cabinets, lockers and fittings, made by tools/secret_lab/office_front.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_life/,"Benches, equipment and glassware of the secret lab's life sciences rooms, made by tools/secret_lab/life_models.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_talks/,"Furniture, kitchen equipment and pies of the secret lab's canteen and interview rooms, made by tools/secret_lab/talks_models.py",Made for Skyrise,Skyrise,Own work
+art/models/cathedral_books/,"Hymnals, prayer books and Bibles for the cathedral's pews, with carved panels, stone benches, the alms box, leaflets and a bench vise, made by tools/cathedral/book_models.py",Made for Skyrise,Skyrise,Own work
+art/materials/cathedral_oak_dark.tres,"Darker oak, on the same texture as cathedral_oak",Made for Skyrise,Skyrise,Own work
+art/models/cathedral_workshop/,"Organ pipes and their rack, tool boards, voicing tools, casting furnace and bench tools for the organ workshop, and the masons' chisels, carving, hatch, shaving horse, centering and speaking tube, made by tools/cathedral/workshop_models.py",Made for Skyrise,Skyrise,Own work

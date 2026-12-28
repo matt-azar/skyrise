@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 1f36ab8571c7ba5964e330465570704d as 6ecfb0f2abcf9413bc8b0f35ae17f1d4
+; built from 9c3f330b603b9406b5d7d25520198441 as 6ecfb0f2abcf9413bc8b0f35ae17f1d4
 
 [ext_resource type="PackedScene" path="res://art/models/cathedral_crypt/pendant.glb" id="ext_1"]
 

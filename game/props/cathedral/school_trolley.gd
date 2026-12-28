@@ -15,8 +15,6 @@ func _ready() -> void:
 	handle("Stir the bucket", Vector3(0.34, 0.3, 0.34), Vector3(0.05, 0.36, -0.2), func(_player: Player) -> void:
 		sound("cathedral_school_pour", Vector3(0, 0.4, -0.2), -10.0, 0.8)
 		Captions.say(self, CathedralSchoolKit.words().bucket, 4.0))
-	# The mop's head, in the bucket
-	part(Shapes.sphere(Vector3(0.17, 0.12, 0.17), Blocks.material("#b9b09a r1"), 10), Vector3(0.12, 0.42, -0.24))
 
 
 func _push() -> void:

@@ -1,14 +1,10 @@
 [gd_scene format=4]
-; built from d1ed31fd01342415f9944d7273e81447 as 6b0e7591def7900bd241b8612514c57c
+; built from 20b194a0525010227a160a69869918f3 as 4ec4c729eeb13ccc6d52250571290801
 
 [ext_resource type="Material" path="res://art/materials/cathedral_oak.tres" id="ext_1"]
-[ext_resource type="PackedScene" path="res://art/models/cathedral_things/pad_nave_bench.glb" id="ext_2"]
-[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_3"]
-
-[sub_resource type="StandardMaterial3D" id="paint_fc56069db5"]
-resource_name = "#33231a r0.6"
-albedo_color = Color(0.2, 0.13725491, 0.101960786, 1)
-roughness = 0.6
+[ext_resource type="Material" path="res://art/materials/cathedral_oak_dark.tres" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/cathedral_things/pad_nave_bench.glb" id="ext_3"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_4"]
 
 [sub_resource type="ArrayMesh" id="box_1"]
 _surfaces = [{
@@ -30,8 +26,8 @@ _surfaces = [{
 "format": 34359742503,
 "index_count": 72,
 "index_data": PackedByteArray("AAABAAIAAQADAAIABAAFAAYABQAHAAYACAAJAAoACQALAAoADAANAA4ADQAPAA4AEAARABIAEQATABIAFAAVABYAFQAXABYAGAAZABoAGQAbABoAHAAdAB4AHQAfAB4AIAAhACIAIQAjACIAJAAlACYAJQAnACYAKAApACoAKQArACoALAAtAC4ALQAvAC4A"),
-"material": SubResource("paint_fc56069db5"),
-"name": "#33231a r0.6",
+"material": ExtResource("ext_2"),
+"name": "cathedral_oak_dark",
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 48,
@@ -51,7 +47,7 @@ mesh = SubResource("box_1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.435, 0)
 shape = SubResource("box_2")
 
-[node name="PadNaveBench2" parent="." unique_id=128774451 instance=ExtResource("ext_2")]
+[node name="PadNaveBench2" parent="." unique_id=128774451 instance=ExtResource("ext_3")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.459, 0)
 
 [node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
@@ -59,7 +55,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.495, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_3")
+script = ExtResource("ext_4")
 size = Vector3(0.6, 1, 0.5)
 prompt = "Sit down"
 
@@ -68,6 +64,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.495, 0)
 collision_layer = 4
 collision_mask = 0
 monitoring = false
-script = ExtResource("ext_3")
+script = ExtResource("ext_4")
 size = Vector3(0.6, 1, 0.5)
 prompt = "Sit down"

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from bda579ae8c9ed24f993df2ae7adfd42c as 8d05e7ed3dfb1fc81c44b0e946036811
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral_school/boards.glb" id="ext_1"]
+
+[node name="CathedralSchoolNameBoard" type="StaticBody3D" unique_id=1223047821]
+
+[node name="Boards0" parent="." unique_id=588954157 instance=ExtResource("ext_1")]
+
+[node name="honors" parent="Boards0" index="0" unique_id=2108222776]
+visible = false
+
+[node name="hymns" parent="Boards0" index="1" unique_id=2016501646]
+visible = false
+
+[editable path="Boards0"]

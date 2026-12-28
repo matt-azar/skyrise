@@ -80,10 +80,13 @@
       {"size": [0.05, 0.86, 0.3], "at": [-0.29, 0, 0.24], "material": "cathedral_oak_loose"},
       {"size": [0.05, 0.86, 0.3], "at": [0.29, 0, 0.24], "material": "cathedral_oak_loose"},
       {"size": [0.54, 0.5, 0.025], "at": [0, 0.26, 0.36], "material": "cathedral_oak_loose", "solid": false},
-      {"size": [0.68, 0.035, 0.36], "at": [0, 0.84, 0.22], "material": "cathedral_oak_loose", "turn": [14, 0, 0]},
-      {"size": [0.68, 0.03, 0.025], "at": [0, 0.8, 0.045], "material": "cathedral_oak_loose", "solid": false},
-      {"size": [0.2, 0.33, 0.012], "at": [0, 0.36, 0.342], "material": "#33231a r0.6", "solid": false, "shape": "prism", "points": [[0.1, 0], [0.1, 0.2], [0.0968, 0.2292], [0.0874, 0.2569], [0.0721, 0.282], [0.0518, 0.3032], [0.0274, 0.3194], [0, 0.33], [-0.0274, 0.3194], [-0.0518, 0.3032], [-0.0721, 0.282], [-0.0874, 0.2569], [-0.0968, 0.2292], [-0.1, 0.2], [-0.1, 0]]},
-      {"size": [0.14, 0.028, 0.19], "at": [0.1, 0.884, 0.2], "material": "none", "turn": [14, 82, 0], "solid": false, "shape": "model", "scene": "res://art/models/lib_things/books.glb", "only": "Blue"}
+      {"size": [0.68, 0.035, 0.36], "at": [0, 0.84, 0.22], "material": "cathedral_oak_loose", "turn": [-14, 0, 0], "solid": false},
+      {"size": [0.66, 0.022, 0.016], "at": [0, 0.8282, 0.0452], "material": "cathedral_oak_loose", "turn": [-14, 0, 0], "solid": false},
+      {"size": [0.66, 0.06, 0.3], "at": [0, 0.82, 0.22], "material": "none"},
+      {"size": [0.216, 0.4268, 0.004], "at": [0, 0.2944, 0.3455], "material": "cathedral_oak_dark", "turn": [0, 180, 0], "solid": false, "shape": "prism", "points": [[0.108, 0], [0.108, 0.2772], [0.1004, 0.3257], [0.0782, 0.3695], [0.0436, 0.4043], [0, 0.4268], [-0.0436, 0.4043], [-0.0782, 0.3695], [-0.1004, 0.3257], [-0.108, 0.2772], [-0.108, 0]]},
+      {"size": [0.24, 0.44, 0.024], "at": [0, 0.29, 0.3465], "material": "none", "turn": [0, 180, 0], "solid": false, "shape": "model", "scene": "res://art/models/cathedral_books/fittings.glb", "only": "panel", "fit": [1.0435, 0.7857, 1]},
+      {"size": [0.132, 0.0272, 0.192], "at": [-0.13, 0.8612, 0.159], "material": "none", "turn": [13.9652, -175.878, 0.9964], "solid": false, "shape": "model", "scene": "res://art/models/cathedral_books/cathedral_books.glb", "only": "HymnBlue"},
+      {"size": [0.104, 0.0222, 0.152], "at": [0.15, 0.8564, 0.1402], "material": "none", "turn": [13.8242, 170.7292, -2.2336], "solid": false, "shape": "model", "scene": "res://art/models/cathedral_books/cathedral_books.glb", "only": "PrayerBlack"}
     ]},
     "cathedral_crypt_tool": {"script": "res://game/props/cathedral/crypt_tool.gd", "boxes": [
     ]},
@@ -146,12 +149,9 @@
       {"size": [2.75, 0.06, 3.9], "at": [0, 0, 0], "material": "cathedral_carved", "radius": 0.012},
       {"size": [2.55, 0.003, 3.7], "at": [0, 0.06, 0], "material": "cathedral_checker", "solid": false}
     ]},
-    "cathedral_crypt_altar": {"merge": true, "lods": true, "models": [{"scene": "res://art/models/cathedral_crypt/altar.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_crypt/altar_cloth.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_crypt_altar_cross/cathedral_crypt_altar_cross.gltf", "at": [0, 1.006, -0.2]}], "boxes": [
+    "cathedral_crypt_altar": {"models": [{"scene": "res://art/models/cathedral_crypt/altar.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_crypt/altar_cloth.glb", "at": [0, 0, 0]}, {"scene": "res://art/models/cathedral_crypt_altar_cross/cathedral_crypt_altar_cross.gltf", "at": [0, 1.006, -0.2]}, {"scene": "res://art/models/cathedral_engine/book.glb", "at": [0.36, 1.008, 0.12], "turn": [0, -8, 0]}], "boxes": [
       {"size": [1.9, 1.02, 0.8], "at": [0, 0, 0], "material": "none"},
-      {"size": [1.56, 0.886, 0.01], "at": [0, 0.096, 0.334], "material": "#7a1f1c r0.95", "solid": false},
-      {"size": [0.4, 0.012, 0.29], "at": [0.36, 1.012, 0.12], "material": "#5a2a1c r0.8", "turn": [0, -8, 0], "solid": false},
-      {"size": [0.185, 0.018, 0.265], "at": [0.265, 1.024, 0.133], "material": "#dccfae r0.9", "turn": [0, -8, -2], "solid": false},
-      {"size": [0.185, 0.018, 0.265], "at": [0.455, 1.024, 0.107], "material": "#dccfae r0.9", "turn": [0, -8, 2], "solid": false}
+      {"size": [1.56, 0.886, 0.01], "at": [0, 0.096, 0.334], "material": "#7a1f1c r0.95", "solid": false}
     ]},
     "cathedral_crypt_frontal": {"script": "res://game/props/cathedral/crypt_picture.gd", "boxes": [
     ]},

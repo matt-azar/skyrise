@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8178f91f00e5c1f30116a17dba98f9d2 as a06307da35fa99e0d683214730b7b602
+; built from d44e21842a0a0b830c3e03348e3aaf00 as a06307da35fa99e0d683214730b7b602
 
 [ext_resource type="Material" path="res://art/materials/cathedral_model_oak.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_cloth.tres" id="ext_2"]

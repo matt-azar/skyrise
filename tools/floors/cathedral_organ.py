@@ -92,23 +92,27 @@ def cabinet():
     """Music in heaps behind a lattice. Its top is at 0.86."""
     q = [b(1.0, 0.07, 0.40, 0, 0, 0, DARKOAK, r=0.01), b(1.06, 0.035, 0.46, 0, 0.825, 0, DARKOAK, r=0.012), b(0.96, 0.77, 0.02, 0, 0.06, -0.18, OAK_LOOSE)]
     q += [b(0.025, 0.77, 0.36, x, 0.06, 0, OAK_LOOSE) for x in (-0.468, 0, 0.468)] + [b(0.92, 0.02, 0.33, 0, y, -0.01, OAK_LOOSE) for y in (0.32, 0.57)]
-    colors, n = ["#5b2a22 r0.8", "#23365e r0.8", "#6b5a3a r0.85", "#2f4a3a r0.8", "#7a6a50 r0.9", "#8b1f28 r0.8", "#3a2f28 r0.8"], 0
+    names = ["Red", "Blue", "Sage", "Brown", "Ochre", "Plum", "Green", "Oxblood"]
+    n = 0
     for shelf, y in enumerate((0.075, 0.34, 0.59)):
         for half in (-1, 1):
-            x = half * 0.235 - 0.205
-            flat = (shelf + (half > 0)) % 2 == 0
-            if flat: # A heap of loose scores
-                for i in range(5 + shelf):
-                    w, t = 0.34 - 0.02 * (n * 7 % 4), 0.014 + 0.006 * (n * 5 % 3)
-                    q += [b(w, t, 0.25, x + 0.205 + 0.01 * (n % 3 - 1), y, 0.0 + 0.008 * (n * 3 % 4), colors[n % 7] if n % 3 else PAPER, turn=[0, n * 11 % 9 - 4, 0])]
-                    y += t + 0.001
+            x = half * 0.235
+            if (shelf + (half > 0)) % 2 == 0: # Music laid in two heaps
+                for side in (-1, 1):
+                    top = y
+                    for i in range(3 + (n + side) % 2):
+                        name = names[(n * 3 + i * 5 + side) % 8]
+                        q.append(closed(name, x + side * 0.105, top, 0.0, 90 + (n * 11 + i * 7) % 15 - 7))
+                        top += BOOKS[name][1] + 0.001
                     n += 1
             else:
-                while x < half * 0.235 + 0.17:
-                    t = 0.018 + 0.007 * (n * 5 % 4)
-                    q += [b(t, 0.175 + 0.012 * (n * 3 % 4), 0.23, x + t / 2, y, 0.0, colors[n % 7])]
-                    x += t + 0.0015
-                    n += 1
+                row, wide = [], 0.0
+                while wide < 0.37:
+                    name = names[(n * 5 + len(row) * 3) % 8]
+                    wide += BOOKS[name][1] + 0.0015
+                    row.append(name)
+                n += 1
+                q += standing(row, x - 0.205, y, 0.03)
     q += [hit(1.06, 0.86, 0.46, 0, 0, 0)]
     return prop(q)
 

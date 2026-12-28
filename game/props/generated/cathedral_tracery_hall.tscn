@@ -1,0 +1,8 @@
+[gd_scene format=3]
+; built from 3538330d9cb74a0ed67d1c43cd3eef14 as 3dbc864c4e5ad6943129010269e63834
+
+[ext_resource type="PackedScene" path="res://art/models/cathedral/tracery_hall.glb" id="ext_1"]
+
+[node name="CathedralTraceryHall" type="StaticBody3D" unique_id=1923830871]
+
+[node name="TraceryHall0" parent="." unique_id=1755139181 instance=ExtResource("ext_1")]

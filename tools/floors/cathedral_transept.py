@@ -78,11 +78,14 @@ def chair():
     return prop([hit(.42, .46, .4, 0, 0, 0), hit(.42, .5, .06, 0, .46, -.2)], models=[made_of("chair_row")], seats=[{"at": [0, .465, .02], "size": [.44, .8, .42]}])
 
 
-def kneeler():
+TOP = (.62, .025, .28, 0, .82, -.075) # The kneeler's sloping top
+
+
+def kneeler(books=0):
     q = [b(.6, .05, .5, 0, 0, .1, OAKL, r=.01)]
     for side in (-1, 1):
         q.append(prism([[-.2, 0], [.14, 0], [.02, .3], [.06, .78], [-.2, .78], [-.17, .4]], .03, side * .28, .05, -.05, OAKL, turn=[0, -90, 0]))
-    q += [b(.62, .025, .27, 0, .82, -.12 + .05, OAKL, turn=[14, 0, 0]), b(.56, .62, .018, 0, .1, -.2, OAKL), b(.6, .02, .02, 0, .79, .05, OAKL), closed("Blue", .12, .846, -.08, turn=[14, 98, 0])]
+    q += [b(*TOP, OAKL, turn=[14, 0, 0]), lip(TOP, 14, .6, OAKL), b(.56, .62, .018, 0, .1, -.2, OAKL), rested("HymnBlue" if books == 0 else "HymnRed", TOP, 14, .14, .012, 4), rested("PrayerBlack" if books == 0 else "PrayerTan", TOP, 14, -.13, .03, -8)]
     return prop(q + [hit(.6, .16, .5, 0, 0, .1), hit(.6, .85, .22, 0, 0, -.12)], models=[made_of("kneeling_pad_transept", 0, .049, .17)], script=SCRIPT + "kneeler", seats=[{"at": [0, .3, .2], "size": [.55, .5, .36], "yaw": 180}])
 
 
@@ -95,9 +98,9 @@ def bench(long=1.15, deep=.36, blue=False):
 
 def altar(extra=(), models=(), **k):
     """White and gold, for Christmas."""
-    q = [hit(1.6, .95, .55, 0, 0, 0), b(1.42, .006, .52, 0, .951, 0, LINEN), b(1.42, .09, .006, 0, .862, .262, LINEN)]
-    q += [b(.56, .3, .008, 0, .65, .272, CLOTH), b(.56, .025, .01, 0, .632, .272, GILT_MAT), b(.02, .3, .01, -.27, .65, .272, GILT_MAT), b(.02, .3, .01, .27, .65, .272, GILT_MAT)]
-    q += [b(.022, .17, .01, 0, .69, .274, GILT_MAT), b(.12, .022, .01, 0, .78, .274, GILT_MAT)] # A cross on the cloth
+    q = [hit(1.6, .95, .55, 0, 0, 0), b(1.42, .006, .55, 0, .951, 0, LINEN), b(1.42, .09, .006, 0, .862, .272, LINEN)]
+    q += [b(.56, .3, .008, 0, .65, .280, CLOTH), b(.56, .025, .01, 0, .632, .280, GILT_MAT), b(.02, .3, .01, -.27, .65, .280, GILT_MAT), b(.02, .3, .01, .27, .65, .280, GILT_MAT)]
+    q += [b(.022, .17, .01, 0, .69, .282, GILT_MAT), b(.12, .022, .01, 0, .78, .282, GILT_MAT)] # A cross on the cloth
     return prop(q + list(extra), models=[glb("altar")] + list(models), merge=True, **k)
 
 
@@ -161,7 +164,7 @@ PROPS = {
     K + "brass": prop([], script=SCRIPT + "brass"),
     K + "rail": rail_(),
     **{f"{K}boss_{n}": boss(n) for n in range(1, 8)},
-    K + "chair": chair(), K + "kneeler": kneeler(), K + "bench": bench(), K + "bench_blue": bench(1.8, .4, True), 
+    K + "chair": chair(), K + "kneeler": kneeler(), K + "kneeler_b": kneeler(1), K + "bench": bench(), K + "bench_blue": bench(1.8, .4, True), 
     K + "screen": prop([hit(2.7, 1.95, .12, 0, 0, 0)], models=[glb("screen")]),
     K + "altar_lady": altar([b(.42, .05, .34, 0, .957, -.06, STONE, r=.008), b(.36, .04, .29, 0, 1.007, -.06, STONE, r=.008)], [scan("cathedral_transept_madonna", None, 0, 1.047, -.06)]),
     K + "altar_nicholas": altar((), [scan("cathedral_treasury_altar_cross", None, 0, .957, -.08, scale=1.25)]),
@@ -206,7 +209,7 @@ def place():
     def chapel(id, z, rows, candles, tall=.26):
         put(f"{id}_altar", f"altar_{id}", 19.5, z, -90)
         put(f"{id}_candles", "candles", 19.5, z, -90, candles=[[x, .957, .1, tall] for x in (-candles, candles)])
-        put(f"{id}_kneeler", "kneeler", 18.35, z, -90)
+        put(f"{id}_kneeler", "kneeler_b" if id in ("nicholas", "joseph") else "kneeler", 18.35, z, -90)
         for r, (x, across) in enumerate(rows):
             for i, off in enumerate(across):
                 put(f"{id}_chair_{r + 1}_{i + 1}", "chair", x, z + off, 90)

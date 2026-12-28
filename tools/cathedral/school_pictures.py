@@ -30,6 +30,8 @@ PRINTS = {
     "canterbury": ("2014.266", "Canterbury Cathedral. Herbert Gordon Warlow."),
     "lincoln": ("1958.153", "Lincoln Cathedral. Herbert Gordon Warlow."),
     "jerome": ("1972.29", "Saint Jerome in His Study. Albrecht Dürer, 1514."),
+    "gradual": ("1928.652", "Mary as Queen of Heaven, in the first letter of a chant. A leaf from a gradual, about 1425."),
+    "nativity": ("1958.320", "The Nativity. Gerard David, about 1485."),
     "david": ("1923.774", "David Playing the Harp before Saul. Lucas van Leyden, about 1508."),
 }
 # id: picture's id at the National Gallery of Art, object's id, museum number, title and date, painter, label

@@ -244,10 +244,8 @@ def carillon():
 
 def tube_wall():
     """The mouth of the speaking tube on the wall, and its pipe down through the floor."""
-    q = [s(.24, .52, .022, 0, 1.2, .011, OAK, r=.006), b(.2, .042, .006, 0, 1.6, .025, BRASS)]
-    q += [tube([[0, 0, 0], [0, 1.28, 0], [0, 1.36, .012], [0, 1.4, .05]], .017, BRASS, 0, 0, .042, 12)] + [b(.07, .025, .03, 0, y, .035, IRON) for y in (.3, .8, 1.22)]
-    q += [lathe([[.0, .0], [.017, 0], [.02, .012], [.03, .03], [.048, .05], [.051, .053], [.046, .053], [.026, .032], [.012, .012], [0, .01]], 0, 1.398, .088, BRASS, 24, turn=[80, 0, 0])]
-    return scripted(q, "tube")
+    made_ = {"scene": "res://art/models/cathedral_workshop/lodge.glb", "at": [0, 0, 0], "only": ["speaking_tube"]}
+    return prop([], script=SCRIPTS + "tube", models=[made_], merge=True)
 
 
 def rail_sign():
@@ -257,12 +255,21 @@ def rail_sign():
     return scripted(q, "sign")
 
 
+def verse_board(w, h):
+    """An oak board in a molded frame, held to the wall by four iron straps. Its back is at z = 0 and its middle at y = 0."""
+    q = [b(w, h / 3 - .002, .02, 0, -h / 2 + h / 3 * i, .012, OAK_LOOSE) for i in range(3)]
+    q += [s(w + .10, .05, .042, 0, y, .021, DARKOAK, r=.008) for y in (h / 2, -h / 2 - .05)] + [s(.05, h, .042, x * (w / 2 + .025), -h / 2, .021, DARKOAK, r=.008) for x in (-1, 1)]
+    q += [b(w - .06, .006, .004, 0, y, .024, GILT) for y in (h / 2 - .036, -h / 2 + .03)] + [b(.006, h - .06, .004, x * (w / 2 - .033), -h / 2 + .03, .024, GILT) for x in (-1, 1)]
+    q += [b(.045, .13, .006, x, y, .045, IRON, r=.002) for x in (-w * .36, w * .36) for y in (h / 2 - .015, -h / 2 - .115)]
+    return prop(q)
+
+
 BELFRY, PLACES = belfry()
 PROPS = {
     "cathedral_bells_ring": lantern(), "cathedral_bells_bench": bench(2.3, 3), "cathedral_bells_bench_short": bench(1.3, 2), "cathedral_bells_board_big": board(1.16, 1.12), "cathedral_bells_board_bells": board(1.92, 1.16),
     "cathedral_bells_table": _tea_table(table(1.5, .6)), "cathedral_bells_workbench": prop(table(1.5, .62)), "cathedral_bells_chimes": chimes(), "cathedral_bells_spare_ropes": spare_ropes(),
     "cathedral_bells_dado_north": dado(7.42), "cathedral_bells_dado_west": dado(9.74), "cathedral_bells_dado_east": dado(4.7), "cathedral_bells_dado_short": dado(3.55),
-    "cathedral_bells_box": prop([s(.46, .15, .36, 0, 0, 0, OAK_LOOSE, r=.008), b(.42, .02, .32, 0, .148, 0, "#6d5a3c r1")]),
+    "cathedral_bells_box": prop([hit(.46, .18, .36, 0, 0, 0)], models=[{**model("step", only=["step"]), "scene": "res://art/models/cathedral_workshop/lodge.glb"}]), "cathedral_bells_verse": verse_board(4.1, .54),
     "cathedral_bells_tin": scripted([hit(.17, .13, .17, 0, 0, 0)], "tin", models=[thing("basement_candy_tin", 0, .021, 0)]), "cathedral_bells_chair": prop([hit(.4, .45, .4, 0, 0, 0)], models=[made_of("chair_oak")], seats=[{"at": [0, .48, .0], "size": [.42, .9, .42]}]),
     "cathedral_bells_cross": cross(), "cathedral_bells_coats": coats(), "cathedral_bells_print_chime": framed(.62, .738), "cathedral_bells_print_shepherds": framed(.62, .732),
     "cathedral_bells_clock": clock(), "cathedral_bells_oil": oil_can(), "cathedral_bells_tools": tools(), "cathedral_bells_stool": stool(),
@@ -322,7 +329,8 @@ def place():
     a.append(paper("bells_clock_book", -12.92, .24, -94, .772, "cathedral_bells/clock", C))
     put(C, "shepherds", "print_shepherds", -16.35, -4.89, 0, 1.7, picture="shepherds", width=.62, height=.732, says="The angel appearing to the shepherds. Etching by Rembrandt, 1634.")
     for i, (words, y) in enumerate((("SO TEACH US TO NUMBER OUR DAYS, THAT WE", 4.36), ("MAY APPLY OUR HEARTS UNTO WISDOM.  PSALM 90:12", 4.14))):
-        a.append(carve(f"bells_verse_{i + 1}", W - .02, CLOCK[1] - .62, 90, y, words, .13, C, "#26396f r0.8", .06, .01))
+        a.append(carve(f"bells_verse_{i + 1}", W + .012, CLOCK[1] - .62, 90, y, words, .13, C, "#d8b05c r0.55", .06, .008))
+    put(C, "verse", "verse", W, CLOCK[1] - .62, 90, 4.25)
     put(C, "clock_chair", "chair", -15.45, -4.63, 0)
     # Belfry
     put(B, "belfry", "belfry", *FRAME, places=PLACES)
@@ -353,6 +361,7 @@ VIEWS = [
     {"name": "clock_close", "level": 78, "at": [-15.7, 1.67, -1.4], "yaw": 85, "pitch": -4},
     {"name": "workbench", "level": 78, "at": [-14.1, 1.67, -.3], "yaw": 250, "pitch": -18},
     {"name": "belfry", "level": 79, "at": [-12.9, 1.67, -9.4], "yaw": 85, "pitch": 0},
+    {"name": "tube", "level": 79, "at": [-12.85, 1.67, -8.0], "yaw": 270, "pitch": -12},
     {"name": "walkway", "level": 79, "at": [-12.95, 1.67, -13.9], "yaw": 183, "pitch": -4},
     {"name": "from_attic", "level": 79, "at": [-14.6, 1.67, .5], "yaw": 5, "pitch": 2},
     {"name": "carillon", "level": 79, "at": [-14.4, 1.67, -.4], "yaw": 28, "pitch": 14},
@@ -361,4 +370,6 @@ VIEWS = [
     {"name": "keyboard", "level": 79, "at": [-16.1, 1.67, -2.4], "yaw": 0, "pitch": -10, "station": "Generated/Props/BellsCarillon/Station", "use": True},
     {"name": "rope", "level": 78, "at": [-16.2, 1.67, -7.6], "yaw": 0, "pitch": 4, "station": "Generated/Props/BellsRing/Rope4", "use": True, "call": ["skip_to", "hunt", 32.0]},
     {"name": "swinging", "level": 79, "at": [-13.2, 1.67, -7.0], "yaw": 48, "pitch": 6},
+    {"name": "verse", "level": 78, "at": [-14.6, 1.67, -1.9], "yaw": 90, "pitch": 26},
+    {"name": "step", "level": 78, "at": [-17.6, 1.67, -10.3], "yaw": 70, "pitch": -38, "fov": 55},
 ]

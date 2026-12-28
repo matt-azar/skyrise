@@ -161,8 +161,7 @@ func body(fine := false, charcoal := false) -> Node3D:
 	var block := Node3D.new()
 	block.name = "Stone"
 	var back := MeshInstance3D.new()
-	back.mesh = Blocks.box_mesh(Vector3(WIDE + 0.004, WIDE + 0.004, 0.13), CathedralRoof.STONE)
-	back.position = Vector3(0, WIDE / 2.0, -0.064)
+	back.mesh = CathedralRoof.tool("block")
 	back.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	block.add_child(back)
 	var sheet := PlaneMesh.new()
