@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6d44176f1009e9a092d1a30796829b58 as dc23bc7d782b570865559ded4e3e73cb
+; built from 5b1ca4d77f0d0533fb785a9854b7a53e as dc23bc7d782b570865559ded4e3e73cb
 
 [ext_resource type="PackedScene" path="res://art/models/inferno_b12_feast/b.glb" id="ext_1"]
 

@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b54414t0xot64"
-path="res://.godot/imported/roughness.jpg-39089fc22b915c6cb14a711a16c6b1db.ctex"
+path.s3tc="res://.godot/imported/roughness.jpg-39089fc22b915c6cb14a711a16c6b1db.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/inferno_b12_paper/roughness.jpg"
-dest_files=["res://.godot/imported/roughness.jpg-39089fc22b915c6cb14a711a16c6b1db.ctex"]
+dest_files=["res://.godot/imported/roughness.jpg-39089fc22b915c6cb14a711a16c6b1db.s3tc.ctex"]
 
 [params]
 

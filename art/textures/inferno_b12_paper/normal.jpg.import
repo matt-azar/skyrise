@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxg0ul8fgjsm3"
-path="res://.godot/imported/normal.jpg-67e7c8f2f6b6415cd0131facaff9ef41.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-67e7c8f2f6b6415cd0131facaff9ef41.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/inferno_b12_paper/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-67e7c8f2f6b6415cd0131facaff9ef41.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-67e7c8f2f6b6415cd0131facaff9ef41.s3tc.ctex"]
 
 [params]
 

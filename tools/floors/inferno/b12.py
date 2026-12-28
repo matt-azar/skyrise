@@ -222,7 +222,7 @@ def front(bays):
         elif kind == "d":
             parts += dado(c - inner, c - 1.02, 1) + dado(c + 1.02, c + inner, 1)
             for side in (-1, 1):
-                parts += [s(.2, 2.9, .12, c + side * 1.0, 0, .06, WALNUT), b(.03, 2.9, .3, c + side * .905, 0, -.05, GOLD)]
+                parts += [s(.2, 2.9, .12, c + side * 1.0, 0, .06, WALNUT), b(.03, 2.9, .312, c + side * .905, 0, -.056, GOLD)]
             parts += [b(2.3, .16, .16, c, 2.82, .08, WALNUT), b(2.36, .025, .18, c, 2.98, .09, GOLD)] + moved(arch(0, .8, .0, 0, STUCCO)[:3], c, 3.02, 0)
         x += w
     return prop(parts + column(length / 2 - .33), lods=True)
@@ -396,8 +396,8 @@ for i, x in enumerate((-2.11, 2.11)):
 PLACES += [P(f"b12_head_{i}", "inferno_b12_chair_" + kind, x, z, yaw) for i, (kind, x, z, yaw) in enumerate((("head", -STAND, 3.75, 6), ("down", -13.2, 17.9, 160), ("head", STAND + .1, 3.6, -14), ("head", 13.6, 17.55, 186), ("down", 5.3, 26.4, -70), ("head", -4.75, 27.0, 97)))]
 
 # The walls.
-PLACES += [P("b12_front_west", "inferno_b12_front_kitchen", -SIDE, 15.2, 90), P("b12_front_east", "inferno_b12_front_side", SIDE, 15.2, -90), P("b12_front_south", "inferno_b12_front_south", 0, 28.9, 180),
-           P("b12_front_lift_1", "inferno_b12_front_lift", -4.52, 1.4), P("b12_front_lift_2", "inferno_b12_front_lift", 4.52, 1.4), P("b12_over", "inferno_b12_over", 0, 1.4)]
+PLACES += [P("b12_front_west", "inferno_b12_front_kitchen", -SIDE, 15.2, 90), P("b12_front_east", "inferno_b12_front_side", SIDE, 15.2, -90), P("b12_front_south", "inferno_b12_front_south", 0, 28.9, 180, y=.003),
+           P("b12_front_lift_1", "inferno_b12_front_lift", -4.52, 1.4, y=.003), P("b12_front_lift_2", "inferno_b12_front_lift", 4.52, 1.4, y=.003), P("b12_over", "inferno_b12_over", 0, 1.4, y=.003)]
 light_sconces(WESTERN, -SIDE, 15.2, 90)
 light_sconces(EASTERN, SIDE, 15.2, -90)
 light_sconces(SOUTHERN, 0, 28.9, 180)
@@ -405,7 +405,7 @@ WALLS = []
 for name, side in (("west", -1), ("east", 1)):
     a, c = sorted((side * 8, side * 18))
     WALLS.append(wall(f"b12_room_{name}", [a, 1.3], [c, 1.3], PAPER, [gap("door", 5.1 if side > 0 else 4.9, 1.8, 2.85)]))
-    PLACES.append(P(f"b12_front_door_{name}", "inferno_b12_front_door", side * 13.1, 1.4))
+    PLACES.append(P(f"b12_front_door_{name}", "inferno_b12_front_door", side * 13.1, 1.4, y=.003))
 
 # The ceiling, with what still hangs from it.
 PLACES.append(P("b12_ceiling", "inferno_b12_ceiling", 0, 0))
@@ -425,7 +425,7 @@ TABLES.append([-14.1, 25.1, 2.9, 2.2, -1]) # No drop falls on the hound: its wat
 
 # The side rooms.
 for name, x in (("west", -13), ("east", 13)):
-    PLACES += [P(f"b12_lining_{name}_back", "inferno_b12_lining_back" if x < 0 else "inferno_b12_front_two", x, -4.89), P(f"b12_lining_{name}_1", "inferno_b12_lining_side", x - 4.89, -1.85, 90), P(f"b12_lining_{name}_2", "inferno_b12_lining_side", x + 4.89, -1.85, -90), P(f"b12_lining_{name}_door", "inferno_b12_lining_door", x, 1.2, 180)]
+    PLACES += [P(f"b12_lining_{name}_back", "inferno_b12_lining_back" if x < 0 else "inferno_b12_front_two", x, -4.89, y=.003), P(f"b12_lining_{name}_1", "inferno_b12_lining_side", x - 4.89, -1.85, 90), P(f"b12_lining_{name}_2", "inferno_b12_lining_side", x + 4.89, -1.85, -90), P(f"b12_lining_{name}_door", "inferno_b12_lining_door", x, 1.2, 180, y=.003)]
 light_sconces(TWO, 13, -4.89, 0)
 
 # Elsewhere.

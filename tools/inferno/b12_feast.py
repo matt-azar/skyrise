@@ -2,14 +2,16 @@
 """Puts the food of B12's tables into two models, each drawn at once: tools/inferno/b12_feast.py
 
 It takes the models in art/models/food_*, whose colors are in their points, and writes
-art/models/inferno_b12_feast/a.glb and b.glb. The material is inferno_b12_food, which is wet.
+art/models/inferno_b12_feast/a.glb and b.glb. The material is inferno_b12_food, which is wet. Needs numpy, scipy and fast_simplification.
 """
 import json
 import math
 import struct
 from pathlib import Path
 
+import fast_simplification
 import numpy as np
+from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[2]
 UP = .766
@@ -72,6 +74,20 @@ def write(path, node, material, points, normals, color, faces):
     path.write_bytes(struct.pack("<III", 0x46546C67, 2, 28 + len(text) + len(blob)) + struct.pack("<II", len(text), 0x4E4F534A) + text + struct.pack("<II", len(blob), 0x004E4942) + blob)
 
 
+def plainer(points, normals, color, faces, share=.45):
+    """The same food with fewer triangles. Points take the color and normal of the nearest old one that faces their way."""
+    whole, at = np.unique(points.round(5), axis=0, return_inverse=True)
+    small, corners = fast_simplification.simplify(whole.astype(np.float32), at.reshape(-1)[faces].astype(np.int32), 1 - share)
+    flat = np.cross(small[corners[:, 1]] - small[corners[:, 0]], small[corners[:, 2]] - small[corners[:, 0]])
+    corners, flat = corners[(np.linalg.norm(flat, axis=1) > 1e-12)], flat[(np.linalg.norm(flat, axis=1) > 1e-12)]
+    flat /= np.linalg.norm(flat, axis=1)[:, None]
+    # Each corner looks for its old point by place and by the way its side faces.
+    reach = np.hstack([points, normals * .01])
+    found = cKDTree(reach).query(np.hstack([small[corners.reshape(-1)], np.repeat(flat, 3, axis=0) * .01]))[1]
+    keys, back = np.unique(np.stack([corners.reshape(-1), found], 1), axis=0, return_inverse=True)
+    return small[keys[:, 0]], normals[keys[:, 1]], color[keys[:, 1]], back.reshape(-1, 3)
+
+
 if __name__ == "__main__":
     for name, things in (("a", A), ("b", B)):
         points, normals, colors, faces, count = [], [], [], [], 0
@@ -84,5 +100,6 @@ if __name__ == "__main__":
                 colors.append(color)
                 faces.append(f + count)
                 count += len(p)
-        write(ROOT / f"art/models/inferno_b12_feast/{name}.glb", "Food", "inferno_b12_food", *map(np.concatenate, (points, normals, colors, faces)))
-        print(name, sum(map(len, faces)), "triangles")
+        points, normals, colors, faces = plainer(*map(np.concatenate, (points, normals, colors, faces)))
+        write(ROOT / f"art/models/inferno_b12_feast/{name}.glb", "Food", "inferno_b12_food", points, normals, colors, faces)
+        print(name, len(faces), "triangles")

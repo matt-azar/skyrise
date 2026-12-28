@@ -3,15 +3,16 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byayminoj6jb8"
-path="res://.godot/imported/normal.jpg-f16641bf3f84db13809e1b0e10f5cd6a.ctex"
+path.s3tc="res://.godot/imported/normal.jpg-f16641bf3f84db13809e1b0e10f5cd6a.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://art/textures/inferno_b12_plaster/normal.jpg"
-dest_files=["res://.godot/imported/normal.jpg-f16641bf3f84db13809e1b0e10f5cd6a.ctex"]
+dest_files=["res://.godot/imported/normal.jpg-f16641bf3f84db13809e1b0e10f5cd6a.s3tc.ctex"]
 
 [params]
 
