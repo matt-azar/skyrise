@@ -7074,3 +7074,13 @@ art/sounds/loop_inferno_b11_wind.ogg,Made by tools/audio/inferno_b11.py,Made for
 art/sounds/loop_inferno_b11_cloth.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
 art/sounds/inferno_b11_knock.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
 art/sounds/inferno_b11_answer.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b12_hound/,"The hound of Alcibiades, given three heads by tools/inferno/b12_hound.py",https://sketchfab.com/3d-models/21cb14e2560048d1be5a26f2cfda7800,danielpett,CC0
+art/models/inferno_b12_ceiling/,"Sagging plaster, made by tools/inferno/b12_ceiling.py",Made for Skyrise,Skyrise,Own work
+art/models/inferno_b12_feast/,"The food models of art/models/food_* put together by tools/inferno/b12_feast.py",Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b12_paper/,Drawn by tools/inferno/b12_ceiling.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b12_plaster/,Drawn by tools/inferno/b12_ceiling.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b12_rain.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b12_edge.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b12_drips.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b12_door.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b12_bell.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work

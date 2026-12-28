@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 6af03d0c46172c6a1c2f050719fdb125 as b2de116b2cf801f100e04dba22ec468e
+
+[ext_resource type="Script" path="res://game/props/inferno/b12_rain.gd" id="ext_1"]
+
+[node name="InfernoB12Rain" type="StaticBody3D" unique_id=1261694100]
+script = ExtResource("ext_1")
