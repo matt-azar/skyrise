@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from a274df6b1f106ff9a29ceb99ffef6c5e as c4fcf9802bc9d9043c224408213b3f68
+; built from 47d2a1b053048c711d3891762ee81ffd as c4fcf9802bc9d9043c224408213b3f68
 
 [ext_resource type="PackedScene" path="res://art/models/moon_living/corner.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/suburb_kitchen/kitchen.glb" id="ext_2"]

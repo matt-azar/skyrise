@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 02cb287afc5a32b27bfa80dc19e0a7c8 as cc255845d6229fff549e877e845fa572
+; built from bb261b2dc72c7cdc68cc85afa3f19a9c as cc255845d6229fff549e877e845fa572
 
 [ext_resource type="PackedScene" path="res://art/models/suburb_kitchen/kitchen.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/suburb/cupboard.gd" id="ext_2"]
