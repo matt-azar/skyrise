@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from a3290b371298eda703dbe37c916c767b as 52df5c636c82b46bfd2788d23292b5df
+; built from 619c5fccfcdc6e8e8d8ce2987c159029 as 715d2450612575126577f1a6d9aac0e6
 
 [ext_resource type="Material" path="res://art/materials/inferno_b18_black.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/inferno_b18_brass.tres" id="ext_2"]
@@ -8,7 +8,7 @@
 [sub_resource type="ArrayMesh" id="box_1"]
 lightmap_size_hint = Vector2i(186, 190)
 _surfaces = [{
-"aabb": AABB(-2.0985, 0, -0.31, 4.2, 1.12, 0.62),
+"aabb": AABB(-2.0985, 0.012000024, -0.31, 4.2, 1.0999999, 0.62),
 "attribute_data": PackedByteArray("0USTPmZm5j7RRJM+knYsOzrnHD5mZuY+OuccPpJ2LDsZYww+knYsOxljDD5mZuY+CywwO5J2LDsLLDA7ZmbmPjTRBD9sKG8/NNEEP2GkXT/OOSc/bChvP845Jz9hpF0/kkdePxYIYz+SR14/IIx0P/jeOz8WCGM/+N47PyCMdD9xw00/zy3xPnHDTT9kBcI8+N47P88t8T743js/ZAXCPJdd9j7HCkQ/jDHGPMcKRD+XXfY+vYYyP4wxxjy9hjI/"),
 "format": 34359742503,
 "index_count": 36,
@@ -17,7 +17,7 @@ _surfaces = [{
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 24,
-"vertex_data": PackedByteArray("000GwClcjz9SuJ4++X4GQClcjz9SuJ4+000GwAAAAABSuJ4++X4GQAAAAABSuJ4++X4GQClcjz9SuJ6+000GwClcjz9SuJ6++X4GQAAAAABSuJ6+000GwAAAAABSuJ6++X4GQClcjz9SuJ4++X4GQClcjz9SuJ6++X4GQAAAAABSuJ4++X4GQAAAAABSuJ6+000GwClcjz9SuJ6+000GwClcjz9SuJ4+000GwAAAAABSuJ6+000GwAAAAABSuJ4++X4GQClcjz9SuJ4+000GwClcjz9SuJ4++X4GQClcjz9SuJ6+000GwClcjz9SuJ6+000GwAAAAABSuJ4++X4GQAAAAABSuJ4+000GwAAAAABSuJ6++X4GQAAAAABSuJ6+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
+"vertex_data": PackedByteArray("000GwARWjj9SuJ4++X4GQARWjj9SuJ4+000GwMCbRDxSuJ4++X4GQMCbRDxSuJ4++X4GQARWjj9SuJ6+000GwARWjj9SuJ6++X4GQMCbRDxSuJ6+000GwMCbRDxSuJ6++X4GQARWjj9SuJ4++X4GQARWjj9SuJ6++X4GQMCbRDxSuJ4++X4GQMCbRDxSuJ6+000GwARWjj9SuJ6+000GwARWjj9SuJ4+000GwMCbRDxSuJ6+000GwMCbRDxSuJ4++X4GQARWjj9SuJ4+000GwARWjj9SuJ4++X4GQARWjj9SuJ6+000GwARWjj9SuJ6+000GwMCbRDxSuJ4++X4GQMCbRDxSuJ4+000GwMCbRDxSuJ6++X4GQMCbRDxSuJ6+/3//fwCAAID/f/9/AIAAgP9//38AgACA/3//fwCAAID//////38AgP//////fwCA//////9/AID//////38AgP//AIAAgP+///8AgACA/7///wCAAID/v///AIAAgP+/AAAAgP9//78AAACA/3//vwAAAID/f/+/AAAAgP9//78AgP//AAD/vwCA//8AAP+/AID//wAA/78AgP//AAD/vwCAAAAAAP+/AIAAAAAA/78AgAAAAAD/vwCAAAAAAP+/")
 }, {
 "aabb": AABB(-2.1, 0, -0.35, 4.2, 1.1199999, 0.7),
 "attribute_data": PackedByteArray("7703P7fEaT/vvTc/9XvuPjfcMD+3xGk/N9wwP/V77j6MMcY8A2FkP5dd9j4DYWQ/jDHGPGGkXT+XXfY+YaRdP621Fj8zM3M/qJ/+PjMzcz+ttRY/1e95P6if/j7V73k/1E9/P+r33D3UT38/8xpKPhxueD/q99w9HG54P/MaSj7vvTc/ZmbmPu+9Nz+Sdiw7FlggP2Zm5j4WWCA/knYsO5dd9j71ey4/jDHGPPV7Lj+XXfY+NpQXP4wxxjw2lBc/8shjP88t8T7yyGM/ZAXCPDrnXD/PLfE+OudcP2QFwjyMMcY8mplZP5dd9j6amVk/jDHGPPjcUj+XXfY++NxSPzLGWD/olng/WGBBP+iWeD8yxlg/iVN/P1hgQT+JU38/1E9/P72GMj/UT38/fG5JPxxueD+9hjI/HG54P3xuST8ONxw/zy3xPg43HD9kBcI8NNEEP88t8T400QQ/ZAXCPNda6z5uiRM/CywwO26JEz/XWus+XkP5PgssMDteQ/k+1E9/P/C5pT58730/8LmlPtRPfz/i1G8+fO99P+LUbz4TTXQ/6JZ4PxNNdD/V73k/OudcP+iWeD8651w/1e95P4wxxjyJU38/jDHGPMpraD8vu+w9iVN/Py+77D3Ka2g/JI+8PolTfz/XWus+iVN/PySPvD7Ka2g/11rrPspraD+ttRY/mplZP621Fj+sQFg/qJ/+PpqZWT+on/4+rEBYP5VSyj7PLfE+lVLKPvV77j7ihps+zy3xPuKGmz71e+4+dM55P7fEaT8cbng/t8RpP3TOeT/43FI/HG54P/jcUj/RRJM+9XvuPtFEkz7PLfE+PfJIPvV77j498kg+zy3xPtRPfz+Sdiw7+ulnP5J2LDvUT38/r6G8PfrpZz+vobw91E9/P1Fewz7UT38/zy3xPvrpZz9RXsM++ulnP88t8T4IIQQ89XsuPwssMDv1ey4/CCEEPDaUFz8LLDA7NpQXP3TOeT8j7Rg/HG54PyPtGD90znk/ZAUCPxxueD9kBQI/"),
@@ -43,7 +43,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="BoxShape3D" id="box_2"]
-size = Vector3(4.2, 1.12, 0.62)
+size = Vector3(4.2, 1.1, 0.62)
 
 [node name="InfernoB18Lintel" type="StaticBody3D" unique_id=676561720]
 
@@ -51,5 +51,5 @@ size = Vector3(4.2, 1.12, 0.62)
 mesh = SubResource("box_1")
 
 [node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.56, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0015, 0.56200004, 0)
 shape = SubResource("box_2")

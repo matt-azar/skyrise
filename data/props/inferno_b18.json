@@ -2155,7 +2155,7 @@
       {"size": [3.6, 1.2, 3.6], "at": [0, 0, 0], "material": "none"}
     ]},
     "inferno_b18_lintel": {"merge": true, "boxes": [
-      {"size": [4.2, 1.12, 0.62], "at": [0.0015, 0, 0], "material": "inferno_b18_black"},
+      {"size": [4.2, 1.1, 0.62], "at": [0.0015, 0.012, 0], "material": "inferno_b18_black"},
       {"size": [4.2, 0.06, 0.7], "at": [0, 0, 0], "material": "inferno_b18_brass", "solid": false},
       {"size": [4.2, 0.06, 0.7], "at": [0, 1.06, 0], "material": "inferno_b18_brass", "solid": false},
       {"size": [4.2, 0.18, 0.78], "at": [0, 1.12, 0], "material": "inferno_b18_travertine", "solid": false},

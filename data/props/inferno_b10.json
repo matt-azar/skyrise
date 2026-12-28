@@ -2001,7 +2001,7 @@
       {"size": [0.16, 0.16, 0.16], "at": [0, -4.88, 0], "material": "#b78a49 r0.34 m0.5", "solid": false, "shape": "sphere"}
     ]},
     "inferno_b10_lintel": {"merge": true, "boxes": [
-      {"size": [14.6, 1.12, 0.62], "at": [0.0015, 0, 0], "material": "marble_black"},
+      {"size": [14.6, 1.1, 0.62], "at": [0.0015, 0.012, 0], "material": "marble_black"},
       {"size": [14.6, 0.06, 0.7], "at": [0, 0, 0], "material": "#b78a49 r0.34 m0.5", "solid": false},
       {"size": [14.6, 0.06, 0.7], "at": [0, 1.06, 0], "material": "#b78a49 r0.34 m0.5", "solid": false},
       {"size": [14.6, 0.18, 0.78], "at": [0, 1.12, 0], "material": "travertine", "solid": false},

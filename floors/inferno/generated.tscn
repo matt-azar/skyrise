@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 3ce296e635aca3f2c40f4281046b9929 as 586d13719e8f6f3902046f0f49489175
+; built from f2d9f504b6ef3744dd266d5ddb028318 as b9e2cda3cd184d2cf9ade11b0b912388
 
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/deep_ashlar.tres" id="ext_2"]
@@ -3121,10 +3121,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 15)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.4)
 
 [node name="B18Lamps_1_1" parent="Props" unique_id=184814256 instance=ExtResource("ext_55")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 2.45, 1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.555, 2.456, 1.606)
 
 [node name="B18Lamps_2_1" parent="Props" unique_id=184815345 instance=ExtResource("ext_55")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 2.45, 1.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.545, 2.456, 1.606)
 
 [node name="B18Seat1A" parent="Props" unique_id=1572362866 instance=ExtResource("ext_41")]
 transform = Transform3D(0.2419219, 0, 0.9702957, 0, 1, 0, -0.9702957, 0, 0.2419219, -16.75, -0.16, 9)

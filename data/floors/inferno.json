@@ -191,7 +191,7 @@
     {"id": "b18_snow", "kind": "inferno_b18_snow", "at": [0, 15]},
     {"id": "b18_sound", "kind": "inferno_b18_sound", "at": [0, 15]},
     {"id": "b18_lift", "kind": "inferno_b18_lift", "at": [0, 1.4]},
-    {"id": "b18_lamps", "kind": "inferno_b18_lamp", "at": [-1.55, 1.6], "y": 2.45, "repeat": {"count": [2, 1], "step": [3.1, 0]}},
+    {"id": "b18_lamps", "kind": "inferno_b18_lamp", "at": [-1.555, 1.606], "y": 2.456, "repeat": {"count": [2, 1], "step": [3.1, 0]}},
     {"id": "b18_seat_1_a", "kind": "inferno_b18_chair", "at": [-16.75, 9], "y": -0.16, "yaw": 76},
     {"id": "b18_seat_1_b", "kind": "inferno_b18_chair", "at": [-16.75, 11], "y": -0.1, "yaw": 102},
     {"id": "b18_seat_2_a", "kind": "inferno_b18_chair", "at": [-16.75, 19.2], "y": -0.16, "yaw": 76},

@@ -277,7 +277,7 @@ def chandelier(m, lit=None, broken=False, stem=0):
 
 def lintel(m, long=14.6):
     """The beam over the way to the stairs, which carries the words. Its underside is at height 0."""
-    made = [s(long, 1.12, .62, 0, 0, 0, m["black"]), b(long, .06, .70, 0, 0, 0, m["brass"]), b(long, .06, .70, 0, 1.06, 0, m["brass"]), b(long, .18, .78, 0, 1.12, 0, m["stone"]), b(long * .72, .16, .66, 0, 1.30, 0, m["stone"]),
+    made = [s(long, 1.10, .62, 0, .012, 0, m["black"]), b(long, .06, .70, 0, 0, 0, m["brass"]), b(long, .06, .70, 0, 1.06, 0, m["brass"]), b(long, .18, .78, 0, 1.12, 0, m["stone"]), b(long * .72, .16, .66, 0, 1.30, 0, m["stone"]),
             b(long * .44, .15, .56, 0, 1.46, 0, m["stone"])]
     made += [b(.05, .8, .66, sx * (long / 2 - .4), .16, 0, m["brass"]) for sx in (-1, 1)]
     return prop(made, merge=True)

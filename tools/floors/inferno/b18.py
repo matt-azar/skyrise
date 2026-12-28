@@ -91,7 +91,7 @@ PLACES += [
     P("b18_words", "raised_letters", 4.32, 26.07, 194, y=-.14, text="ALL HOPE", height=.62, material=M["brass"], depth=.05, font="deco", spacing=.05),
     P("b18_snow", "inferno_b18_snow", 0, 15), P("b18_sound", "inferno_b18_sound", 0, 15), P("b18_lift", "inferno_b18_lift", 0, 1.4),
     # The elevator's own two lamps are the only warm light here.
-    P("b18_lamps", "inferno_b18_lamp", -1.55, 1.6, y=2.45, rep=(2, 1, 3.1, 0)),
+    P("b18_lamps", "inferno_b18_lamp", -1.555, 1.606, y=2.456, rep=(2, 1, 3.1, 0)),
 ]
 for k, (side, z) in enumerate(((-1, 10.0), (-1, 20.2), (1, 10.0))):
     x, turn = side * 15.6, 90 * -side
