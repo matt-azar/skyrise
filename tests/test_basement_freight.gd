@@ -606,3 +606,38 @@ func test_basement_freight_shelves_keep_their_plain_drawing() -> void:
 		(node as FreightShelf).come_close(true)
 	await game.floors.load_floor(1)
 	check(game.floors.level == 1, "the floor wasn't left")
+
+
+func test_basement_freight_hides_only_covered_shelves() -> void:
+	await _enter()
+	var eye := Camera3D.new()
+	game.add_child(eye)
+	eye.make_current()
+	var bays: Array[FreightShelf] = []
+	for node: Node in game.get_tree().get_nodes_in_group(FreightShelf.GROUP):
+		bays.append(node as FreightShelf)
+	var hidden := 0
+	for at: Vector2 in [Vector2(-32.0, -10.7), Vector2(-25.5, -12.0), Vector2(-40.4, -8.0), Vector2(-25.6, -6.0), Vector2(-54.6, -24.0), Vector2(-70.0, -15.55)]:
+		eye.global_position = Vector3(at.x, FreightFloor.of(bays[0]).global_position.y + 1.67, at.y)
+		await settle()
+		for bay: FreightShelf in bays:
+			if bay.shows_things() or absf(bay.global_position.x - at.x) > 30.0:
+				continue
+			hidden += 1
+			for part: Vector2 in [Vector2(-1.1, -0.2), Vector2(1.1, -0.2), Vector2(-1.1, 0.25), Vector2(1.1, 0.25)]:
+				var to := bay.global_transform * Vector3(part.x, 1.0, part.y)
+				if not _crosses_a_back(at, Vector2(to.x, to.z), bays):
+					check(false, "from %s, %s should be seen" % [at, bay.name])
+	check(hidden > 200, "only %d hidden" % hidden)
+	# Security cameras look over the shelves.
+	game.get_tree().call_group(CctvRecorder.SPARING, &"all_drawn", true)
+	check(bays.all(func(bay: FreightShelf) -> bool: return bay.shows_things() or absf(bay.global_position.x + 70.0) > 30.0), "hidden from the cameras")
+	game.get_tree().call_group(CctvRecorder.SPARING, &"all_drawn", false)
+
+
+func _crosses_a_back(from: Vector2, to: Vector2, bays: Array[FreightShelf]) -> bool:
+	for bay: FreightShelf in bays:
+		var back := bay.global_transform * Vector3(0, 0, -0.262)
+		if Geometry2D.segment_intersects_segment(from, to, Vector2(back.x - 1.23, back.z), Vector2(back.x + 1.23, back.z)) != null:
+			return true
+	return false

@@ -10,6 +10,7 @@ const WIDE := 2.3
 const LEVELS: Array[Vector2] = [Vector2(0.1, 0.56), Vector2(0.72, 0.44), Vector2(1.21, 0.42), Vector2(1.68, 0.4), Vector2(2.13, 0.46)] # Height and headroom.
 const FRONT := 0.2
 const SEEN := 34.0
+const HIGH := 2.6 # The shelves, which have a closed back and top.
 
 @export var theme := "unsorted"
 @export var fill := 0.8
@@ -41,6 +42,7 @@ func _ready() -> void:
 	_drawn.name = "Things"
 	_drawn.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 	_drawn.visibility_range_end = SEEN
+	_drawn.lod_bias = 0.3 # So many small things can be plainer than one alone.
 	_drawn.custom_aabb = AABB(Vector3(-1.2, 0, -0.3), Vector3(2.4, 2.9, 0.6))
 	add_child(_drawn)
 	_handle = Interactable.new()
@@ -74,6 +76,15 @@ func come_close(close: bool) -> void:
 
 func is_close() -> bool:
 	return _close
+
+
+func show_things(now: bool) -> void:
+	if _drawn.visible != now:
+		_drawn.visible = now
+
+
+func shows_things() -> bool:
+	return _drawn.visible
 
 
 func is_waiting() -> bool:
@@ -227,7 +238,7 @@ static func _make_aside(left: Array[Dictionary], plain: bool, shelf: int, asked:
 		all.append(FreightThings.build(kind, tint, true) if plain else FreightThings.models().build(kind, Color(tint)),
 				Transform3D(Basis(Vector3.UP, thing.yaw), thing.at))
 	_add_tags(all, left)
-	_hand_over.bind(all.mesh(), plain, shelf, asked, shared).call_deferred()
+	_hand_over.bind(all.mesh(true), plain, shelf, asked, shared).call_deferred()
 
 
 static func _hand_over(made: ArrayMesh, plain: bool, id: int, asked: int, shared: bool) -> void:

@@ -12,6 +12,7 @@ var colors := PackedColorArray()
 var looks := PackedVector2Array() # Metal and roughness. Metal has twice the number of the surface added, see freight_thing.gdshader.
 var wraps := PackedVector2Array() # Where on that surface.
 var shades := PackedFloat32Array() # Soft shadow in the folds.
+var corners := PackedVector3Array() # The numbers of each triangle's three points, kept this way because adding to all of them is quick.
 
 var _look := Vector2(0.0, 0.7)
 
@@ -93,6 +94,7 @@ func tube(path: Array, radius: float, color: String, sides := 5) -> FreightMesh:
 
 ## Adds another of these, moved.
 func append(other: FreightMesh, at := Transform3D.IDENTITY) -> void:
+	corners.append_array(Transform3D(Basis.IDENTITY, Vector3.ONE * points.size()) * other.corners)
 	points.append_array(at * other.points)
 	normals.append_array(Transform3D(at.basis.orthonormalized()) * other.normals)
 	colors.append_array(other.colors)
@@ -122,10 +124,10 @@ func bounds() -> AABB:
 	return box_of
 
 
-func mesh() -> ArrayMesh:
-	var made := ArrayMesh.new()
+## With `lods` it also gets a plainer version for far away, which takes a while.
+func mesh(lods := false) -> ArrayMesh:
 	if points.is_empty():
-		return made
+		return ArrayMesh.new()
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = points
@@ -134,8 +136,21 @@ func mesh() -> ArrayMesh:
 	arrays[Mesh.ARRAY_TEX_UV] = looks
 	arrays[Mesh.ARRAY_TEX_UV2] = wraps
 	arrays[Mesh.ARRAY_CUSTOM0] = shades
-	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_R_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
-	made.surface_set_material(0, _material if _material != null else load(PATH) as Material)
+	arrays[Mesh.ARRAY_INDEX] = PackedInt32Array(Array(corners.to_byte_array().to_float32_array()))
+	var material := _material if _material != null else load(PATH) as Material
+	var flags := Mesh.ARRAY_CUSTOM_R_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
+	var versions := {}
+	if lods:
+		var plainer := ImporterMesh.new()
+		plainer.add_surface(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, material, "", flags)
+		plainer.generate_lods(25.0, 60.0, [])
+		for i: int in plainer.get_surface_lod_count(0):
+			var left := plainer.get_surface_lod_indices(0, i)
+			if left.size() > corners.size(): # A third of the triangles. With fewer, small things melt into one.
+				versions[plainer.get_surface_lod_size(0, i)] = left
+	var made := ArrayMesh.new()
+	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], versions, flags)
+	made.surface_set_material(0, material)
 	return made
 
 
@@ -150,6 +165,8 @@ func _add(shape: Array, size: Vector3, middle: Vector3, color: String, turn: Vec
 			normals[i] = normals[i].normalized()
 	fill(points.size() - first, Color(color).srgb_to_linear(), _look)
 	wraps.resize(points.size())
+	for i: int in range(first, points.size(), 3):
+		corners.append(Vector3(i, i + 1, i + 2))
 	var lit := PackedFloat32Array()
 	lit.resize(points.size() - first)
 	lit.fill(1.0)
