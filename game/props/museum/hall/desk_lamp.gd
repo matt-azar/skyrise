@@ -13,8 +13,13 @@ func _ready() -> void:
 	remember()
 	lathe([Vector2(0.085, 0), Vector2(0.085, 0.012), Vector2(0.03, 0.028), Vector2(0.011, 0.04), Vector2(0.011, 0.3), Vector2(0, 0.3)], Vector3.ZERO, "museum_brass")
 	tube([Vector3(0, 0.29, 0), Vector3(0, 0.35, -0.01), Vector3(0, 0.37, 0.03)], 0.008, "museum_brass")
-	_shade = rounded(Vector3(0.27, 0.075, 0.12), 0.034, Vector3(0, 0.35, 0.05), "#1f6a48 r0.15 g0.9")
-	_bulb = rounded(Vector3(0.24, 0.02, 0.09), 0.009, Vector3(0, 0.312, 0.05), "#ffe2a8 g3")
+	# Half a tube of green glass, open underneath, with brass ends and a knuckle.
+	_shade = _half_tube(0.062, 0.052, 0.262, Vector3(0, 0.33, 0.05), "#1f6a48 r0.15 g0.9")
+	for side: float in [-1.0, 1.0]:
+		_half_tube(0.064, 0.0, 0.008, Vector3(side * 0.135, 0.33, 0.05), "museum_brass")
+	rounded(Vector3(0.04, 0.02, 0.03), 0.008, Vector3(0, 0.392, 0.038), "museum_brass")
+	_bulb = cylinder(0.014, 0.2, Vector3(0, 0.345, 0.05), "#ffe2a8 g3")
+	_bulb.rotation.z = PI / 2.0
 	tube([Vector3(0.09, 0.32, 0.09), Vector3(0.09, 0.22, 0.09)], 0.0022, "museum_brass")
 	ball(0.007, Vector3(0.09, 0.216, 0.09), "museum_brass")
 	_light = lamp(Vector3(0, 0.25, 0.08), Color(1.0, 0.82, 0.55), 0.9, 2.6)
@@ -22,6 +27,19 @@ func _ready() -> void:
 		sound("click", Vector3(0, 0.3, 0), -8.0)
 		_switch(not lit))
 	_switch(lit)
+
+
+## Half a ring from side to side, or half a disc with no `inner`, `long` across.
+func _half_tube(outer: float, inner: float, long: float, at: Vector3, material: String) -> MeshInstance3D:
+	var outline := PackedVector2Array()
+	for i: int in 13:
+		outline.append(Vector2(cos(PI * i / 12.0) * outer, sin(PI * i / 12.0) * outer * 0.9))
+	if inner > 0.0:
+		for i: int in range(12, -1, -1):
+			outline.append(Vector2(cos(PI * i / 12.0) * inner, sin(PI * i / 12.0) * inner * 0.9))
+	var node := part(Shapes.prism(outline, long, Blocks.material(material)), at)
+	node.rotation.y = PI / 2.0
+	return node
 
 
 func capture() -> Variant:
