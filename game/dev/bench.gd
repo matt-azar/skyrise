@@ -56,7 +56,11 @@ func _ready() -> void:
 ## Looks round from each view of the Divine Comedy, whose levels have no routes.
 func _finale_routes() -> Array:
 	var routes := []
+	var floors: Array[String] = []
 	for stop: Dictionary in Building.finale():
+		if stop.floor in floors: # Another storey of it.
+			continue
+		floors.append(String(stop.floor))
 		for view: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/finale/views/%s.json" % stop.floor)):
 			var path := [-45.0, 45.0].map(func(turn: float) -> Array: return view.at + [view.yaw + turn, view.pitch])
 			routes.append({"name": view.name, "level": view.level, "seconds": 4, "path": path, "done": view.get("done", false), "moment": view.get("moment", [])})
