@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 0a1762e4c9c2ff9eb8d938bb66b2128b as 4d07343e67eba1a64fe177baf1ba9822
+
+[ext_resource type="Script" path="res://game/props/inferno/b17_air.gd" id="ext_1"]
+
+[node name="InfernoB17Air" type="StaticBody3D" unique_id=884373003]
+script = ExtResource("ext_1")

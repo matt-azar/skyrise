@@ -1,0 +1,44 @@
+[gd_scene format=3]
+; built from cc57451e84accb0209246dd950c913ac as 5604f07d5388456312cb69102d8ddef4
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b17/things.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(5.5, 0.78, 1.4)
+
+[node name="InfernoB17Table" type="StaticBody3D" unique_id=1031757207]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("box_1")
+
+[node name="Things1" parent="." unique_id=2095940256 instance=ExtResource("ext_1")]
+
+[node name="chair" parent="Things1" index="0" unique_id=2063561113]
+visible = false
+
+[node name="desk" parent="Things1" index="1" unique_id=1689446969]
+visible = false
+
+[node name="drawer" parent="Things1" index="2" unique_id=1576533175]
+visible = false
+
+[node name="lamp" parent="Things1" index="3" unique_id=1689729916]
+visible = false
+
+[node name="lamp_off" parent="Things1" index="4" unique_id=483825462]
+visible = false
+
+[node name="leaf" parent="Things1" index="5" unique_id=1689733866]
+visible = false
+
+[node name="set" parent="Things1" index="6" unique_id=636889054]
+visible = false
+
+[node name="set_odd" parent="Things1" index="7" unique_id=43574356]
+visible = false
+
+[node name="torch" parent="Things1" index="9" unique_id=2083991634]
+visible = false
+
+[editable path="Things1"]

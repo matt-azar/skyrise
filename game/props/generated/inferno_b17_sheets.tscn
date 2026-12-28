@@ -1,0 +1,10 @@
+[gd_scene format=3]
+; built from f9415050d1dd06bddd32d4d98b51bef5 as 44070c9f07de0bc8bb982c747f20293f
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b17/sheets.glb" id="ext_1"]
+
+[node name="InfernoB17Sheets" type="StaticBody3D" unique_id=1804999963]
+
+[node name="Sheets0" parent="." unique_id=799419326 instance=ExtResource("ext_1")]
+
+[editable path="Sheets0"]

@@ -1,0 +1,43 @@
+[gd_scene format=3]
+; built from 5e7ca10657b4c1ce1dd1b2a07ea50e09 as 8779068a03cd34f17b73618f23693f4e
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b17/halls.glb" id="ext_1"]
+
+[node name="InfernoB17Walls" type="StaticBody3D" unique_id=1035325874]
+
+[node name="Halls0" parent="." unique_id=1082424166 instance=ExtResource("ext_1")]
+
+[node name="ceiling_board" parent="Halls0" index="1" unique_id=82609914]
+visible = false
+
+[node name="ceiling_east" parent="Halls0" index="2" unique_id=327972799]
+visible = false
+
+[node name="ceiling_north" parent="Halls0" index="3" unique_id=96859549]
+visible = false
+
+[node name="ceiling_south" parent="Halls0" index="4" unique_id=102792421]
+visible = false
+
+[node name="ceiling_west" parent="Halls0" index="5" unique_id=328624021]
+visible = false
+
+[node name="columns" parent="Halls0" index="6" unique_id=184653337]
+visible = false
+
+[node name="edge" parent="Halls0" index="8" unique_id=1303362797]
+visible = false
+
+[node name="rings_east" parent="Halls0" index="11" unique_id=992034919]
+visible = false
+
+[node name="rings_north" parent="Halls0" index="12" unique_id=536073029]
+visible = false
+
+[node name="rings_south" parent="Halls0" index="13" unique_id=542005901]
+visible = false
+
+[node name="rings_west" parent="Halls0" index="14" unique_id=992686141]
+visible = false
+
+[editable path="Halls0"]

@@ -7129,3 +7129,23 @@ art/materials/inferno_iron.tres,Material settings,Made for Skyrise,Skyrise,Own w
 art/materials/inferno_steel.tres,Material settings,Made for Skyrise,Skyrise,Own work
 art/materials/inferno_walnut.tres,Material settings,Made for Skyrise,Skyrise,Own work
 art/materials/inferno_walnut_dark.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b17_office.ogg,Made by tools/audio/inferno_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b17_leaf_1.ogg,Made by tools/audio/inferno_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b17_leaf_2.ogg,Made by tools/audio/inferno_b17.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b17_leaf_3.ogg,Made by tools/audio/inferno_b17.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b17/halls.glb,Made by tools/inferno/b17_models.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b17/things.glb,Made by tools/inferno/b17_models.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b17/sheets.glb,Made by tools/inferno/b17_models.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b17/,Made by tools/inferno/b17_art.py,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_door.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_door_lit.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_floor.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_gilt.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_gilt_whole.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_glass.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_lead.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_leaf.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_paper.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_pool.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_walnut.tres,Material settings,Made for Skyrise,Skyrise,Own work
+art/materials/inferno_b17_walnut_loose.tres,Material settings,Made for Skyrise,Skyrise,Own work

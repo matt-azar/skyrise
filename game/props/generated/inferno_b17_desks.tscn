@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 68f1eaa71800320767cb1166d3e5d920 as a4d5b128936d08e0ab7cf1f04debb9e0
+
+[ext_resource type="Script" path="res://game/props/inferno/b17_desks.gd" id="ext_1"]
+
+[node name="InfernoB17Desks" type="StaticBody3D" unique_id=1012944713]
+script = ExtResource("ext_1")

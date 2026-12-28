@@ -5833,6 +5833,11 @@
     "res://art/models/reststop_key/key.glb",
     "res://art/models/lambis_shell/lambis_shell.gltf",
     "res://art/models/magnifying_glass_01/magnifying_glass_01.gltf",
-    "res://game/props/generated/inferno_b15_ladder_body.tscn"
+    "res://game/props/generated/inferno_b15_ladder_body.tscn",
+    "res://art/models/inferno_b17/things.glb",
+    "res://art/materials/inferno_b17_door_lit.tres",
+    "res://game/props/inferno/b17_flakes.gdshader",
+    "res://art/sounds/loop_inferno_b17_office.ogg",
+    "res://art/sounds/loop_hotel_radio_music.ogg"
   ]
 }

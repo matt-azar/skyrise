@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://art/textures/inferno_b17/door.png" id="1"]
+
+[resource]
+resource_name = "inferno_b17_door_lit"
+albedo_texture = ExtResource("1")
+roughness = 0.35
+emission_enabled = true
+emission = Color(1, 0.80, 0.50, 1)
+emission_energy_multiplier = 1.5
+emission_operator = 1
+emission_texture = ExtResource("1")

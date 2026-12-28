@@ -1,0 +1,61 @@
+[gd_scene format=3]
+; built from f7f86fbbfa91e30a9575aedf06a253cd as f2ab570c15163b9b7504ebb789c462a0
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b17/things.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/core/seat.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.5, 0.46, 0.46)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(0.48, 0.55, 0.08)
+
+[node name="InfernoB17Chair" type="StaticBody3D" unique_id=1011846934]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.735, -0.24)
+shape = SubResource("box_2")
+
+[node name="Things2" parent="." unique_id=2095940257 instance=ExtResource("ext_1")]
+
+[node name="desk" parent="Things2" index="1" unique_id=1728582362]
+visible = false
+
+[node name="drawer" parent="Things2" index="2" unique_id=1245303192]
+visible = false
+
+[node name="lamp" parent="Things2" index="3" unique_id=1728865309]
+visible = false
+
+[node name="lamp_off" parent="Things2" index="4" unique_id=551626839]
+visible = false
+
+[node name="leaf" parent="Things2" index="5" unique_id=1728869259]
+visible = false
+
+[node name="set" parent="Things2" index="6" unique_id=638074975]
+visible = false
+
+[node name="set_odd" parent="Things2" index="7" unique_id=1997886805]
+visible = false
+
+[node name="table" parent="Things2" index="8" unique_id=1227455707]
+visible = false
+
+[node name="torch" parent="Things2" index="9" unique_id=1227975955]
+visible = false
+
+[node name="Seat1" type="Area3D" parent="." unique_id=1282407808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.505, 0)
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("ext_2")
+size = Vector3(0.5, 0.95, 0.5)
+prompt = "Sit down"
+
+[editable path="Things2"]
