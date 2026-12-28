@@ -10,8 +10,8 @@ const SAID: Array[String] = [
 	"The stomach is full of hay.",
 	"The gut has no knots in it.",
 ]
-const PLACES: Array[Vector3] = [Vector3(-0.045, 0.94, 0.174), Vector3(-0.145, 0.99, 0.174), Vector3(0.075, 0.96, 0.174), Vector3(0.02, 0.885, 0.174)]
-const HOLLOW := Vector3(-0.055, 1.015, 0.172)
+const PLACES: Array[Vector3] = [Vector3(-0.045, 0.94, 0.174), Vector3(-0.108, 0.962, 0.174), Vector3(0.075, 0.96, 0.174), Vector3(0.02, 0.885, 0.174)]
+const HOLLOW := Vector3(-0.04, 0.998, 0.172)
 
 var open := false
 var taken: Array[bool] = [false, false, false, false]
