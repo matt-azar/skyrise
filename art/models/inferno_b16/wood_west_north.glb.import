@@ -1,0 +1,68 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dl5gf824vykok"
+path="res://.godot/imported/wood_west_north.glb-8aee3bac3c74c810f29a43e9930b03b4.scn"
+
+[deps]
+
+source_file="res://art/models/inferno_b16/wood_west_north.glb"
+dest_files=["res://.godot/imported/wood_west_north.glb-8aee3bac3c74c810f29a43e9930b03b4.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=false
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=2
+meshes/lightmap_texel_size=0.3
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"inferno_b16_bark": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/inferno_b16_bark.tres",
+"use_external/path": "res://art/materials/inferno_b16_bark.tres"
+},
+"inferno_b16_peel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/inferno_b16_peel.tres",
+"use_external/path": "res://art/materials/inferno_b16_peel.tres"
+},
+"inferno_b16_steel": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/inferno_b16_steel.tres",
+"use_external/path": "res://art/materials/inferno_b16_steel.tres"
+},
+"inferno_b16_valve": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://art/materials/inferno_b16_valve.tres",
+"use_external/path": "res://art/materials/inferno_b16_valve.tres"
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=1

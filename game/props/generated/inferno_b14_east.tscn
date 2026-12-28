@@ -1,0 +1,52 @@
+[gd_scene format=3]
+; built from 0a1f22d2567cb84bb9774bef43fc30f2 as 988759493cd950805263c41420fd7c0c
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b14/gallery_east.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/inferno_b14/nave_east_middle.glb" id="ext_2"]
+[ext_resource type="PackedScene" path="res://art/models/inferno_b14/nave_east_north.glb" id="ext_3"]
+[ext_resource type="PackedScene" path="res://art/models/inferno_b14/nave_east_south.glb" id="ext_4"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(0.46, 2.5, 0.46)
+
+[node name="InfernoB14East" type="StaticBody3D" unique_id=1263599097]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, -4.75)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, -0.375)
+shape = SubResource("box_1")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, 4)
+shape = SubResource("box_1")
+
+[node name="Box4Shape" type="CollisionShape3D" parent="." unique_id=760532560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, 7.6)
+shape = SubResource("box_1")
+
+[node name="Box5Shape" type="CollisionShape3D" parent="." unique_id=799667953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, 12.5333)
+shape = SubResource("box_1")
+
+[node name="Box6Shape" type="CollisionShape3D" parent="." unique_id=838803346]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, 17.4667)
+shape = SubResource("box_1")
+
+[node name="Box7Shape" type="CollisionShape3D" parent="." unique_id=877938739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, 22.4)
+shape = SubResource("box_1")
+
+[node name="Box8Shape" type="CollisionShape3D" parent="." unique_id=917074132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 1.4, 26)
+shape = SubResource("box_1")
+
+[node name="NaveEastNorth8" parent="." unique_id=852214076 instance=ExtResource("ext_3")]
+
+[node name="NaveEastMiddle9" parent="." unique_id=809808417 instance=ExtResource("ext_2")]
+
+[node name="NaveEastSouth10" parent="." unique_id=224223565 instance=ExtResource("ext_4")]
+
+[node name="GalleryEast11" parent="." unique_id=212438561 instance=ExtResource("ext_1")]

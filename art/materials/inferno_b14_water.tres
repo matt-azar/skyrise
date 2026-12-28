@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/inferno/b14_water.gdshader" id="1"]
+
+[resource]
+resource_name = "inferno_b14_water"
+shader = ExtResource("1")

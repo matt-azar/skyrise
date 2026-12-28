@@ -1,0 +1,11 @@
+[gd_scene format=3]
+; built from 383b257d41327188cc3aaed628c7a7e6 as ff994318c3ed394584ecb16e64bd500e
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b14/lanes_east.glb" id="ext_1"]
+[ext_resource type="PackedScene" path="res://art/models/inferno_b14/lanes_west.glb" id="ext_2"]
+
+[node name="InfernoB14Lanes" type="StaticBody3D" unique_id=904876511]
+
+[node name="LanesEast0" parent="." unique_id=1795763986 instance=ExtResource("ext_1")]
+
+[node name="LanesWest1" parent="." unique_id=1817254313 instance=ExtResource("ext_2")]
