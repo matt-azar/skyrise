@@ -424,6 +424,7 @@ func load_floor(new_level: int, riding := false, underfoot := Callable()) -> boo
 	_loading = null
 	# Set here, because only tall floors have something to hide behind.
 	get_viewport().use_occlusion_culling = floor_root.find_child("Occluder", true, false) != null
+	get_tree().set_group(SecondView.MIRRORS, &"use_occlusion_culling", get_viewport().use_occlusion_culling)
 	_is_swap = false
 	changed.emit()
 	if _old != null:

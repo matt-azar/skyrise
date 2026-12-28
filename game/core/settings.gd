@@ -77,6 +77,8 @@ func _apply_graphics() -> void:
 	screen.scaling_3d_scale = chosen.scale
 	screen.msaa_3d = chosen.msaa
 	screen.mesh_lod_threshold = chosen.plainness
+	get_tree().set_group(SecondView.MIRRORS, &"scaling_3d_scale", chosen.scale)
+	get_tree().set_group(SecondView.MIRRORS, &"mesh_lod_threshold", chosen.plainness)
 	RenderingServer.environment_glow_set_use_bicubic_upscale(chosen.soft_glow)
 	RenderingServer.global_shader_parameter_set(&"finale_detail", chosen.finale_detail)
 	for sky: Environment in _skies:

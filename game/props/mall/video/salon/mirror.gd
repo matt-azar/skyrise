@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 	var on := _is_wanted()
 	if on != (_view != null):
 		_switch(on)
-	if not on:
+	if not on or not SecondView.is_in_view(get_viewport().get_camera_3d(), self, size):
 		return
 	_next -= delta
 	if _next > 0.0:
@@ -103,7 +103,7 @@ func _switch(on: bool) -> void:
 		(_glass.mesh as QuadMesh).material = _dull
 		return
 	_view = SubViewport.new()
-	SecondView.like_the_screen(_view)
+	SecondView.mirror(_view)
 	_view.size = PIXELS
 	_view.render_target_update_mode = SubViewport.UPDATE_ONCE
 	add_child(_view)

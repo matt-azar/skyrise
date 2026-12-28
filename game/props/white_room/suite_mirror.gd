@@ -49,7 +49,7 @@ func _process(_delta: float) -> void:
 	if camera == null:
 		return
 	var eye := to_local(camera.global_position)
-	if not _is_in_front(eye):
+	if not _is_in_front(eye) or not SecondView.is_in_view(camera, self, Vector2(wide, high)):
 		_stop()
 		return
 	if _view == null:
@@ -85,8 +85,7 @@ func _stop() -> void:
 
 func _make() -> void:
 	_view = SubViewport.new()
-	SecondView.like_the_screen(_view)
-	_view.positional_shadow_atlas_size = 0
+	SecondView.mirror(_view)
 	add_child(_view)
 	_eye = Camera3D.new()
 	_eye.cull_mask = 0xFFFFF & ~GLASS_LAYER

@@ -204,6 +204,14 @@ func test_the_salon() -> void:
 	await get_tree().create_timer(0.3).timeout
 	check(_prop("SalonMirror2").get(&"_view") != null, "nothing in the mirror for somebody who stands there")
 	check(_prop("SalonMirror1").get(&"_view") == null and _prop("SalonMirror3").get(&"_view") == null, "more than one mirror is drawn")
+	var view := _prop("SalonMirror2").get(&"_view") as SubViewport
+	var before := Settings.graphics
+	Settings.graphics = 2
+	Settings.call(&"_apply_graphics")
+	equal(view.scaling_3d_scale, game.get_viewport().scaling_3d_scale, "sharpness of the mirror on Low")
+	Settings.graphics = before
+	Settings.call(&"_apply_graphics")
+	equal(view.scaling_3d_scale, game.get_viewport().scaling_3d_scale, "sharpness of the mirror after Low")
 	(chair.get(&"_seat") as Seat).use(player)
 	for i: int in 4:
 		await _key(KEY_SPACE)

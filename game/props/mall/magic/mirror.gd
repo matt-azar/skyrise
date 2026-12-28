@@ -44,10 +44,9 @@ var _first := true
 func _ready() -> void:
 	remember()
 	_picture = SubViewport.new()
-	SecondView.like_the_screen(_picture)
+	SecondView.mirror(_picture)
 	_picture.size = Vector2i(330, 600)
 	_picture.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	_picture.positional_shadow_atlas_size = 0
 	add_child(_picture)
 	_camera = Camera3D.new()
 	_camera.cull_mask = 1 | (1 << (Theater.ONLY_ON_FILM - 1))

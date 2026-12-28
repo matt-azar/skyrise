@@ -51,7 +51,8 @@ func _process(_delta: float) -> void:
 		return
 	var eye := to_local(camera.global_position)
 	if eye.z < 0.06 or eye.z > deep or absf(eye.x) > wide / 2.0 + aside or absf(eye.y) > 2.2 \
-			or camera.global_position.x < west or camera.global_position.x > east:
+			or camera.global_position.x < west or camera.global_position.x > east \
+			or not SecondView.is_in_view(camera, self, Vector2(wide, high)):
 		_stop()
 		return
 	if _view == null:
@@ -78,10 +79,8 @@ func _stop() -> void:
 
 func _make() -> void:
 	_view = SubViewport.new()
-	SecondView.like_the_screen(_view)
+	SecondView.mirror(_view)
 	_view.size = Vector2i(roundi(wide * dots), roundi(high * dots))
-	_view.positional_shadow_atlas_size = 0
-	_view.mesh_lod_threshold = 4.0
 	add_child(_view)
 	_eye = Camera3D.new()
 	_eye.cull_mask = 0xFFFFF & ~NOT_IN_MIRRORS

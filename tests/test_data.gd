@@ -266,7 +266,7 @@ func test_every_picture_that_waits_starts_dark() -> void:
 				var after := text.substr(made.get_end())
 				after = after.left(after.find("\n\n") if after.contains("\n\n") else after.length()) # What the same function does with it.
 				if after.contains("%s.render_target_update_mode = SubViewport.UPDATE_DISABLED" % view) and not after.contains("%s.render_target_clear_mode = SubViewport.CLEAR_MODE_NEVER" % view):
-					check(after.contains("SecondView.start_dark(%s)" % view) or after.contains("SecondView.like_the_screen(%s)" % view),
+					check(after.contains("SecondView.start_dark(%s)" % view) or after.contains("SecondView.like_the_screen(%s)" % view) or after.contains("SecondView.mirror(%s)" % view),
 							"%s shows %s before its first picture, without SecondView.start_dark" % [folder.path_join(file), view])
 
 
@@ -285,7 +285,7 @@ func test_everything_that_films_the_building_is_smoothed_like_the_screen() -> vo
 				continue
 			var text := FileAccess.get_file_as_string(folder.path_join(file))
 			if text.contains("SubViewport.new()") and text.contains("Camera3D.new()"):
-				check(text.contains("SecondView.like_the_screen(") or text.contains("msaa_3d = ") or text.contains("own_world_3d = true"),
+				check(text.contains("SecondView.like_the_screen(") or text.contains("SecondView.mirror(") or text.contains("msaa_3d = ") or text.contains("own_world_3d = true"),
 						"%s films the building without SecondView.like_the_screen" % folder.path_join(file))
 
 

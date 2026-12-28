@@ -2,6 +2,8 @@ class_name SecondView
 ## Settings for anything that draws the building a second time, such as a security
 ## monitor, a mirror or a photograph.
 
+const MIRRORS := &"mirrors" ## Settings and FloorManager keep what is in this group like the screen.
+
 
 ## Gives a picture the screen's smoothing. The graphics card keeps every material ready
 ## for one kind of smoothing, so with another kind the first picture would wait until
@@ -11,6 +13,34 @@ static func like_the_screen(picture: SubViewport) -> void:
 	picture.msaa_3d = screen.msaa_3d
 	picture.screen_space_aa = screen.screen_space_aa
 	start_dark(picture)
+
+
+## For a mirror, which draws many times a second while somebody stands before it. Its
+## picture gets as much of its sharpness as the graphics setting gives the screen, and
+## leaves out what walls hide. Lamps that throw live shadows throw none in it.
+static func mirror(picture: SubViewport) -> void:
+	like_the_screen(picture)
+	var screen := (Engine.get_main_loop() as SceneTree).root
+	picture.positional_shadow_atlas_size = 0
+	picture.scaling_3d_scale = screen.scaling_3d_scale
+	picture.mesh_lod_threshold = screen.mesh_lod_threshold
+	picture.use_occlusion_culling = screen.use_occlusion_culling
+	picture.add_to_group(MIRRORS)
+
+
+## True if any of a flat glass may be in the camera's view. It faces +Z, with its middle
+## at `middle`. A VisibleOnScreenNotifier3D can't tell this, as the mirror's own camera sees it too.
+static func is_in_view(camera: Camera3D, glass: Node3D, size: Vector2, middle := Vector3.ZERO) -> bool:
+	if camera == null:
+		return false
+	for side: Plane in camera.get_frustum():
+		var is_outside := true
+		for x: float in [-0.5, 0.5]:
+			for y: float in [-0.5, 0.5]:
+				is_outside = is_outside and side.is_point_over(glass.to_global(middle + Vector3(x * size.x, y * size.y, 0)))
+		if is_outside:
+			return false
+	return true
 
 
 ## Until its first picture, a viewport shows whatever the graphics card's memory held

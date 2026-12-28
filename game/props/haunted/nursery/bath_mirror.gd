@@ -26,10 +26,9 @@ var _eye := Vector3(0, 0, 1)
 
 func _ready() -> void:
 	_view = SubViewport.new()
-	SecondView.like_the_screen(_view)
+	SecondView.mirror(_view)
 	_view.size = DOTS
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	_view.positional_shadow_atlas_size = 0
 	add_child(_view)
 	_camera = Camera3D.new()
 	_view.add_child(_camera)
@@ -59,7 +58,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var camera := get_viewport().get_camera_3d()
 	var eye := to_local(camera.global_position) if camera != null else Vector3(0, 0, 99)
-	var is_seen := _near.is_on_screen() and eye.z > 0.1 and eye.z < 7.0
+	var is_seen := _near.is_on_screen() and eye.z > 0.1 and eye.z < 7.0 and SecondView.is_in_view(camera, self, SIZE)
 	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if is_seen else SubViewport.UPDATE_DISABLED
 	if is_seen:
 		if _eye.distance_to(eye) > 2.0:

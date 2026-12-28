@@ -138,11 +138,8 @@ func _draw_from(camera: Camera3D, every_frame: bool) -> void:
 
 func _make_lens() -> void:
 	_picture = SubViewport.new()
-	SecondView.like_the_screen(_picture)
+	SecondView.mirror(_picture)
 	_picture.size = Vector2i(roundi(FULL.y * _window.x / _window.y), FULL.y) if _window.x < _window.y else Vector2i(FULL.y, roundi(FULL.y * _window.y / _window.x))
-	_picture.use_occlusion_culling = get_viewport().use_occlusion_culling
-	_picture.positional_shadow_atlas_size = 0
-	_picture.mesh_lod_threshold = 3.0
 	add_child(_picture)
 	_lens = Camera3D.new()
 	_lens.cull_mask = 3 | ((1 << (ONLY_HERE - 1)) if sort == "true" else 0)
