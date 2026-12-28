@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 9030bd3257ba9df9c814b896050f63ff as fa8bb8d4a5ffa25aa387fdc2ca1b9b32
+
+[ext_resource type="Script" path="res://game/props/inferno/b11_wind.gd" id="ext_1"]
+
+[node name="InfernoB11Wind" type="StaticBody3D" unique_id=1260696731]
+script = ExtResource("ext_1")

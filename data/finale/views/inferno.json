@@ -16,5 +16,22 @@
   {"name": "inferno_b11_shaft", "level": -11, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
   {"name": "inferno_b11_across", "level": -11, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
   {"name": "inferno_b10_shaft", "level": -10, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
-  {"name": "inferno_b10_across", "level": -10, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8}
+  {"name": "inferno_b10_across", "level": -10, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b11_arrive", "level": -11, "finale": true, "next": true, "at": [-6.0, 1.67, 10.9], "yaw": 90, "pitch": -4},
+  {"name": "inferno_b11_north", "level": -11, "finale": true, "next": true, "at": [-9.6, 1.67, 10.9], "yaw": 25, "pitch": -3},
+  {"name": "inferno_b11_walk", "level": -11, "finale": true, "next": true, "at": [-9.6, 1.67, 12.5], "yaw": 172, "pitch": -5},
+  {"name": "inferno_b11_walk_2", "level": -11, "finale": true, "next": true, "at": [-9.8, 1.67, 19.0], "yaw": 195, "pitch": -4},
+  {"name": "inferno_b11_door", "level": -11, "finale": true, "next": true, "at": [-11.0, 1.67, 13.2], "yaw": 90, "pitch": -4},
+  {"name": "inferno_b11_whirl", "level": -11, "finale": true, "next": true, "at": [-7.6, 1.67, 22.0], "yaw": -48, "pitch": -6},
+  {"name": "inferno_b11_south", "level": -11, "finale": true, "next": true, "at": [-9.0, 1.67, 24.4], "yaw": 268, "pitch": -4},
+  {"name": "inferno_b11_south_shaft", "level": -11, "finale": true, "next": true, "at": [2.6, 1.67, 23.2], "yaw": 10, "pitch": -10},
+  {"name": "inferno_b11_way", "level": -11, "finale": true, "next": true, "at": [7.0, 1.67, 24.4], "yaw": 285, "pitch": -4},
+  {"name": "inferno_b11_lovers", "level": -11, "finale": true, "next": true, "at": [13.2, 1.67, 23.6], "yaw": 225, "pitch": -14},
+  {"name": "inferno_b11_corner", "level": -11, "finale": true, "next": true, "at": [9.0, 1.67, 22.2], "yaw": 235, "pitch": -4},
+  {"name": "inferno_b11_east", "level": -11, "finale": true, "next": true, "at": [9.6, 1.67, 21.0], "yaw": 6, "pitch": -3},
+  {"name": "inferno_b11_lift", "level": -11, "finale": true, "next": true, "at": [0, 1.67, 6.4], "yaw": 0, "pitch": -2},
+  {"name": "inferno_b11_suite", "level": -11, "finale": true, "next": true, "at": [-10.4, 1.67, 0.4], "yaw": 32, "pitch": -8},
+  {"name": "inferno_b11_bath", "level": -11, "finale": true, "next": true, "at": [10.4, 1.67, 0.4], "yaw": -36, "pitch": -10},
+  {"name": "inferno_b11_above", "level": -11, "finale": true, "next": true, "at": [-6.6, 6.67, 6.6], "yaw": 218, "pitch": -32},
+  {"name": "inferno_b11_below", "level": -11, "finale": true, "next": true, "at": [4.0, -3.3, 6.6], "yaw": 160, "pitch": 28}
 ]

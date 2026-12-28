@@ -7064,3 +7064,13 @@ art/models/lab_files/,"The secret lab's crate store, briefing room and colonel's
 art/models/lab_front/,"The secret lab's front office, airlock and passages: counter, desks, cabinets, lockers and fittings, made by tools/secret_lab/office_front.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_life/,"Benches, equipment and glassware of the secret lab's life sciences rooms, made by tools/secret_lab/life_models.py",Made for Skyrise,Skyrise,Own work
 art/models/lab_talks/,"Furniture, kitchen equipment and pies of the secret lab's canteen and interview rooms, made by tools/secret_lab/talks_models.py",Made for Skyrise,Skyrise,Own work
+art/models/inferno_b11_lovers/,"Embracing Couple, 1st C BCE - 1st C CE",https://sketchfab.com/3d-models/a69daa84ce69446e927d3287474aa4a4,Minneapolis Institute of Art,CC0
+art/models/inferno_b11_things/,"Unmade beds and a fallen sheet, made by tools/inferno/b11_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b11_paper/,Drawn by tools/inferno/b11_papers.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b11_paper_room/,Drawn by tools/inferno/b11_papers.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b11_plaster/,Drawn by tools/inferno/b11_papers.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b11_carpet/,"The hotel's carpet in other colors, by tools/inferno/b11_papers.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b11_wind.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b11_cloth.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b11_knock.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b11_answer.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
