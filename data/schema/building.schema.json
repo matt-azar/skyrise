@@ -79,6 +79,23 @@
         }
       }
     },
+    "finale_next": {
+      "type": "array",
+      "description": "The new ending while it is built, seen with --next. Those here take the place of the levels of \"finale\" with the same numbers.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "label", "name", "floor", "up"],
+        "properties": {
+          "level": { "type": "integer" },
+          "label": { "type": "string" },
+          "name": { "type": "string" },
+          "floor": { "type": "string" },
+          "storey": { "type": "integer", "minimum": 0 },
+          "up": { "type": "number", "description": "Metres above the street." }
+        }
+      }
+    },
     "finale": {
       "type": "array",
       "description": "The levels of the ending, in the order they are walked. The main elevator doesn't stop at them. See game/finale/finale.gd.",

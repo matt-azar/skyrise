@@ -28,8 +28,11 @@ func _ready() -> void:
 	var views: Array = Building.read_json("res://data/views.json").shots
 	if Args.has("finale"): # Each of its levels has a file of its own.
 		views = []
+		var floors := {}
 		for stop: Dictionary in Building.finale():
-			views.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://data/finale/views/%s.json" % stop.floor)) as Array)
+			floors[stop.floor] = true
+		for id: String in floors:
+			views.append_array(JSON.parse_string(FileAccess.get_file_as_string("res://data/finale/views/%s.json" % id)) as Array)
 	if Args.has("note"):
 		views = [_view_of_note(Args.value("note"))]
 	for view: Dictionary in views:

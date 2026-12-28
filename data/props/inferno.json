@@ -1,0 +1,62 @@
+{
+  "$schema": "../schema/props.schema.json",
+  "props": {
+    "inferno_pier": {"merge": true, "boxes": [
+      {"size": [0.9, 4.7, 0.9], "at": [0, 0, 0], "material": "deep_stone"},
+      {"size": [1.06, 0.32, 1.06], "at": [0, 0, 0], "material": "marble_black", "solid": false},
+      {"size": [1, 0.07, 1], "at": [0, 0.32, 0], "material": "hotel_brass", "solid": false},
+      {"size": [1.12, 0.26, 1.12], "at": [0, 4.44, 0], "material": "deep_stone", "solid": false},
+      {"size": [1, 0.06, 1], "at": [0, 4.38, 0], "material": "hotel_brass", "solid": false},
+      {"size": [0.12, 3.9, 0.05], "at": [-0.25, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 3.9, 0.05], "at": [-0.25, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 3.9, 0.05], "at": [0, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 3.9, 0.05], "at": [0, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 3.9, 0.05], "at": [0.25, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 3.9, 0.05], "at": [0.25, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 3.9, 0.12], "at": [-0.45, 0.42, -0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 3.9, 0.12], "at": [0.45, 0.42, -0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 3.9, 0.12], "at": [-0.45, 0.42, 0], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 3.9, 0.12], "at": [0.45, 0.42, 0], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 3.9, 0.12], "at": [-0.45, 0.42, 0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 3.9, 0.12], "at": [0.45, 0.42, 0.25], "material": "deep_stone", "solid": false}
+    ]},
+    "inferno_pier_tall": {"merge": true, "boxes": [
+      {"size": [0.9, 9.7, 0.9], "at": [0, 0, 0], "material": "deep_stone"},
+      {"size": [1.06, 0.32, 1.06], "at": [0, 0, 0], "material": "marble_black", "solid": false},
+      {"size": [1, 0.07, 1], "at": [0, 0.32, 0], "material": "hotel_brass", "solid": false},
+      {"size": [1.12, 0.26, 1.12], "at": [0, 9.44, 0], "material": "deep_stone", "solid": false},
+      {"size": [1, 0.06, 1], "at": [0, 9.38, 0], "material": "hotel_brass", "solid": false},
+      {"size": [0.12, 8.9, 0.05], "at": [-0.25, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 8.9, 0.05], "at": [-0.25, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 8.9, 0.05], "at": [0, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 8.9, 0.05], "at": [0, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 8.9, 0.05], "at": [0.25, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 8.9, 0.05], "at": [0.25, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 8.9, 0.12], "at": [-0.45, 0.42, -0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 8.9, 0.12], "at": [0.45, 0.42, -0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 8.9, 0.12], "at": [-0.45, 0.42, 0], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 8.9, 0.12], "at": [0.45, 0.42, 0], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 8.9, 0.12], "at": [-0.45, 0.42, 0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 8.9, 0.12], "at": [0.45, 0.42, 0.25], "material": "deep_stone", "solid": false}
+    ]},
+    "inferno_pier_lobby": {"merge": true, "boxes": [
+      {"size": [0.9, 6.6, 0.9], "at": [0, 0, 0], "material": "deep_stone"},
+      {"size": [1.06, 0.32, 1.06], "at": [0, 0, 0], "material": "marble_black", "solid": false},
+      {"size": [1, 0.07, 1], "at": [0, 0.32, 0], "material": "hotel_brass", "solid": false},
+      {"size": [1.12, 0.26, 1.12], "at": [0, 6.34, 0], "material": "deep_stone", "solid": false},
+      {"size": [1, 0.06, 1], "at": [0, 6.28, 0], "material": "hotel_brass", "solid": false},
+      {"size": [0.12, 5.8, 0.05], "at": [-0.25, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 5.8, 0.05], "at": [-0.25, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 5.8, 0.05], "at": [0, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 5.8, 0.05], "at": [0, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 5.8, 0.05], "at": [0.25, 0.42, -0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.12, 5.8, 0.05], "at": [0.25, 0.42, 0.45], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 5.8, 0.12], "at": [-0.45, 0.42, -0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 5.8, 0.12], "at": [0.45, 0.42, -0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 5.8, 0.12], "at": [-0.45, 0.42, 0], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 5.8, 0.12], "at": [0.45, 0.42, 0], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 5.8, 0.12], "at": [-0.45, 0.42, 0.25], "material": "deep_stone", "solid": false},
+      {"size": [0.05, 5.8, 0.12], "at": [0.45, 0.42, 0.25], "material": "deep_stone", "solid": false}
+    ]}
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {"name": "inferno_b18_shaft", "level": -18, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b18_across", "level": -18, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b17_shaft", "level": -17, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b17_across", "level": -17, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b16_shaft", "level": -16, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b16_across", "level": -16, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b15_shaft", "level": -15, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b15_across", "level": -15, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b14_shaft", "level": -14, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b14_across", "level": -14, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b13_shaft", "level": -13, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b13_across", "level": -13, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b12_shaft", "level": -12, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b12_across", "level": -12, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b11_shaft", "level": -11, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b11_across", "level": -11, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b10_shaft", "level": -10, "finale": true, "next": true, "at": [-4.0, 1.67, 6.4], "yaw": 205, "pitch": -14},
+  {"name": "inferno_b10_across", "level": -10, "finale": true, "next": true, "at": [0.0, 1.67, 24.6], "yaw": 0, "pitch": -8}
+]

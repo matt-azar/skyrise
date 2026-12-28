@@ -15,6 +15,12 @@ static var with_finale := true:
 		with_finale = on
 		_counted = 0 # So that the stops are looked through again.
 
+## The new ending while it is built: `--finale --next` shows it instead of the levels it replaces.
+static var with_next := Args.has("next"):
+	set(on):
+		with_next = on
+		_counted = 0
+
 static var _data: Dictionary = {}
 ## The stop at each level, and the storeys of each floor asked about so far.
 static var _at: Dictionary[int, Dictionary] = {}
@@ -64,7 +70,12 @@ static func stops() -> Array[Dictionary]:
 ## few of them, and only at times. See Finale.is_served().
 static func finale() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	result.assign(data().finale)
+	if with_next:
+		result.assign(data().finale_next)
+	var replaced := result.map(func(stop: Dictionary) -> int: return int(stop.level))
+	for stop: Dictionary in data().finale:
+		if int(stop.level) not in replaced:
+			result.append(stop)
 	return result
 
 
@@ -120,9 +131,16 @@ static func storeys(floor_id: String) -> Array[Dictionary]:
 	_index()
 	if not _storeys.has(floor_id):
 		var result: Array[Dictionary] = []
-		for stop: Dictionary in stops() + finale():
+		var all := stops() + finale()
+		all.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return int(one.level) < int(other.level))
+		for stop: Dictionary in all:
 			if stop.floor == floor_id and int(stop.get("storey", 0)) == result.size():
 				result.append(stop)
+		if result.is_empty():
+			for stop: Dictionary in data().finale_next: # So that its scene can be generated.
+				if stop.floor == floor_id:
+					result.append(stop)
+			result.sort_custom(func(one: Dictionary, other: Dictionary) -> bool: return int(one.level) < int(other.level))
 		if result.is_empty():
 			for gone: Dictionary in closed(): # Its scene can still be generated.
 				if gone.floor == floor_id:
@@ -140,6 +158,8 @@ static func lift(floor_id: String, storey: int) -> float:
 		return 0.0
 	if found[storey].has("closed"):
 		return storey * float(data().storey_height)
+	if found[storey].has("up"):
+		return float(found[storey].up) - float(found[0].up)
 	return elevation(int(found[storey].level)) - elevation(int(found[0].level))
 
 

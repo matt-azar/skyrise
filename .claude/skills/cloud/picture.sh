@@ -17,7 +17,7 @@ size="${SKYRISE_SIZE:-960x540}"
 read -r level finale <<<"$(python3 -c 'import glob, json, sys
 every = json.load(open(sys.argv[1] + "/views.json"))["shots"] + [view for path in glob.glob(sys.argv[1] + "/finale/views/*.json") for view in json.load(open(path))]
 views = [view for view in every if any(part in view["name"] for part in sys.argv[2].split(","))]
-print(views[0]["level"] if views else 1, "--finale" if views and views[0].get("finale") else "")' "$root/data" "$1")"
+print(views[0]["level"] if views else 1, ("--finale" + (" --next" if views[0].get("next") else "")) if views and views[0].get("finale") else "")' "$root/data" "$1")"
 status=0
 log="$(mktemp)"
 trap 'rm -f "$log" "$log.pid"' EXIT

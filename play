@@ -6,6 +6,7 @@
 #                  minutes, and the picture stands still for most of it
 #   --finale       Try the ending at once, with a save of its own. In dev mode,
 #                  Page Down finishes a level and goes on, and Page Up goes back
+#   --next         With --finale: the new ending, as far as it is built
 #   --apart        Play with a save of its own, a copy of the usual one made the first time.
 #                  For trying another copy of the game that isn't finished yet
 #   --release      Leave out dev mode (press N to write a note)

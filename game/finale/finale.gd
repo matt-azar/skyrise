@@ -94,7 +94,13 @@ static func is_done() -> bool:
 
 
 static func act_is_done(level: int) -> bool:
-	return Facts.has("finale:act:%d" % level)
+	return is_walk(level) or Facts.has("finale:act:%d" % level)
+
+
+## Whether a level is a storey of one of the new floors, which ask for nothing: the player walks
+## through them by the stairs. Their elevator only waits at the far end.
+static func is_walk(level: int) -> bool:
+	return includes(level) and Building.stop_at(level).has("storey") or level == BOTTOM and Building.with_next
 
 
 static func is_ascent(from: int, to: int) -> bool:
@@ -260,6 +266,8 @@ func focus() -> Vector3:
 	var act := FinaleAct.here(self)
 	if act != null and not act_is_done(_game.floors.level):
 		return act.focus()
+	if is_walk(_game.floors.level) and _game.floors.level != BOTTOM:
+		return Vector3.INF # The stairs are in sight.
 	for node: Node in get_tree().get_nodes_in_group(&"finale_gates"):
 		var gate := node as FinaleGate
 		if gate.is_way_on():
@@ -340,11 +348,11 @@ func _place_player(from: int, to: int) -> void:
 func _is_held_at(level: int) -> bool:
 	if not includes(level) or is_done():
 		return false
-	return level in [FIRST, SHORE, MOON] or not act_is_done(level)
+	return level in [FIRST, SHORE, MOON] or not act_is_done(level) or (is_walk(level) and level != BOTTOM)
 
 
 func _has_elevator(level: int) -> bool:
-	return not includes(level) or level in [FIRST, BOTTOM, SHORE, MOON, LAST]
+	return not includes(level) or is_walk(level) or level in [FIRST, BOTTOM, SHORE, MOON, LAST]
 
 
 ## Sets the elevator up for the level that is loaded.
@@ -356,7 +364,7 @@ func _arrange() -> void:
 	if not _has_elevator(level):
 		elevator.put_away()
 		return
-	if not elevator.visible:
+	if not elevator.visible or (is_walk(level) and level == BOTTOM):
 		elevator.place_at(level)
 	var only := 0
 	if level == BOTTOM or (level == SHORE and not is_done()):

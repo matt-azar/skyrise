@@ -146,7 +146,7 @@ func place_at(new_level: int) -> void:
 
 ## Comes empty to a landing on the loaded floor where somebody called.
 func call_to(new_level: int) -> void:
-	if destination != 0:
+	if destination != 0 or held:
 		return
 	if new_level == level:
 		open_doors()

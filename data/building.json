@@ -120,6 +120,17 @@
     { "level": 80, "label": "80", "name": "Penthouse", "floor": "penthouse" },
     { "level": 81, "label": "81", "name": "Penthouse, upstairs", "floor": "penthouse", "storey": 1 }
   ],
+  "finale_next": [
+    { "level": -10, "label": "B10", "name": "Limbo", "floor": "inferno", "storey": 8, "up": -44 },
+    { "level": -11, "label": "B11", "name": "The Second Circle", "floor": "inferno", "storey": 7, "up": -49 },
+    { "level": -12, "label": "B12", "name": "The Third Circle", "floor": "inferno", "storey": 6, "up": -54 },
+    { "level": -13, "label": "B13", "name": "The Fourth Circle", "floor": "inferno", "storey": 5, "up": -59 },
+    { "level": -14, "label": "B14", "name": "The Fifth Circle", "floor": "inferno", "storey": 4, "up": -64 },
+    { "level": -15, "label": "B15", "name": "The Sixth Circle", "floor": "inferno", "storey": 3, "up": -69 },
+    { "level": -16, "label": "B16", "name": "The Seventh Circle", "floor": "inferno", "storey": 2, "up": -74 },
+    { "level": -17, "label": "B17", "name": "The Eighth Circle", "floor": "inferno", "storey": 1, "up": -79 },
+    { "level": -18, "label": "B18", "name": "The Ninth Circle", "floor": "inferno", "up": -89 }
+  ],
   "finale": [
     { "level": -10, "label": "B10", "name": "Limbo", "floor": "inferno_1", "up": -44 },
     { "level": -11, "label": "B11", "name": "The Second Circle", "floor": "inferno_2", "up": -52 },
