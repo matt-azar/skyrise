@@ -222,7 +222,10 @@ props["bowling_bar_ice_well"] = prop([*under_counter(), *bowl(.6, "#8f9497 r0.3 
 props["bowling_bar_sink"] = prop([*under_counter(), *bowl(.58, "#8f9497 r0.25 m1"), cyl(.05, .006, 0, .6, 0, "#3a3c3e r0.4 m1"), b(.52, .02, .05, 0, .79, -.125, STEEL, .006), hit(.52, .6, .29, 0, 0, 0)], script=SCRIPTS + "bar_sink")
 props["bowling_bar_fridge"] = prop([
     s(.58, .02, .44, 0, .1, 0, "#d9dcd8 r0.4"), s(.58, .02, .44, 0, .83, 0, "#d9dcd8 r0.4"), s(.02, .74, .44, -.28, .1, 0, "#d9dcd8 r0.4"), s(.02, .74, .44, .28, .1, 0, "#d9dcd8 r0.4"), s(.58, .74, .02, 0, .1, -.21, "#d9dcd8 r0.4"),
-    b(.54, .006, .38, 0, .46, 0, "chrome"), b(.4, .02, .02, 0, .805, .1, "#eaf6ff g1.2"), b(.56, .1, .4, 0, 0, -.02, CHAR)], script=SCRIPTS + "bar_fridge")
+    b(.54, .006, .38, 0, .46, 0, "chrome"), b(.4, .02, .02, 0, .805, .1, "#eaf6ff g1.2"), b(.56, .1, .4, 0, 0, -.02, CHAR),
+    # The grille the motor breathes through, a worktop edge and two feet
+    *[b(.46, .009, .012, 0, .022 + i * .018, .186, "chrome", r=.003) for i in range(4)],
+    b(.6, .025, .465, 0, .845, -.002, "chrome", r=.01), *[cyl(.05, .012, x, 0, .2, "chrome") for x in (-.24, .24)]], script=SCRIPTS + "bar_fridge")
 props["bowling_bar_register"] = prop([hit(.6, .6, .44, .07, 0, .04)], script=SCRIPTS + "bar_register")
 props["bowling_bar_phone"] = prop([
     prism([[-.105, 0], [-.105, .018], [-.03, .105], [.06, .105], [.085, .05], [.09, 0]], .19, 0, 0, 0, "#6e1d1e r0.2", turn=[0, 90, 0]),
