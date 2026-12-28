@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/inferno/b14_tile.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/subway_vault/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/subway_vault/normal.jpg" id="3"]
+
+[resource]
+resource_name = "inferno_b14_vault"
+shader = ExtResource("1")
+shader_parameter/colors = ExtResource("2")
+shader_parameter/bumps = ExtResource("3")
+shader_parameter/size = 1.2
+shader_parameter/tint = Color(0.62, 0.76, 0.62, 1)
+shader_parameter/own_uv = 1.0
+shader_parameter/bare = 0.78

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from f563bb9534f38c1a77e2fbb22d9194b1 as 073dcf75b39584ad262d3cbd01b9e826
+
+[ext_resource type="Script" path="res://game/props/inferno/b14_water.gd" id="ext_1"]
+
+[node name="InfernoB14Water" type="StaticBody3D" unique_id=917928175]
+script = ExtResource("ext_1")

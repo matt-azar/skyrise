@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "inferno_b14_gold"
+albedo_color = Color(0.62, 0.44, 0.17, 1)
+roughness = 0.3
+metallic = 0.8

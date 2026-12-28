@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from b8e642cfb68cfca9bd6bf2836de2f40b as 3b5b824f6d99df924d5c103055129a39
+
+[ext_resource type="Script" path="res://game/props/inferno/b16_hall.gd" id="ext_1"]
+
+[node name="InfernoB16Hall" type="StaticBody3D" unique_id=1266078511]
+script = ExtResource("ext_1")

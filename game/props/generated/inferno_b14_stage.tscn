@@ -1,0 +1,29 @@
+[gd_scene format=3]
+; built from a26737b67cae4fd2dac34b78421e8292 as d4a8f8af8c8fb9f2a2275e3da87f58bd
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b14/stage.glb" id="ext_1"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(2, 2.4, 1.7)
+
+[sub_resource type="BoxShape3D" id="box_2"]
+size = Vector3(1.1, 0.95, 1.5)
+
+[sub_resource type="BoxShape3D" id="box_3"]
+size = Vector3(0.7, 1.3, 0.9)
+
+[node name="InfernoB14Stage" type="StaticBody3D" unique_id=913846656]
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("box_1")
+
+[node name="Box2Shape" type="CollisionShape3D" parent="." unique_id=682261774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.75, 0.475, 0.1)
+shape = SubResource("box_2")
+
+[node name="Box3Shape" type="CollisionShape3D" parent="." unique_id=721397167]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -1.3)
+shape = SubResource("box_3")
+
+[node name="Stage3" parent="." unique_id=1535044777 instance=ExtResource("ext_1")]

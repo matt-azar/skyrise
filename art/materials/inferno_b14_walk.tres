@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/inferno/b14_walk.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/subway_hex/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/subway_hex/normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/subway_hex/roughness.jpg" id="4"]
+
+[resource]
+resource_name = "inferno_b14_walk"
+shader = ExtResource("1")
+shader_parameter/colors = ExtResource("2")
+shader_parameter/bumps = ExtResource("3")
+shader_parameter/roughs = ExtResource("4")
+shader_parameter/size = 1.2
+shader_parameter/tint = Color(0.66, 0.74, 0.66, 1)
+shader_parameter/wetness = 0.06

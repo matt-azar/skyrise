@@ -1,0 +1,17 @@
+[gd_scene format=3]
+; built from aec94f952fa12008f3c5290b5f76061e as 6713adbbb92c23b237753bfef209f611
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b16/boiler.glb" id="ext_1"]
+[ext_resource type="Script" path="res://game/props/inferno/b16_boiler.gd" id="ext_2"]
+
+[sub_resource type="BoxShape3D" id="box_1"]
+size = Vector3(4.24, 3.9, 5)
+
+[node name="InfernoB16Boiler" type="StaticBody3D" unique_id=2004166283]
+script = ExtResource("ext_2")
+
+[node name="Box1Shape" type="CollisionShape3D" parent="." unique_id=643126381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, -2.45)
+shape = SubResource("box_1")
+
+[node name="Boiler1" parent="." unique_id=598226960 instance=ExtResource("ext_1")]

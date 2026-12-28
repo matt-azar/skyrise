@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/inferno/b16_bark.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/museum_bark/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/museum_bark/normal.jpg" id="3"]
+
+[resource]
+resource_name = "inferno_b16_bark"
+shader = ExtResource("1")
+shader_parameter/bark = ExtResource("2")
+shader_parameter/bumps = ExtResource("3")
