@@ -367,7 +367,10 @@ def furniture():
     PROPS["rome_street_oven"] = prop(oven(), script=S + "oven", merge=True)
     PROPS["rome_street_dough_table"] = prop([s(1.5, 0.07, 0.72, 0, 0.8, 0, WOOD, r=0.015), *[s(0.09, 0.8, 0.09, x, 0, z, WOOD) for x in (-0.66, 0.66) for z in (-0.27, 0.27)], b(1.3, 0.04, 0.6, 0, 0.22, 0, WOOD), *sack(-0.4, 0.26, 0, 0.7), *sack(0.05, 0.26, 0.02, 0.62, "#cbbb94 r0.95", 30), find("basket", 0.42, 0.26, 0, 0, 0.8), find("loaf_long", 0.42, 0.275, 0.02, 12, 0.7),
         cyl(0.5, 0.004, 0, 0.87, 0.06, "#e8dfca r1"), *[find("loaf_seeded", -0.62 + 0.15 * i, 0.87, -0.22, 50 * i, 0.8) for i in range(3)], jar("jug_spouted", 0.6, 0.87, -0.2, 0.15, 120), find("bowl_clay", -0.52, 0.87, 0.12, 0, 1.4), cyl(0.2, 0.004, -0.52, 0.918, 0.12, "#efe8d6 r1")], script=S + "dough", merge=True)
-    PROPS["rome_street_mill"] = prop([cyl(1.24, 0.34, 0, 0, 0, "#8f8371 r0.95", solid=True), lathe([[0.6, 0], [0.62, 0.04], [0.56, 0.04]], 0, 0.33, 0, "#6d5a44 r0.8", sides=28), lathe([[0, 0], [0.36, 0], [0.3, 0.12], [0.09, 0.3], [0, 0.3]], 0, 0.34, 0, "#5d5852 r0.95"), hit(0.8, 1.2, 0.8, 0, 0, 0)], script=S + "mill", merge=True)
+    PROPS["rome_street_mill"] = prop([
+        # The bed is built of dressed stones, and there is a groove round it for the flour.
+        *[b(0.24, 0.14, 0.05, 0.615 * math.sin(math.tau * (i + 0.5 * k) / 15), 0.015 + 0.155 * k, 0.615 * math.cos(math.tau * (i + 0.5 * k) / 15), ["#a39686 r0.95", "#857a6a r0.95", "#978a78 r0.95"][(i + k) % 3], r=0.02, turn=[0, math.degrees(math.tau * (i + 0.5 * k) / 15), 0]) for i in range(15) for k in (0, 1)],
+        cyl(1.24, 0.34, 0, 0, 0, "#8f8371 r0.95", solid=True), lathe([[0.6, 0], [0.62, 0.04], [0.56, 0.04]], 0, 0.33, 0, "#6d5a44 r0.8", sides=28), lathe([[0, 0], [0.36, 0], [0.3, 0.12], [0.09, 0.3], [0, 0.3]], 0, 0.34, 0, "#5d5852 r0.95"), hit(0.8, 1.2, 0.8, 0, 0, 0)], script=S + "mill", merge=True)
     PROPS["rome_street_hatch"] = prop([s(2.2, 0.86, 0.24, 0, 0, 0, "#8a4a38 r0.9"), s(2.26, 0.05, 0.42, 0, 0.86, 0, "#c9b896 r0.8", r=0.012), find("loaf_round", -0.82, 0.91, 0.02, 20), find("loaf_scored", -0.57, 0.91, -0.03, 70), find("loaf_brown", -0.69, 0.985, 0.0, 40, tip=(0, -6)), find("loaf_long", -0.18, 0.91, 0.0, 8),
         find("basket", 0.72, 0.91, 0, 0, 0.85), *[find(["loaf_seeded", "loaf_brown"][i % 2], 0.72 + x, 0.925 + up, z, 70 * i, 0.72, tip=(8, 6 * (i - 2))) for i, (x, up, z) in enumerate(((-0.1, 0, 0.02), (0.02, 0, -0.045), (0.1, 0, 0.035), (0.0, 0.05, 0.03)))]], merge=True)
     PROPS["rome_street_bread_shelf"] = prop([*shelf(1.5, 0.75, 0.17, 0.32), *shelf(1.5, 1.2, 0.17, 0.32), *shelf(1.5, 1.65, 0.17, 0.32), *[find(LOAVES[(i + 2 * k) % 5], -0.58 + 0.29 * i, y, 0.17, 47 * i + 80 * k) for i in range(5) for k, y in enumerate((0.785, 1.235))], *sack(-0.4, 1.685, 0.17, 0.5), jar("jar_eared", 0.1, 1.685, 0.17, 0.24, 30), jar("jug_clay", 0.45, 1.685, 0.17, 0.26, 160)], merge=True)
@@ -401,7 +404,8 @@ def furniture():
     PROPS["rome_street_arch"] = prop([prism([[-1.3, 0], [-1.3, 1.5], [1.3, 1.5], [1.3, 0], *[[1.2 * math.cos(math.pi * i / 16), 0.95 * math.sin(math.pi * i / 16)] for i in range(17)]], 0.6, 0, 2.2, 0, "#b8a07c r0.9"),
         *[b(0.16, 0.19, 0.66, 1.275 * math.cos(math.pi * (i + 0.5) / 11), 2.16 + 1.03 * math.sin(math.pi * (i + 0.5) / 11), 0, ["#a89a82 r0.9", "#b9ab90 r0.9"][i % 2], turn=[0, 0, math.degrees(math.atan2(0.98 * math.sin(math.pi * (i + 0.5) / 11), 1.2 * math.cos(math.pi * (i + 0.5) / 11))) - 90], r=0.01) for i in range(11)],
         *[b(0.2, 0.1, 0.7, x, 2.12, 0, "#b9ab90 r0.9", r=0.01) for x in (-1.2, 1.2)], *[b(0.12, 2.12, 0.606, x, 0, 0, "#a89a82 r0.9", solid=True) for x in (-1.243, 1.243)], *ivy(0.75, 2.6, 3.7, 0.7, 0.29, 51, 0.8)], merge=True)
-    PROPS["rome_street_stones"] = prop([p for i in range(4) for p in (b(0.55, 0.055, 0.34, -1.05 + 0.7 * i, 0, dice.uniform(-0.05, 0.05), "#8f8676 r0.95", r=0.02, turn=[0, dice.uniform(-6, 6), 0]),)], merge=True)
+    from rome_brutus import flag
+    PROPS["rome_street_stones"] = prop([p for i in range(4) for p in flag(dice, 0.27, 0.18, -1.05 + 0.7 * i, dice.uniform(-0.05, 0.05), 0.0, dice.uniform(-8, 8), "#8f8676 r0.95")], merge=True)
     PROPS["rome_street_pots"] = prop([*pot_plant(0, 0, 0, "red", 1.7, 61, True), *pot_plant(0.42, 0, 0.1, "green", 1.3, 62, True), hit(0.7, 0.4, 0.4, 0.2, 0, 0.05)], merge=True)
     PROPS["rome_street_crates"] = prop([hit(0.86, 0.36, 0.44, 0, 0, 0), hit(0.5, 0.34, 0.4, 0.05, 0.36, 0), b(0.58, 0.15, 0.27, 0.02, 0.36, 0.005, STRAW), *heap(["onion"], 20, 0.02, 0.5, 0.005, 0.54, 0.25, 4, 1.15)], models=[model("wooden_crate_01", only=["wooden_crate_01"]), model("wooden_crate_01", 0.02, 0.33, 0, 8, 0.8, only=["wooden_crate_01"])], merge=True)
     PROPS["rome_street_overhead"] = prop(overhead(), merge=True)
@@ -489,7 +493,15 @@ def oven():
         out = [[half * math.cos(math.pi * i / 18), tall * math.sin(math.pi * i / 18) ** 0.8] for i in range(19)]
         parts.append(prism([[0.36, 0]] + out + [[-0.36, 0]] + mouth[::-1] if i < 5 else out, 0.131, 0, 0.98, z, "#c7ae84 r0.95"))
     parts += [hit(1.6, 1.05, 0.9, 0, 0.98, -0.3), hit(0.42, 0.7, 0.4, -0.6, 0.98, 0.3), hit(0.42, 0.7, 0.4, 0.6, 0.98, 0.3), hit(0.8, 0.45, 0.35, 0, 1.52, 0.3)]
-    parts += [b(0.72, 0.012, 0.9, 0, 0.978, 0.1, "#3a2c24 r0.95"), sph(0.3, 0.09, 0.4, -0.26, 0.97, -0.02, "#ff5a1c g1.6", sides=10), sph(0.3, 0.09, 0.4, 0.26, 0.97, -0.04, "#ff5a1c g1.6", sides=10), b(0.74, 0.56, 0.02, 0, 0.98, -0.12, "#5a2010 g0.35")]
+    parts += [b(0.72, 0.012, 0.9, 0, 0.978, 0.1, "#3a2c24 r0.95"), b(0.74, 0.56, 0.02, 0, 0.98, -0.12, "#5a2010 g0.35")]
+    # Embers raked to the two sides: ash, black charcoal and what still glows between.
+    for side in (-1, 1):
+        for i in range(46):
+            far, at = r.uniform(0, 1) ** 0.6, r.uniform(0, math.tau)
+            x, z = side * 0.26 + 0.11 * far * math.cos(at), -0.02 + 0.2 * far * math.sin(at)
+            wide = r.uniform(0.035, 0.07)
+            mat = r.choice(["#ff5a1c g1.4", "#b02c10 g0.7", "#1c1512 r0.9", "#1c1512 r0.9", "#2e2622 r0.9", "#8d847a r1"])
+            parts.append(sph(wide, wide * 0.6, wide * 0.8, x, 0.99 + 0.035 * (1 - far) * r.uniform(0.2, 1.0), z, mat, sides=6))
     for i in range(9): # Bricks round the mouth
         a = math.pi * (i + 0.5) / 9
         parts.append(b(0.12, 0.16, 0.12, 0.42 * math.cos(a), 1.1 + 0.36 * math.sin(a), 0.5, [BRICK, "#9c5a3e r0.9"][i % 2], turn=[0, 0, math.degrees(math.atan2(0.3 * math.sin(a), 0.36 * math.cos(a))) - 90], r=0.01))

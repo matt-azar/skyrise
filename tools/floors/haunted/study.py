@@ -84,6 +84,12 @@ def armchair(cloth):
     for row in range(4):
         for i in range(4 - row % 2):
             parts.append(sph(0.022, 0.022, 0.012, (i - (3 - row % 2) / 2) * 0.14, 0.58 + row * 0.13, -0.222 - row * 0.0183, "#24101a r0.8", sides=8))
+    # Brass nails along the front rail and arms, and a crocheted cloth over the back.
+    parts += [sph(0.014, 0.014, 0.008, -0.36 + i * 0.048, 0.19, 0.364, BRASS, sides=6) for i in range(16)]
+    parts += [sph(0.014, 0.014, 0.008, side * 0.355 + 0.064 * math.cos(a), 0.584 + 0.052 * math.sin(a), 0.357, BRASS, sides=6) for side in (-1, 1) for a in (math.tau * k / 14 for k in range(14))]
+    parts += [b(0.36, 0.2, 0.008, 0, 0.99, -0.262, "#e4dcc4 r0.95", r=0.003, turn=[-8, 0, 0]), b(0.36, 0.03, 0.15, 0, 1.214, -0.345, "#e4dcc4 r0.95", r=0.01, turn=[-8, 0, 0])]
+    parts += [b(0.03, 0.045, 0.006, -0.162 + i * 0.036, 0.95, -0.2455, "#e4dcc4 r0.95", r=0.003, turn=[-8, 0, 0]) for i in range(10)]
+    parts += [sph(0.022, 0.022, 0.006, x * 0.04, 1.075 + y * 0.04, -0.2595 - (1.086 + y * 0.04 - 1.09) * 0.14, cloth, sides=6) for x in range(-3, 4) for y in range(-2, 3) if abs(x) + abs(y) in (0, 2, 3)]
     parts += [hit(0.8, 0.44, 0.74, 0, 0, 0), hit(0.8, 0.75, 0.2, 0, 0.4, -0.32), hit(0.14, 0.24, 0.6, -0.35, 0.4, 0.04), hit(0.14, 0.24, 0.6, 0.35, 0.4, 0.04)]
     return parts
 

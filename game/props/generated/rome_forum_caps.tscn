@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7fe5b65b127b0650daf1d28be2770b59 as e5b8f2da35cb5a3370a2466e5db15462
+; built from 7cb22dd756007e1b65409eba183e1b6c as e5b8f2da35cb5a3370a2466e5db15462
 
 [ext_resource type="Material" path="res://art/materials/lib_model_cloth.tres" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/rome/forum_caps.gd" id="ext_2"]

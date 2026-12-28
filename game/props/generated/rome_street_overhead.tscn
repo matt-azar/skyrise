@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from e9d73463e5dd24160d7baa83342fa7a9 as 94c0157d563f36ee54b7fb57d0d49eb9
+; built from ab0f74dcc01b5a7d871e7420f85fe3e7 as 94c0157d563f36ee54b7fb57d0d49eb9
 
 [ext_resource type="Material" path="res://art/materials/lib_model_cloth.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]

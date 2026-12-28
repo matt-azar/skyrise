@@ -79,11 +79,9 @@ def bookcase(w, bays):
     return prop(parts, script="rome/brutus_look", merge=True)
 
 
-def bed(long, wide, cover, pillow=1, posts=0.5):
-    parts = [s(wide, 0.1, long, 0, 0.26, 0, WOOD, r=0.015), b(wide - 0.06, 0.14, long - 0.08, 0, 0.36, 0, LINEN, r=0.05), b(wide + 0.02, 0.07, long * 0.66, 0, 0.46, long * 0.15, cover, r=0.03), b(wide + 0.04, 0.2, long * 0.64, 0, 0.3, long * 0.15, cover, r=0.03),
-             b(wide + 0.03, 0.05, 0.16, 0, 0.485, -long * 0.17, LINEN, r=0.02)]
+def bed(long, wide, stuffing, posts=0.5):
+    parts = [s(wide, 0.1, long, 0, 0.26, 0, WOOD, r=0.015), hit(wide - 0.06, 0.14, long - 0.08, 0, 0.36, 0), *soft(stuffing, 0, 0.36, 0, 90)]
     parts += [b(0.07, posts, 0.07, x, 0, z, WOOD, r=0.015) for x in (-wide / 2, wide / 2) for z in (-long / 2, long / 2)] + [b(wide, 0.32, 0.04, 0, 0.36, -long / 2, WOOD, r=0.01)]
-    parts += [b(wide / pillow - 0.12, 0.12, 0.32, (i - (pillow - 1) / 2) * wide / pillow, 0.47, -long / 2 + 0.24, LINEN, r=0.05) for i in range(pillow)]
     return parts
 
 
@@ -102,6 +100,18 @@ def portico():
     return prop(parts, merge=True)
 
 
+def flag(luck, half_w, half_d, x, z, base, turn, mat):
+    """A flagstone as it was split and then walked round: an uneven edge, and a second, smaller layer on top."""
+    k, a, b_ = 13, luck.uniform(0, 6), luck.uniform(0, 6)
+    ragged = [1 + 0.09 * math.sin(2 * math.tau * q / k + a) + 0.06 * math.sin(3 * math.tau * q / k + b_) + luck.uniform(-0.04, 0.04) for q in range(k)]
+    out = []
+    for share, tall_, lift in ((1.0, 0.038, 0.0), (0.91, 0.02, 0.03)):
+        shape = [[rn(half_w * share * r * math.cos(math.tau * q / k)), rn(half_d * share * r * math.sin(math.tau * q / k) + half_d)] for q, r in enumerate(ragged)]
+        # Laid flat, a cut-out turns round its middle.
+        out.append(prism(shape, tall_, x, base + lift + tall_ / 2 - max(p[1] for p in shape) / 2, z, mat, turn=[90, turn, 0]))
+    return out
+
+
 def flagstones(points, every=0.52, seed=3):
     """Stepping stones along a line of [x, z], from the prop's origin."""
     luck, parts = random.Random(seed), []
@@ -111,11 +121,7 @@ def flagstones(points, every=0.52, seed=3):
             t = (i + 0.5) * every / far
             side = 0.22 if i % 2 else -0.22
             x, z = ax + (bx - ax) * t - (bz - az) / far * side, az + (bz - az) * t + (bx - ax) / far * side
-            r, k = luck.uniform(0.25, 0.33), luck.choice([6, 7, 8])
-            shape = [[rn(r * luck.uniform(0.82, 1.08) * math.cos(math.tau * q / k)), rn(r * luck.uniform(0.82, 1.08) * math.sin(math.tau * q / k) + r)] for q in range(k)]
-            # Laid flat, a cut-out turns round its middle.
-            tall = max(p[1] for p in shape)
-            parts.append(prism(shape, 0.05, x, 0.0 - tall / 2, z, "rome_blocks", turn=[90, luck.randrange(360), 0]))
+            parts += flag(luck, luck.uniform(0.25, 0.33), luck.uniform(0.21, 0.3), x, z, 0.0, luck.randrange(360), "rome_blocks")
     return prop(parts, merge=True)
 
 
@@ -184,9 +190,8 @@ PROPS = {
     "rome_brutus_taper": prop([lathe([[0, 0], [0.055, 0], [0.06, 0.008], [0.05, 0.014], [0.014, 0.02], [0.01, 0.05], [0.018, 0.06], [0.02, 0.085], [0.028, 0.09], [0.026, 0.096], [0, 0.092]], 0, 0, 0, BRONZE, sides=18)], script="rome/brutus_taper"),
     "rome_brutus_bookcase": bookcase(4.3, 5),
     "rome_brutus_couch": prop([
-        s(2.0, 0.1, 0.78, 0, 0.27, 0, WOOD, r=0.02), b(1.9, 0.14, 0.7, 0, 0.37, 0, "#8c7a56 r1", r=0.05), *[lathe([[0.03, 0], [0.045, 0.03], [0.028, 0.06], [0.05, 0.12], [0.03, 0.2], [0.04, 0.27]], x, 0, z, WOOD, sides=12) for x in (-0.92, 0.92) for z in (-0.32, 0.32)],
-        b(0.1, 0.42, 0.78, -0.97, 0.3, 0, WOOD, turn=[0, 0, 12], r=0.03), b(0.24, 0.2, 0.62, -0.76, 0.5, 0, "#a08a5e r1", turn=[0, 0, 20], r=0.07),
-        b(0.75, 0.02, 0.8, 0.5, 0.508, 0.01, CRIMSON, r=0.01), b(0.75, 0.24, 0.02, 0.5, 0.28, 0.4, CRIMSON, r=0.01)], merge=True, seats=[{"at": [x, 0.52, 0.05], "size": [0.6, 0.12, 0.7]} for x in (-0.3, 0.4)]),
+        s(2.0, 0.1, 0.78, 0, 0.27, 0, WOOD, r=0.02), hit(1.9, 0.14, 0.7, 0, 0.37, 0), *soft("day_couch", 0, 0.37, 0), *[lathe([[0.03, 0], [0.045, 0.03], [0.028, 0.06], [0.05, 0.12], [0.03, 0.2], [0.04, 0.27]], x, 0, z, WOOD, sides=12) for x in (-0.92, 0.92) for z in (-0.32, 0.32)],
+        b(0.1, 0.42, 0.78, -0.97, 0.3, 0, WOOD, turn=[0, 0, 12], r=0.03)], merge=True, seats=[{"at": [x, 0.52, 0.05], "size": [0.6, 0.12, 0.7]} for x in (-0.3, 0.4)]),
     "rome_brutus_side_table": prop([cyl(0.62, 0.035, 0, 0.6, 0, WOOD), *[tube(bent([[0.25 * math.cos(a), 0.6, 0.25 * math.sin(a)], [0.14 * math.cos(a), 0.3, 0.14 * math.sin(a)], [0.24 * math.cos(a), 0, 0.24 * math.sin(a)]], 5), 0.016, WOOD) for a in (0.5, 2.6, 4.7)], hit(0.55, 0.63, 0.55, 0, 0, 0)], merge=True),
     "rome_brutus_bowl": prop([find("bowl_red", 0, 0, 0, scale=1.65)], script="rome/brutus_fruit"),
     # --- The hall
@@ -214,14 +219,14 @@ PROPS = {
                                 find("loaf_round", 0.31, 0.99, 0.16, 15), find("loaf_brown", 0.52, 0.99, 0.16, 84), find("loaf_seeded", 0.7, 0.99, 0.16, 200), *[find("mug", -0.7 + i * 0.12, 1.49, 0.15, 60 + 47 * i, 0.55) for i in range(5)],
                                 # Onions on strings, from the shelf above
                                 *[tube([[x, 1.45, 0.2], [x, 1.08, 0.2]], 0.004, STRAW) for x in (0.0, 0.1)], *[find("onion", 0.1 * (i % 2) + 0.018 * (-1) ** (i // 2), 1.075 + 0.045 * (i // 2), 0.2 + 0.016 * (-1) ** (i // 4), 70 * i, 0.6, (25 * (-1) ** i, 20)) for i in range(8)]], merge=True),
-    "rome_brutus_boy_bed": prop(bed(1.8, 0.78, "#7a6a4a r1"), script="rome/brutus_look", merge=True, seats=[{"at": [-0.12, 0.53, 0.35], "yaw": -90, "size": [0.6, 0.12, 0.6]}]),
+    "rome_brutus_boy_bed": prop(bed(1.8, 0.78, "boy_bed"), script="rome/brutus_look", merge=True, seats=[{"at": [-0.12, 0.53, 0.35], "yaw": -90, "size": [0.6, 0.12, 0.6]}]),
     # A peg, and the plaster paler where a lute used to hang
     "rome_brutus_lute_mark": prop([prism([[0, 0], [0.1, 0.02], [0.17, 0.1], [0.185, 0.2], [0.14, 0.31], [0.07, 0.38], [0.035, 0.44], [0.035, 0.72], [-0.035, 0.72], [-0.035, 0.44], [-0.07, 0.38], [-0.14, 0.31], [-0.185, 0.2], [-0.17, 0.1], [-0.1, 0.02]], 0.003, 0, -0.35, 0.002, "#c9b592 r0.95"),
                                    cyl(0.02, 0.07, 0, 0.36, 0.035, WOOD, turn=[80, 0, 0])], script="rome/brutus_look"),
     "rome_brutus_tapers": prop([b(0.34, 0.02, 0.2, 0, 0, 0, WOOD), *[b(0.34, 0.09, 0.012, 0, 0.0, z, WOOD) for z in (-0.095, 0.095)], *[b(0.012, 0.09, 0.2, x, 0.0, 0, WOOD) for x in (-0.165, 0.165)], *[tube([[-0.12, 0.035 + 0.022 * (i // 6), -0.07 + (i % 6) * 0.027], [0.12, 0.035 + 0.022 * (i // 6), -0.07 + (i % 6) * 0.027]], 0.01, "#e6dcbc r0.45", sides=6) for i in range(12)]], script="rome/brutus_look", merge=True),
     # --- Portia's room
     "rome_brutus_screen": screen(),
-    "rome_brutus_bed": prop(bed(2.05, 1.4, "#4d5a66 r1", 2, 0.62), merge=True, seats=[{"at": [x, 0.53, 0.75], "yaw": 0, "size": [0.6, 0.12, 0.5]} for x in (-0.33, 0.33)]),
+    "rome_brutus_bed": prop(bed(2.05, 1.4, "brutus_bed", 0.62), merge=True, seats=[{"at": [x, 0.53, 0.75], "yaw": 0, "size": [0.6, 0.12, 0.5]} for x in (-0.33, 0.33)]),
     "rome_brutus_dresser": prop([
         s(1.15, 0.045, 0.48, 0, 0.7, 0, WOOD, r=0.01), *[lathe([[0.022, 0], [0.034, 0.05], [0.02, 0.12], [0.03, 0.45], [0.02, 0.6], [0.034, 0.7]], x, 0, z, WOOD, sides=10) for x in (-0.5, 0.5) for z in (-0.18, 0.18)], b(1.0, 0.1, 0.4, 0, 0.6, 0, WOOD), hit(1.1, 0.7, 0.45, 0, 0, 0),
         # A mirror of dull bronze, a comb, jars, and clean linen in strips

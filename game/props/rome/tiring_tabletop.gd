@@ -6,7 +6,9 @@ static func item(what: String) -> ArrayMesh:
 	var parts: Array = []
 	match what:
 		"tankard":
-			parts = [[RomeTiringShapes.turned([Vector2(0, 0), Vector2(0.052, 0), Vector2(0.054, 0.012), Vector2(0.046, 0.03), Vector2(0.041, 0.12), Vector2(0.044, 0.13), Vector2(0.038, 0.13), Vector2(0.036, 0.1), Vector2(0, 0.1)], 20), Vector3.ZERO, "#7f7c74"], [RomeTiringShapes.rod(0.036, 0.004), Vector3(0, 0.104, 0), "#9a5f22"], [RomeTiringShapes.bar([Vector3(0.042, 0.115, 0), Vector3(0.078, 0.11, 0), Vector3(0.082, 0.06, 0), Vector3(0.045, 0.03, 0)], 0.007), Vector3.ZERO, "#6f6c65"]]
+			parts = [[RomeTiringShapes.turned([Vector2(0, 0), Vector2(0.052, 0), Vector2(0.054, 0.012), Vector2(0.046, 0.03), Vector2(0.041, 0.12), Vector2(0.044, 0.13), Vector2(0.038, 0.13), Vector2(0.036, 0.1), Vector2(0, 0.1)], 20), Vector3.ZERO, "#7f7c74"], [RomeTiringShapes.rod(0.036, 0.004), Vector3(0, 0.104, 0), "#9a5f22"], [RomeTiringShapes.bar([Vector3(0.042, 0.112, 0), Vector3(0.062, 0.117, 0), Vector3(0.076, 0.108, 0), Vector3(0.082, 0.092, 0), Vector3(0.082, 0.07, 0), Vector3(0.076, 0.05, 0), Vector3(0.064, 0.036, 0), Vector3(0.046, 0.031, 0)], 0.0065), Vector3.ZERO, "#6f6c65"], [RomeTiringShapes.ball(0.016, 0.022, 0.012, 8), Vector3(0.056, 0.128, 0), "#6f6c65"]]
+			for band: Vector2 in [Vector2(0.0535, 0.014), Vector2(0.0462, 0.032), Vector2(0.0425, 0.092), Vector2(0.0425, 0.128)] as Array[Vector2]:
+				parts.append([RomeTiringShapes.turned([Vector2(band.x - 0.001, 0), Vector2(band.x + 0.0022, 0.002), Vector2(band.x + 0.0022, 0.005), Vector2(band.x - 0.001, 0.007)], 24), Vector3(0, band.y - 0.0035, 0), "#a09c92"])
 		"sweets":
 			parts = [[RomeTiringShapes.turned([Vector2(0, 0), Vector2(0.05, 0), Vector2(0.095, 0.035), Vector2(0.1, 0.045), Vector2(0.09, 0.04), Vector2(0, 0.018)], 22), Vector3.ZERO, "#6e4426"]]
 			for i: int in 26:

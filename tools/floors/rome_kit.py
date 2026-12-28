@@ -10,6 +10,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from floor_kit import *
 from made_things import made, stored, bent
 
+
+def soft(name, x=0, y=0, z=0, yaw=0):
+    """A mattress, cover or cushion of tools/assets/soft_things.py. It lies along x with its head at +x."""
+    return made(name, x, y, z, yaw, kit="soft_things")
+
 # Materials. Keep to these, so that every level looks like one place.
 RED, OCHRE, LIME = "rome_red", "rome_ochre", "rome_cream" # Plaster walls. Red below, lime or ochre above.
 PAVING, EARTH, GRASS, MOSAIC, SLABS = "rome_paving", "rome_earth", "rome_grass", "rome_mosaic", "rome_marble_floor" # Floors

@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 6aa625d438e85f7ae261895d875c31ba as c5f0a2f16da8c04f95cc2703c0ba133d
+; built from 15ef1185d39daed608de013128aa00f6 as c5f0a2f16da8c04f95cc2703c0ba133d
 
 [ext_resource type="Material" path="res://art/materials/lib_model_cloth.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_2"]

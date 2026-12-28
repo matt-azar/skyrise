@@ -61,7 +61,7 @@ func _add_drawer(at: Vector3, size: Vector3, words_inside: String) -> void:
 	_drawers.append(drawer)
 	_out.append(false)
 	rounded(size, 0.006, at, material, drawer)
-	rounded(Vector3(minf(size.x * 0.4, 0.2), 0.018, 0.026), 0.007, at + Vector3(0, 0, 0.024), "hotel_brass", drawer)
+	_drawer_pull(minf(size.x * 0.4, 0.2), at + Vector3(0, 0, size.z / 2.0), drawer)
 	var deep := drawer_depth
 	box(Vector3(size.x - 0.04, 0.01, deep), at + Vector3(0, -size.y / 2.0 + 0.02, -deep / 2.0), "#c8b088 r0.9", drawer)
 	for side: float in [-1.0, 1.0]:
@@ -75,3 +75,12 @@ func _add_drawer(at: Vector3, size: Vector3, words_inside: String) -> void:
 		create_tween().tween_property(drawer, "position:z", deep * 0.8 if _out[which] else 0.0, 0.3).set_trans(Tween.TRANS_SINE)
 		if _out[which]:
 			Captions.say(self, words_inside), drawer))
+
+
+## A bowed brass rod between two round plates.
+func _drawer_pull(wide: float, foot: Vector3, drawer: Node3D) -> void:
+	var brass := Blocks.material("hotel_brass")
+	var half := wide / 2.0
+	part(Shapes.tube(PackedVector3Array([Vector3(-half, 0, 0), Vector3(-half * 0.92, -0.004, 0.02), Vector3(-half * 0.5, -0.01, 0.03), Vector3(half * 0.5, -0.01, 0.03), Vector3(half * 0.92, -0.004, 0.02), Vector3(half, 0, 0)]), 0.0055, brass, 8), foot, drawer)
+	for end: float in [-half, half]:
+		part(Shapes.tube(PackedVector3Array([Vector3(end, 0, 0), Vector3(end, 0, 0.005)]), 0.012, brass, 10), foot, drawer)

@@ -39,6 +39,15 @@ static func build(parent: Node3D) -> void:
 	ring.rotation.x = -PI / 2.0
 	Blocks.add_mesh(parent, "Finder", Blocks.box_mesh(Vector3(0.026, 0.004, 0.02), "#a8c0c8 r0.05 m0.3"), Vector3(0.026, 0.131, -0.055))
 	Blocks.add_mesh(parent, "Key", Blocks.box_mesh(Vector3(0.012, 0.02, 0.006), "haunted_brass"), Vector3(0.058, 0.09, 0.03))
+	for x: float in [-0.028, 0.028]:
+		Blocks.add_mesh(parent, "Window", Blocks.box_mesh(Vector3(0.022, 0.018, 0.002), "haunted_brass"), Vector3(x, 0.112, -0.0805))
+		Blocks.add_mesh(parent, "Pane", Blocks.box_mesh(Vector3(0.016, 0.012, 0.002), "#a8c0c8 r0.05 m0.3"), Vector3(x, 0.112, -0.0815))
+	for x: float in [-0.045, 0.045]:
+		for y: float in [0.006, 0.124]:
+			Blocks.add_mesh(parent, "Corner", Blocks.box_mesh(Vector3(0.012, 0.012, 0.002), "haunted_brass"), Vector3(x, y, -0.0805))
+	Blocks.add_mesh(parent, "Plate", Blocks.box_mesh(Vector3(0.034, 0.012, 0.002), "haunted_brass"), Vector3(0, 0.028, -0.0805))
+	for z: float in [-0.05, -0.02, 0.01, 0.04]:
+		Blocks.add_mesh(parent, "Grain", Blocks.box_mesh(Vector3(0.0015, 0.1, 0.01), "#34261a r0.7"), Vector3(-0.0525, 0.065, z))
 	var strap := HauntedShapes.tube(PackedVector3Array([Vector3(0, 0.13, 0.055), Vector3(0, 0.155, 0.03), Vector3(0, 0.155, -0.02), Vector3(0, 0.13, -0.04)]), 0.005, Blocks.material("#3a2416 r0.7"))
 	Blocks.add_mesh(parent, "Strap", strap, Vector3.ZERO)
 

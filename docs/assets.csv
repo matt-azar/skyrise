@@ -7071,3 +7071,5 @@ art/models/lab_talks/,"Furniture, kitchen equipment and pies of the secret lab's
 art/models/cathedral_books/,"Hymnals, prayer books and Bibles for the cathedral's pews, with carved panels, stone benches, the alms box, leaflets and a bench vise, made by tools/cathedral/book_models.py",Made for Skyrise,Skyrise,Own work
 art/materials/cathedral_oak_dark.tres,"Darker oak, on the same texture as cathedral_oak",Made for Skyrise,Skyrise,Own work
 art/models/cathedral_workshop/,"Organ pipes and their rack, tool boards, voicing tools, casting furnace and bench tools for the organ workshop, and the masons' chisels, carving, hatch, shaving horse, centering and speaking tube, made by tools/cathedral/workshop_models.py",Made for Skyrise,Skyrise,Own work
+art/models/fitted_things/,"A buttoned leather chair and sofa, a joiner's bench with its tools, a drinking fountain, a desk lamp and a stool, made by tools/assets/fitted_things.py",Made for Skyrise,Skyrise,Own work
+art/models/soft_things/,"Mattresses, covers, pillows and cushions of the beds and couches, made by tools/assets/soft_things.py",Made for Skyrise,Skyrise,Own work

@@ -71,11 +71,22 @@ def bed(length):
     return out
 
 
+def weave(prof, n=26, dark="#8a6a3c r0.8"):
+    """Stakes up a turned wicker foot, with strands woven round them. `prof` is (radius, height) pairs."""
+    out = [tube([[(r + .003) * math.cos(math.tau * i / n), y, (r + .003) * math.sin(math.tau * i / n)] for r, y in prof], .006, WICKER, sides=4) for i in range(n)]
+    for (r0, y0), (r1, y1) in zip(prof, prof[1:]):
+        for k in (.25, .75):
+            r, y = r0 + (r1 - r0) * k, y0 + (y1 - y0) * k
+            out.append(tube([[(r + (.008 if i % 2 else 0)) * math.cos(math.tau * i / n), y, (r + (.008 if i % 2 else 0)) * math.sin(math.tau * i / n)] for i in range(n + 1)], .0045, dark, sides=4))
+    return out
+
+
 def wicker_chair():
     out = [hit(.56, .42, .52, 0, 0, 0), hit(.6, .5, .1, 0, .42, -.27), b(.5, .06, .48, 0, .4, .01, "haunted_velvet_green", r=.026)]
     out.append(lathe([[0, 0], [.27, 0], [.24, .2], [.29, .36], [.3, .39], [.27, .4], [0, .4]], 0, 0, 0, WICKER, sides=22))
     rim = [[.3 * math.cos(a) * (1 + .12 * max(0, -math.sin(a))), .62 + .36 * max(0, -math.sin(a)) ** .8, .3 * math.sin(a) * (1 + .15 * max(0, -math.sin(a)))] for a in (math.radians(20 - i * 11) for i in range(21))]
     out.append(tube(rim, .02, WICKER))
+    out += weave([(.27, .01), (.24, .2), (.29, .36)])
     for i in range(0, 21): # Stakes, and three rounds woven through them.
         a = math.radians(20 - i * 11)
         out.append(tube([[.27 * math.cos(a), .38, .27 * math.sin(a)], rim[i]], .006, WICKER, sides=4))
@@ -85,7 +96,7 @@ def wicker_chair():
 
 
 def wicker_table():
-    out = [lathe([[0, 0], [.22, 0], [.17, .28], [.2, .46], [.33, .5], [.33, .52], [0, .52]], 0, 0, 0, WICKER, sides=24), lathe([[0, 0], [.33, 0], [.335, .012], [0, .012]], 0, .52, 0, "#a8c0b8 r0.1 a0.35", sides=28), hit(.45, .53, .45, 0, 0, 0)]
+    out = [lathe([[0, 0], [.22, 0], [.17, .28], [.2, .46], [.33, .5], [.33, .52], [0, .52]], 0, 0, 0, WICKER, sides=24), lathe([[0, 0], [.33, 0], [.335, .012], [0, .012]], 0, .52, 0, "#a8c0b8 r0.1 a0.35", sides=28), hit(.45, .53, .45, 0, 0, 0)] + weave([(.22, .01), (.17, .28), (.2, .46), (.33, .5)])
     return prop(out, script="haunted/table/garden_lamp", merge=True)
 
 

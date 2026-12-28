@@ -1096,7 +1096,8 @@ def arcade():
     around = 96
 
     def front(y): # How far out the cloth is over the sign, the glass and the controls
-        for (a, za), (b, zb) in zip(((1.95, 0.27), (1.88, 0.315), (1.7, 0.305), (1.3, 0.335), (1.08, 0.405), (1.0, 0.418), (0.9, 0.41), (0.0, 0.405)), ((1.88, 0.315), (1.7, 0.305), (1.3, 0.335), (1.08, 0.405), (1.0, 0.418), (0.9, 0.41), (0.0, 0.405), (-1, 0.4))):
+        side = ((1.95, 0.27), (1.88, 0.37), (1.72, 0.35), (1.56, 0.245), (1.36, 0.24), (1.12, 0.29), (1.05, 0.432), (0.94, 0.436), (0.8, 0.37), (0.0, 0.395))
+        for (a, za), (b, zb) in zip(side, side[1:] + ((-1, 0.39),)):
             if a >= y >= b:
                 return za + (zb - za) * ease(0, 1, (a - y) / (a - b))
         return za
@@ -1121,7 +1122,8 @@ def arcade():
 
     def ring(j, y):
         shrink = {0: 0.0, 1: 0.9, 2: 0.975}.get(j, 1.0)
-        spots = square(0.365 * max(shrink, 0.001), front(y) * max(shrink, 0.001), 0.38 * max(shrink, 0.001), 0)
+        tie = max(0.0, 1.0 - abs(y - 0.8) / 0.16) # Drawn in where the cord goes round
+        spots = square((0.365 - 0.022 * tie) * max(shrink, 0.001), front(y) * max(shrink, 0.001), 0.38 * max(shrink, 0.001), 0)
         low = ease(1.05, 0.05, y)
         out = []
         for k, spot in enumerate(spots):
@@ -1129,7 +1131,7 @@ def arcade():
             near = min(1, abs(abs(spot.x) / 0.365 - 1) + abs(abs(spot.z) / (front(y) if spot.z > 0 else 0.38) - 1)) # 0 at a corner
             wave = math.sin(u * 9 + 1.6 * math.sin(u * 3 + 0.7) + 0.5 * math.sin(y * 2.1 + u * 2))
             fold = (1 - abs(wave) ** 0.8 * 1.5) * (0.45 + 0.8 * speck((spot.x, 0.3, spot.z), 0.16))
-            push = low * (0.026 * fold + 0.012 + 0.022 * (1 - ease(0, 0.4, near)))
+            push = low * (0.042 * fold + 0.008 + 0.024 * (1 - ease(0, 0.4, near))) * (1 - 0.85 * tie)
             if j > 2:
                 drag = math.sin((near * 1.0 + (1.95 - y) * 1.6) * 16) * ease(0.55, 0.1, near) * ease(1.2, 1.7, y) # Creases down from the top corners
                 push += 0.005 * drag + 0.012 * (speck((spot.x, y * 0.7, spot.z), 0.17, 5) - 0.5)
@@ -1146,8 +1148,14 @@ def arcade():
     def dust(p, n):
         base = mix("#949186", "#7f7c70", speck(p, 0.12))
         base = mix(base, "#a8a59a", 0.6 * ease(0.5, 1.0, n.y))
+        u = math.atan2(p.x, p.z)
+        deep = math.sin(u * 9 + 1.6 * math.sin(u * 3 + 0.7) + 0.5 * math.sin(p.y * 2.1 + u * 2))
+        base = mix(base, "#4e4b43", 0.45 * ease(1.1, 0.3, p.y) * ease(0.5, 0.0, abs(deep))) # Shade in the folds
         return mix(base, "#57544a", 0.55 * ease(0.35, 0.0, p.y) * (0.6 + 0.4 * speck(p, 0.05)))
-    part("Covered", tint(cloth, dust, 0.95), tint(box([0.66, 0.12, 0.7], [0, 0, 0], 0.01, 1), "#131210", 0.8))
+    cord = loft([[[spot.x * k, 0.8 + h + 0.012 * math.sin(n / around * math.tau * 2), spot.z * k] for n, spot in enumerate(square(0.355, front(0.8) + 0.012, 0.392, 0))]
+                  for h, k in ((-0.016, 0.99), (-0.008, 1.02), (0.008, 1.02), (0.016, 0.99))], smooth=60)
+    kit._outward(cord)
+    part("Covered", tint(cloth, dust, 0.95), tint(cord, "#5d4a30", 0.85), tint(box([0.66, 0.12, 0.7], [0, 0, 0], 0.01, 1), "#131210", 0.8))
 
 
 SETS = {

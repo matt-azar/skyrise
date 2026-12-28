@@ -18,6 +18,9 @@ func _ready() -> void:
 	for i: int in 7:
 		var one := rounded(Vector3(0.44, 0.034, 0.33), 0.014, Vector3(0.006 * sin(i * 2.1), 0.018 + 0.035 * i, 0.005 * cos(i * 3.0)), LINEN if i % 3 else "#beb49e r0.95", _pile)
 		one.rotation.y = 0.02 * sin(i * 4.0)
+		if i % 2 == 1:
+			for j: int in 2:
+				box(Vector3(0.43, 0.004, 0.002), Vector3(0.006 * sin(i * 2.1), 0.013 + 0.035 * i + 0.008 * j, 0.1655 + 0.005 * cos(i * 3.0)), "#4a5a7a r0.95", _pile)
 	fuse(_pile)
 	handle("Lay a hand on the sheets", Vector3(0.46, 0.3, 0.38), Vector3(0, 0.14, 0), func(_player: Player) -> void:
 		is_awake = true

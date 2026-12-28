@@ -108,13 +108,9 @@
       {"size": [1.7, 0.46, 0.5], "at": [0, 0, 0], "material": "none"},
       {"size": [0.76, 0.56, 0.44], "at": [-0.42, 0.46, 0], "material": "none"}
     ]},
-    "memo_cushion": {"merge": true, "script": "res://game/props/arcade/decor/cushion.gd", "seats": [{"at": [0, 0.2, 0], "yaw": 0, "size": [0.66, 0.3, 0.66]}], "boxes": [
-      {"size": [0.64, 0.2, 0.62], "at": [0, 0.006, 0], "material": "#b05f26 r0.95", "radius": 0.075, "solid": false},
-      {"size": [2.3, 0.008, 1.95], "at": [0, 0, 0.4], "material": "#251c3a r0.98", "radius": 0.003, "solid": false},
-      {"size": [2.2, 0.0085, 1.85], "at": [0, 0.0003, 0.4], "material": "#33254f r0.98", "radius": 0.003, "solid": false},
-      {"size": [0.5, 0.14, 0.4], "at": [0.04, 0.1, -0.44], "material": "#3f7a78 r0.95", "radius": 0.06, "turn": [-52, 6, 0], "solid": false},
-      {"size": [0.6, 0.19, 0.56], "at": [0, 0, 0], "material": "none"}
-    ]},
+    "memo_cushion": {"merge": true, "script": "res://game/props/arcade/decor/cushion.gd", "seats": [{"at": [0, 0.2, 0], "yaw": 0, "size": [0.66, 0.3, 0.66]}], "boxes": [{"size": [2.3, 0.008, 1.95], "at": [0, 0, 0.4], "material": "#251c3a r0.98", "radius": 0.003, "solid": false},
+			{"size": [2.2, 0.0085, 1.85], "at": [0, 0.0003, 0.4], "material": "#33254f r0.98", "radius": 0.003, "solid": false},
+			{"size": [0.6, 0.19, 0.56], "at": [0, 0, 0], "material": "none"}]},
     "memo_pocket": {"merge": true, "script": "res://game/props/arcade/decor/pocket_stand.gd", "boxes": [
       {"size": [0.36, 0.06, 0.36], "at": [0, 0, 0], "material": "#15141b r0.45", "radius": 0.01, "solid": false},
       {"size": [0.28, 0.84, 0.28], "at": [0, 0.06, 0], "material": "#29234a r0.4", "radius": 0.012, "solid": false},

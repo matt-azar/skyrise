@@ -41,9 +41,21 @@ func restore(state: Variant) -> void:
 func _door(way: float) -> Mesh:
 	var panel := Blocks.rounded_mesh(Vector3(WIDE, HIGH, 0.022), 0.003, "wood")
 	panel.surface_set_material(0, OfficeItems.moving("wood"))
+	var field := Blocks.rounded_mesh(Vector3(WIDE - 0.11, HIGH - 0.11, 0.008), 0.003, "wood")
+	field.surface_set_material(0, OfficeItems.moving("wood"))
+	var rail := Blocks.rounded_mesh(Vector3(WIDE - 0.09, 0.009, 0.01), 0.003, "wood")
+	rail.surface_set_material(0, OfficeItems.moving("#3a2214 r0.45"))
+	var stile := Blocks.rounded_mesh(Vector3(0.009, HIGH - 0.09, 0.01), 0.003, "wood")
+	stile.surface_set_material(0, OfficeItems.moving("#3a2214 r0.45"))
 	return OfficeItems.merge([
 		[panel, OfficeItems.at(way * WIDE / 2.0, 0, 0)],
-		[Blocks.rounded_mesh(Vector3(0.012, 0.12, 0.018), 0.004, "metal"), OfficeItems.at(way * (WIDE - 0.04), 0.03, 0.02)],
+		# A raised field in a moulding
+		[field, OfficeItems.at(way * WIDE / 2.0, 0, 0.011)],
+		[rail, OfficeItems.at(way * WIDE / 2.0, (HIGH - 0.1) / 2.0, 0.012)],
+		[rail, OfficeItems.at(way * WIDE / 2.0, -(HIGH - 0.1) / 2.0, 0.012)],
+		[stile, OfficeItems.at(way * 0.05, 0, 0.012)],
+		[stile, OfficeItems.at(way * (WIDE - 0.05), 0, 0.012)],
+		[Blocks.rounded_mesh(Vector3(0.012, 0.12, 0.018), 0.004, "metal"), OfficeItems.at(way * (WIDE - 0.028), 0.03, 0.022)],
 	])
 
 

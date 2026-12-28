@@ -1132,10 +1132,9 @@
     "museum_off_typewriter": {"script": "res://game/props/museum/office/typewriter.gd", "boxes": [
     ]},
     "museum_off_desk_lamp": {"merge": true, "script": "res://game/props/museum/office/lamp.gd", "boxes": [
-      {"size": [0.17, 0.3, 0.17], "at": [0, 0, 0], "material": "museum_brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.085, 0], [0.085, 0.012], [0.03, 0.03], [0.012, 0.045], [0.012, 0.3], [0, 0.3]]},
-      {"size": [0.3, 0.012, 0.02], "at": [0, 0.3, 0], "material": "museum_brass", "solid": false},
-      {"size": [0.15, 0.08, 0.32], "at": [0, 0.33, 0], "material": "#1f5a3c r0.15 g0.25", "turn": [0, 90, 0], "solid": false, "shape": "prism", "points": [[-0.075, 0], [-0.055, 0.055], [0, 0.08], [0.055, 0.055], [0.075, 0], [0.068, 0], [0.05, 0.048], [0, 0.071], [-0.05, 0.048], [-0.068, 0]]},
-      {"size": [0.2, 0.3, 0.01], "at": [0, 0, 0], "material": "museum_brass", "radius": 0.0015, "solid": false, "shape": "tube", "points": [[0.1, 0.3, 0], [0.1, 0.2, 0]], "sides": 8}
+      {"size": [0.32, 0.40533, 0.32], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "bankers_lamp"},
+      {"size": [0.31, 0.401, 0.31], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "bankers_lamp__2"},
+      {"size": [0.31, 0.397, 0.31], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/fitted_things/fitted_things.glb", "only": "bankers_lamp__3"}
     ]},
     "museum_off_floor_lamp": {"script": "res://game/props/museum/office/lamp.gd", "boxes": [
       {"size": [0.32, 1.45, 0.32], "at": [0, 0, 0], "material": "museum_brass", "solid": false, "shape": "lathe", "points": [[0, 0], [0.16, 0], [0.16, 0.02], [0.04, 0.04], [0.013, 0.07], [0.013, 1.45], [0, 1.45]]},
@@ -1148,22 +1147,12 @@
       {"size": [0.09, 0.1, 0.09], "at": [0, 0.02, 0], "material": "lamp_glow", "solid": false, "shape": "sphere", "sides": 12}
     ]},
     "museum_off_desk_chair": {"merge": true, "seats": [{"at": [0, 0.52, 0.03], "yaw": 0, "size": [0.6, 1.15, 0.6]}], "boxes": [
-      {"size": [0.5, 0.09, 0.5], "at": [0, 0.43, 0], "material": "#2c1a15 r0.42", "radius": 0.035},
-      {"size": [0.46, 0.5, 0.07], "at": [0, 0.58, -0.23], "material": "#2c1a15 r0.42", "radius": 0.03, "turn": [-8, 0, 0], "solid": false},
-      {"size": [0.5, 0.05, 0.04], "at": [0, 1.08, -0.27], "material": "museum_walnut", "radius": 0.015, "solid": false},
-      {"size": [0.54, 0.71, 0.4], "at": [0, 0, 0], "material": "museum_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[-0.27, 0.5, -0.2], [-0.27, 0.7, -0.2], [-0.27, 0.71, 0.14], [-0.27, 0.5, 0.2]], "sides": 8},
-      {"size": [0.54, 0.71, 0.4], "at": [0, 0, 0], "material": "museum_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0.27, 0.5, -0.2], [0.27, 0.7, -0.2], [0.27, 0.71, 0.14], [0.27, 0.5, 0.2]], "sides": 8},
-      {"size": [0.05, 0.3, 0.05], "at": [0, 0.13, 0], "material": "#20211f r0.4", "solid": false, "shape": "cylinder"},
-      {"size": [0.5159, 0.13, 0.1596], "at": [0, 0, 0], "material": "museum_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0.13, 0], [0.2579, 0.06, 0.0798]], "sides": 8},
-      {"size": [0.01, 0.13, 0.5399], "at": [0, 0, 0], "material": "museum_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0.13, 0], [0.0038, 0.06, 0.27]], "sides": 8},
-      {"size": [0.5112, 0.13, 0.1741], "at": [0, 0, 0], "material": "museum_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0.13, 0], [-0.2556, 0.06, 0.0871]], "sides": 8},
-      {"size": [0.3236, 0.13, 0.4323], "at": [0, 0, 0], "material": "museum_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0.13, 0], [-0.1618, 0.06, -0.2162]], "sides": 8},
-      {"size": [0.3112, 0.13, 0.4413], "at": [0, 0, 0], "material": "museum_walnut", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0, 0.13, 0], [0.1556, 0.06, -0.2207]], "sides": 8},
-      {"size": [0.05, 0.05, 0.05], "at": [0.2579, 0, 0.0798], "material": "#20211f r0.4", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.05, 0.05, 0.05], "at": [0.0038, 0, 0.27], "material": "#20211f r0.4", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.05, 0.05, 0.05], "at": [-0.2556, 0, 0.0871], "material": "#20211f r0.4", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.05, 0.05, 0.05], "at": [-0.1618, 0, -0.2162], "material": "#20211f r0.4", "solid": false, "shape": "sphere", "sides": 10},
-      {"size": [0.05, 0.05, 0.05], "at": [0.1556, 0, -0.2207], "material": "#20211f r0.4", "solid": false, "shape": "sphere", "sides": 10}
+      {"size": [0.5, 0.52, 0.5], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.46, 0.5, 0.07], "at": [0, 0.55, -0.24], "material": "none", "solid": false},
+      {"size": [0.54929, 0.89553, 0.508], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "banker_oak", "fit": [1.0, 0.99947, 1.0]},
+      {"size": [0.38002, 0.04593, 0.37002], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "banker_oak__2", "fit": [1.0, 0.99947, 1.0]},
+      {"size": [0.41352, 0.04797, 0.41508], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "banker_oak__3", "fit": [1.0, 0.99947, 1.0]},
+      {"size": [0.12, 0.27685, 0.11699], "at": [0, 0, 0], "material": "none", "solid": false, "shape": "model", "scene": "res://art/models/seat_things/seat_things.glb", "only": "banker_oak__4", "fit": [1.0, 0.99947, 1.0]}
     ]},
     "museum_off_armchair": {"models": [{"scene": "res://art/models/ArmChair_01/ArmChair_01.gltf", "at": [0, 0, 0]}], "seats": [{"at": [0, 0.46, 0.08], "yaw": 0, "size": [0.8, 1.1, 0.8]}], "boxes": [
       {"size": [0.78, 0.5, 0.78], "at": [0, 0, 0], "material": "none"}

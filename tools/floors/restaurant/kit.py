@@ -70,6 +70,34 @@ def frame(w, h, mat=WOOD, depth=0.07, thick=0.045, leaves=True):
     return parts
 
 
+def turned_leg(foot, head, mat, thick=0.022):
+    """A leg turned on a lathe, from [x, z] on the floor to [x, y, z] under the top."""
+    (fx, fz), (hx, hy, hz) = foot, head
+    shape = [(0, 0.55), (0.02, 0.8), (0.07, 0.62), (0.1, 0.86), (0.13, 0.66), (0.3, 0.98), (0.44, 1.1), (0.52, 0.7), (0.56, 1.05), (0.6, 0.72), (0.66, 1.0), (0.9, 0.95), (1.0, 0.7)]
+    long = math.dist((fx, 0, fz), (hx, hy, hz))
+    lean = [math.degrees(math.atan2(hz - fz, hy)), 0, -math.degrees(math.atan2(hx - fx, math.hypot(hy, hz - fz)))]
+    out = lathe([[0, 0]] + [[thick * r, long * y] for y, r in shape] + [[0, long]], 0, 0, 0, mat, sides=10, turn=lean)
+    # A part turns about the middle of its box.
+    out["at"] = [rn((fx + hx) / 2), rn(hy / 2 - long / 2), rn((fz + hz) / 2)]
+    return out
+
+
+def turned_stool(high, r, wood, seat):
+    """A round seat, dished and with a molded edge, on four turned legs with a ring of stretchers."""
+    under = high - 0.04
+    parts = [lathe([[0, 0], [r - 0.02, 0], [r, 0.008], [r + 0.004, 0.02], [r - 0.004, 0.026], [r, 0.034], [r - 0.012, 0.042], [r * 0.6, 0.038], [0, 0.034]], 0, under - 0.002, 0, seat, sides=24)]
+    spots = []
+    for a in (0.785, 2.356, 3.927, 5.498):
+        head, foot = [r * 0.62 * math.cos(a), under, r * 0.62 * math.sin(a)], [r * 0.98 * math.cos(a), r * 0.98 * math.sin(a)]
+        parts.append(turned_leg(foot, head, wood))
+        spots.append([foot[0] + (head[0] - foot[0]) * 0.34, under * 0.34, foot[1] + (head[2] - foot[1]) * 0.34])
+    for i, p in enumerate(spots):
+        q = spots[(i + 1) % 4]
+        up = 0.05 if i % 2 else 0.0
+        parts.append(tube([[p[0], p[1] + up, p[2]], [(p[0] + q[0]) / 2, p[1] + up, (p[2] + q[2]) / 2], [q[0], q[1] + up, q[2]]], 0.009, wood, sides=6))
+    return parts
+
+
 def column(h, r=0.07, mat=GILT):
     """A slender iron column that opens into a lily under the ceiling."""
     stems = [tube(bend([0.03 * math.cos(t), h * 0.72, 0.03 * math.sin(t)], [0.07 * math.cos(t), h * 0.84, 0.07 * math.sin(t)], [0.2 * math.cos(t), h * 0.95, 0.2 * math.sin(t)], [0.34 * math.cos(t), h - 0.03, 0.34 * math.sin(t)]), 0.014, mat, sides=6) for t in (math.pi / 4 * k for k in range(8))]

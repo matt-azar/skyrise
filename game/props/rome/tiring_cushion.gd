@@ -22,6 +22,14 @@ func _ready() -> void:
 		var parts: Array = [[RomeTiringShapes.ball(0.46, 0.13, 0.38, 20), Vector3(0, 0.065, 0), color]]
 		for corner: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(-1, 1), Vector2(1, 1)] as Array[Vector2]:
 			parts.append([RomeTiringShapes.ball(0.045, 0.045, 0.045, 8), Vector3(corner.x * 0.17, 0.06, corner.y * 0.14), "#c89a3a"])
+		# A cord round its seam and one tuft pulled through the middle.
+		var cord: Array[Vector3] = []
+		for k: int in 33:
+			var round_to := TAU * k / 32.0
+			var squared := Vector2(signf(cos(round_to)) * pow(absf(cos(round_to)), 0.8), signf(sin(round_to)) * pow(absf(sin(round_to)), 0.8))
+			cord.append(Vector3(squared.x * 0.228, 0, squared.y * 0.188))
+		parts.append([RomeTiringShapes.bar(cord, 0.0075), Vector3(0, 0.066, 0), "#c89a3a"])
+		parts.append([RomeTiringShapes.ball(0.05, 0.016, 0.05, 10), Vector3(0, 0.127, 0), "#c89a3a"])
 		var cushion := part(RomeTiringShapes.joined(parts), _places[i])
 		cushion.rotation.y = 0.3 * sin(i * 4.0)
 		handle("Feel the cushion", Vector3(0.44, 0.16, 0.36), _places[i] + Vector3(0, 0.08, 0), func(_player: Player) -> void: _feel(i))

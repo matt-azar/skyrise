@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 7fd61e9401e8000908b624c181130ff7 as 66da7d334af4a00a44e9a2cbf8474a7f
+; built from c7a9d92305d93ea7dcd9b9a5018095fe as 66da7d334af4a00a44e9a2cbf8474a7f
 
 [ext_resource type="Material" path="res://art/materials/lib_model_leather.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_oak.tres" id="ext_2"]

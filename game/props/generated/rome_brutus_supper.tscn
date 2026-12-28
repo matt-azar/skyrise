@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 883b8a009af868fa0b918924994de8ed as 4250fae42e8a49ce142002feed111f9b
+; built from 752b069d4481b40616fe7f0b3a3131f0 as 4250fae42e8a49ce142002feed111f9b
 
 [ext_resource type="Material" path="res://art/materials/lib_model_oak.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/rome_timber_moving.tres" id="ext_2"]

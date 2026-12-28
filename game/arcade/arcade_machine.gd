@@ -68,10 +68,16 @@ func _build_upright() -> void:
 	add_child(station)
 	Blocks.add_shape(station, "Reach", Vector3(0.6, 0.62, 0.3), Vector3(0, 0, 0.13))
 	_sign(Vector2(0.62, 0.2), Vector3(0, 1.8575, 0.1475), atan2(0.035, 0.225), 0.003)
-	# Coin door.
-	_block("Door", Vector3(0.26, 0.34, 0.012), Vector3(0, 0.45, 0.303), Blocks.material("metal_dark"))
-	for x: float in [-0.055, 0.055]:
-		_block("Slot", Vector3(0.05, 0.07, 0.01), Vector3(x, 0.54, 0.312), _glowing(Color("ff5a3c"), 1.6))
+	_add_coin_door(Vector3(0, 0.45, 0.303), 1.0)
+	var fittings := ModelKit.new()
+	# A speaker behind slats, and a steel plate where feet knock.
+	fittings.box(Vector3(0.22, 0.085, 0.004), Vector3(0, 0.71, 0.3015), "#08080a")
+	for i: int in 5:
+		fittings.box(Vector3(0.2, 0.006, 0.006), Vector3(0, 0.682 + i * 0.014, 0.3045), "#3a3a40", 0.0025, Vector3.ZERO, ModelKit.Look.GLOSS)
+	fittings.box(Vector3(WIDTH - BOARD * 2.0, 0.1, 0.008), Vector3(0, 0.07, 0.303), "#5d6066", 0.003, Vector3.ZERO, ModelKit.Look.METAL)
+	for x: float in [-0.29, 0.29]:
+		fittings.rod(0.006, 0.004, Vector3(x, 0.07, 0.308), "#2a2a2e", Vector3(90, 0, 0), ModelKit.Look.METAL)
+	fittings.finish(self)
 	var panel := Node3D.new()
 	panel.name = "Panel"
 	panel.position = Vector3(0, 0.9475, 0.27)
@@ -89,6 +95,30 @@ func _build_upright() -> void:
 		Blocks.add_mesh(panel, "Knob", knob, Vector3(-0.15, 0.088, 0))
 		_round("Fire", 0.016, 0.014, Vector3(0.12, 0.01, 0.01), _plain(Color("c8202c"), 0.3), panel)
 		_round("Extra", 0.016, 0.014, Vector3(0.18, 0.01, -0.02), _plain(Color("e8c02c"), 0.3), panel)
+
+
+## A framed steel door with two lit coin slots, a lock and the cup for returns.
+## `at` is the middle of the door's back. It is a mesh of its own, named "Door",
+## for the cabinet in the workshop, whose door stands open.
+func _add_coin_door(at: Vector3, size: float) -> void:
+	var kit := ModelKit.new()
+	kit.place = Transform3D(Basis.from_scale(Vector3(size, size, 1.0)), at)
+	kit.box(Vector3(0.28, 0.36, 0.01), Vector3(0, 0, 0.002), "#8b8e95", 0.004, Vector3.ZERO, ModelKit.Look.METAL)
+	kit.box(Vector3(0.25, 0.33, 0.012), Vector3(0, 0, 0.005), "#2c2d32", 0.004, Vector3.ZERO, ModelKit.Look.GLOSS)
+	for x: float in [-0.058, 0.058]:
+		kit.box(Vector3(0.066, 0.098, 0.012), Vector3(x, 0.085, 0.014), "#a9acb3", 0.005, Vector3.ZERO, ModelKit.Look.METAL)
+		kit.box(Vector3(0.042, 0.056, 0.004), Vector3(x, 0.096, 0.0205), "#ff5a3c", 0.0, Vector3.ZERO, ModelKit.Look.GLOW)
+		kit.box(Vector3(0.006, 0.04, 0.002), Vector3(x, 0.096, 0.0232), "#1a0604")
+		kit.rod(0.009, 0.008, Vector3(x, 0.052, 0.022), "#c9ccd2", Vector3(90, 0, 0), ModelKit.Look.METAL)
+		# The return cup: a dark mouth under a lip.
+		kit.box(Vector3(0.056, 0.038, 0.004), Vector3(x, -0.095, 0.012), "#08080a")
+		kit.box(Vector3(0.07, 0.008, 0.02), Vector3(x, -0.073, 0.018), "#a9acb3", 0.003, Vector3.ZERO, ModelKit.Look.METAL)
+		kit.box(Vector3(0.07, 0.01, 0.026), Vector3(x, -0.118, 0.021), "#a9acb3", 0.004, Vector3.ZERO, ModelKit.Look.METAL)
+	kit.rod(0.017, 0.01, Vector3(0, -0.012, 0.015), "#c9ccd2", Vector3(90, 0, 0), ModelKit.Look.METAL)
+	kit.box(Vector3(0.004, 0.018, 0.002), Vector3(0, -0.012, 0.021), "#101012")
+	for y: float in [-0.11, 0.11]:
+		kit.rod(0.008, 0.06, Vector3(-0.128, y, 0.012), "#c9ccd2", Vector3.ZERO, ModelKit.Look.METAL)
+	kit.finish(self).name = "Door"
 
 
 func _add_wheel(panel: Node3D) -> void:
@@ -114,13 +144,28 @@ func _build_table() -> void:
 		var id := "Left" if side < 0 else "Right"
 		_extrude(id, TABLE, side * inner, side * (inner + BOARD), _paint)
 		_stripes(id, TABLE, side * (inner + BOARD + 0.001), Vector2(-0.6, 0.7), 0.5)
-		for z: float in [-0.56, 0.58]:
-			_block("Leg", Vector3(0.045, 0.62, 0.045), Vector3(side * 0.28, 0.31, z), Blocks.material("metal"))
 		_round("Button" + id, 0.014, 0.012, Vector3(side * (inner + BOARD + 0.005), 0.86, 0.5), _trim).rotation.z = PI / 2.0
 	_block("Front", Vector3(0.63, 0.39, 0.02), Vector3(0, 0.755, 0.645), _paint)
-	_block("Bar", Vector3(0.63, 0.03, 0.05), Vector3(0, 0.945, 0.635), Blocks.material("metal"))
-	_block("Door", Vector3(0.2, 0.24, 0.01), Vector3(0, 0.74, 0.658), Blocks.material("metal_dark"))
-	_round("Plunger", 0.012, 0.09, Vector3(0.24, 0.84, 0.69), Blocks.material("metal")).rotation.x = PI / 2.0
+	_add_coin_door(Vector3(-0.07, 0.74, 0.658), 0.72)
+	var fittings := ModelKit.new()
+	# Tapered legs, bolted on, standing on screw feet.
+	for side: float in [-1.0, 1.0]:
+		for z: float in [-0.56, 0.58]:
+			var x := side * 0.29
+			fittings.rod(0.017, 0.62, Vector3(x, 0.34, z), "#b9bcc2", Vector3.ZERO, ModelKit.Look.METAL, 0.028)
+			fittings.box(Vector3(0.05, 0.13, 0.07), Vector3(x + side * 0.008, 0.68, z), "#b9bcc2", 0.012, Vector3.ZERO, ModelKit.Look.METAL)
+			for y: float in [0.65, 0.71]:
+				fittings.rod(0.009, 0.012, Vector3(x + side * 0.036, y, z), "#4a4c52", Vector3(0, 0, 90), ModelKit.Look.METAL)
+			fittings.rod(0.007, 0.03, Vector3(x, 0.028, z), "#6d7078", Vector3.ZERO, ModelKit.Look.METAL)
+			fittings.rod(0.034, 0.016, Vector3(x, 0.008, z), "#1a1a1d", Vector3.ZERO, ModelKit.Look.MATTE, 0.026)
+	# The bar that locks the glass down, and the plunger on its spring.
+	fittings.box(Vector3(0.64, 0.034, 0.062), Vector3(0, 0.946, 0.634), "#c3c6cc", 0.015, Vector3.ZERO, ModelKit.Look.METAL)
+	fittings.rod(0.028, 0.012, Vector3(0.23, 0.84, 0.661), "#c3c6cc", Vector3(90, 0, 0), ModelKit.Look.METAL)
+	fittings.rod(0.007, 0.1, Vector3(0.23, 0.84, 0.71), "#d8dade", Vector3(90, 0, 0), ModelKit.Look.METAL)
+	for i: int in 6:
+		fittings.ring(0.011, 0.0025, Vector3(0.23, 0.84, 0.672 + i * 0.008), "#8d9097", Vector3(90, 0, 0), ModelKit.Look.METAL)
+	fittings.ball(Vector3(0.046, 0.046, 0.046), Vector3(0.23, 0.84, 0.775), "#c8202c", Vector3.ZERO, ModelKit.Look.GLOSS)
+	fittings.finish(self)
 	_block("Neck", Vector3(0.5, 0.2, 0.14), Vector3(0, 1.12, -0.54), _black)
 	_block("Head", Vector3(0.68, 0.7, 0.2), Vector3(0, 1.53, -0.54), _paint)
 	_sign(Vector2(0.62, 0.62), Vector3(0, 1.53, -0.44), 0.0, 0.004)

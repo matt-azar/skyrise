@@ -4,9 +4,10 @@ extends Prop
 
 func _ready() -> void:
 	var kit := ModelKit.new()
-	for i: int in 13: # Ribs.
-		kit.box(Vector3(0.012, 0.008, 0.56), Vector3(-0.27 + i * 0.045, 0.207, 0), "#c06a2c", 0.0035)
-	kit.rod(0.018, 0.01, Vector3(0, 0.211, 0), "#6b3414", Vector3.ZERO, ModelKit.Look.MATTE, 0.012)
+	kit.puff(Vector3(0.66, 0.2, 0.64), Vector3(0, 0.108, 0), "#b05f26", Vector3.ZERO, 13)
+	# A second one, leaning behind it.
+	kit.puff(Vector3(0.52, 0.14, 0.42), Vector3(0.04, 0.17, -0.44), "#3f7a78", Vector3(-52, 6, 0))
+	kit.rod(0.018, 0.01, Vector3(0, 0.205, 0), "#6b3414", Vector3.ZERO, ModelKit.Look.MATTE, 0.012)
 	for ring: int in 3:
 		var color: String = ["#e8b04a", "#b0402c", "#3f7a78"][ring]
 		var moon: Array[Vector2] = []

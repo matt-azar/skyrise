@@ -312,6 +312,12 @@ def make_pieces():
                 n = r @ np.array((side * h, w, 0)) / math.hypot(h, w)
                 m.add([p(side * w, 0, -d), p(side * w, 0, d), p(0, h, d), p(0, h, -d)], [n] * 4, tuple(c * (0.95 if side > 0 else 0.8) for c in color), [(0, 1, 2), (0, 2, 3)])
                 m.add([p(-w, 0, side * d), p(w, 0, side * d), p(0, h, side * d)], [r @ np.array((0, 0, side))] * 3, tuple(c * 0.6 for c in color), [(0, 1, 2)])
+                # The ends are tied back, the door is dark, and a band runs along the eaves.
+                out = side * (d + 0.0005)
+                m.add([p(-w * 0.34, 0, out), p(w * 0.34, 0, out), p(0, h * 0.68, out)], [r @ np.array((0, 0, side))] * 3, (0.07, 0.04, 0.03), [(0, 1, 2)])
+                m.add([p(side * w * 0.84, h * 0.17, -d), p(side * w * 0.84, h * 0.17, d), p(side * w * 0.66, h * 0.35, d), p(side * w * 0.66, h * 0.35, -d)] if side < 0 else [p(side * w * 0.66, h * 0.35, -d), p(side * w * 0.66, h * 0.35, d), p(side * w * 0.84, h * 0.17, d), p(side * w * 0.84, h * 0.17, -d)], [n] * 4, (0.86, 0.78, 0.55), [(0, 1, 2), (0, 2, 3)])
+                m.tube([tuple(p(0, h, side * d)), tuple(p(0, 0, side * (d + 0.012)))], (0.0006, 0.0006), (0.75, 0.66, 0.45), 3)
+            m.tube([tuple(p(0, h, -d * 1.15)), tuple(p(0, h, d * 1.15))], (0.0017, 0.0017), WOOD, 4)
         for k in range(20): # A fence of stakes
             a = 2 * math.pi * (k + 0.5) / 20
             m.tube([(math.sin(a) * 0.07, 0, math.cos(a) * 0.07), (math.sin(a) * 0.073, 0.014, math.cos(a) * 0.073)], (0.0022, 0.0008), WOOD, 4)

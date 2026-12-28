@@ -1,14 +1,15 @@
 extends Prop
 ## Three pulls of one poster drying on a wire. A fan nearby stirs them.
 
-const FILM := "midnight"
+const FILM := "row_f"
+const PROOF := preload("res://game/theater/proof.gdshader")
 const WIRE := Vector3(0, 2.142, 0.2)
 const SHEET := Vector2(0.56, 0.84)
-const INKS: Array[Color] = [Color(0.95, 0.82, 0.42), Color(0.9, 0.42, 0.33), Color(0.95, 0.92, 0.86)]
+const INKS: Array[Color] = [Color(0.86, 0.62, 0.12), Color(0.7, 0.13, 0.09), Color.BLACK]
 const SAID: Array[String] = ["The first proof, in yellow only.", "The second proof, with red added.", "The final proof, in all colors."]
 
 var _sheets: Array[Node3D] = []
-var _papers: Array[StandardMaterial3D] = []
+var _papers: Array[ShaderMaterial] = []
 var _time := 0.0
 var _wind := 0.0
 
@@ -24,10 +25,10 @@ func _ready() -> void:
 		var x := (i - 1) * 0.72
 		var sheet := pivot(Vector3(x, WIRE.y - (0.047 if i == 1 else 0.034), WIRE.z))
 		sheet.rotation.z = [0.012, 0.0, -0.014][i]
-		var paper := StandardMaterial3D.new()
-		paper.albedo_color = INKS[i]
-		paper.roughness = 0.35 if i == 2 else 0.6
-		paper.cull_mode = BaseMaterial3D.CULL_DISABLED
+		var paper := ShaderMaterial.new()
+		paper.shader = PROOF
+		paper.set_shader_parameter(&"ink", INKS[i])
+		paper.set_shader_parameter(&"printed", 1.0 if i == 2 else 0.0)
 		_papers.append(paper)
 		var quad := QuadMesh.new()
 		quad.size = SHEET
@@ -39,8 +40,8 @@ func _ready() -> void:
 			box(Vector3(0.012, 0.06, 0.018), sheet.position + Vector3(side * 0.2, 0.004, 0.002), "wood", pegs)
 	ManagerParts.merge(pegs)
 	PosterArt.picture(FILM, self, func(picture: Texture2D) -> void:
-		for paper: StandardMaterial3D in _papers:
-			paper.albedo_texture = picture)
+		for paper: ShaderMaterial in _papers:
+			paper.set_shader_parameter(&"picture", picture))
 	Blocks.light_from_probes(self)
 
 

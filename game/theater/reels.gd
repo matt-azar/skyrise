@@ -8,9 +8,17 @@ static func can(id: String) -> Node3D:
 	var steel := Blocks.material("metal")
 	var outline: Array[Vector2] = [Vector2(0, 0), Vector2(0.176, 0), Vector2(0.18, 0.004), Vector2(0.18, 0.02),
 			Vector2(0.184, 0.022), Vector2(0.184, 0.044), Vector2(0.178, 0.048), Vector2(0.15, 0.048), Vector2(0.146, 0.044),
-			Vector2(0, 0.044)]
+			# Rings pressed into the lid to stiffen it.
+			Vector2(0.104, 0.044), Vector2(0.101, 0.047), Vector2(0.093, 0.047), Vector2(0.09, 0.044),
+			Vector2(0.036, 0.044), Vector2(0.032, 0.047), Vector2(0, 0.047)]
 	Blocks.add_mesh(root, "Can", Shapes.lathe(PackedVector2Array(outline), steel, 40), Vector3.ZERO)
-	if id != Theater.UNLABELED:
+	if id == Theater.UNLABELED:
+		# What is left of the tape its label was held on with, and the seal round its side.
+		for scrap: Array in [[Vector3(-0.07, 0.048, 0.02), 0.3, Vector3(0.05, 0.001, 0.022)], [Vector3(0.082, 0.048, -0.035), -0.5, Vector3(0.026, 0.001, 0.022)]]:
+			var tape := Blocks.add_mesh(root, "Tape", Blocks.box_mesh(scrap[2], "#b8a577 r0.6"), scrap[0])
+			tape.rotation.y = scrap[1]
+		Blocks.add_mesh(root, "Seal", Blocks.box_mesh(Vector3(0.12, 0.016, 0.002), "#b8a577 r0.6"), Vector3(0, 0.03, 0.1845))
+	else:
 		var paper := Blocks.add_mesh(root, "Label", Blocks.box_mesh(Vector3(0.2, 0.001, 0.09), "#d9cfb4 r0.9"), Vector3(0, 0.0452, 0))
 		paper.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
 		var label := Label3D.new()

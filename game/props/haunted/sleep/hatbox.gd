@@ -43,6 +43,14 @@ func _ready() -> void:
 
 func _drum(radius: float, height: float, at: Vector3, paint: String) -> void:
 	lathe([Vector2(0, 0.004), Vector2(radius, 0.0), Vector2(radius, height), Vector2(radius - 0.006, height), Vector2(radius - 0.006, 0.01), Vector2(0, 0.01)] as Array[Vector2], at, paint)
+	for i: int in 18:
+		var a := TAU * i / 18.0
+		var stripe := box(Vector3(0.016, height - 0.008, 0.002), at + Vector3(sin(a) * (radius + 0.0005), height / 2.0, cos(a) * (radius + 0.0005)), "#e0d4b4 r0.85" if paint.begins_with("#5a") else "#6a4a5a r0.85")
+		stripe.rotation.y = a
+	var front := at + Vector3(0, height * 0.72, radius + 0.004)
+	for side: float in [-1.0, 1.0]:
+		tube([front, front + Vector3(side * 0.035, 0.018, 0.002), front + Vector3(side * 0.045, -0.004, 0.002), front] as Array[Vector3], 0.004, "#2a1c24 r0.8")
+		tube([front, front + Vector3(side * 0.018, -0.055, 0.003)] as Array[Vector3], 0.004, "#2a1c24 r0.8")
 
 
 ## A lid hinged on its left edge.

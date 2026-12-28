@@ -86,6 +86,7 @@ static func make(id: String) -> Mesh:
 		"wrench":
 			var k: float = {"wrench_9_16": 1.0, "wrench_1_2": 0.9, "wrench_7_16": 0.8, "wrench_3_8": 0.7}[id]
 			made.rounded(Vector3(0.017 * k, 0.2 * k, 0.007), 0.003, Vector3(0, 0, 0), STEEL)
+			made.rounded(Vector3(0.007 * k, 0.13 * k, 0.0082), 0.0015, Vector3.ZERO, "#62666b r0.5 m0.9") # The hollow of the forging
 			made.prism(PackedVector2Array([Vector2(-0.01, 0), Vector2(0.01, 0), Vector2(0.025, 0.02), Vector2(0.022, 0.045), Vector2(0.012, 0.052), Vector2(0.01, 0.026), Vector2(-0.01, 0.026), Vector2(-0.012, 0.052), Vector2(-0.022, 0.045), Vector2(-0.025, 0.02)].map(func(point: Vector2) -> Vector2: return point * k)), 0.009, Vector3(0, 0.09 * k, 0), STEEL)
 			made.lathe([Vector2(0.01 * k, -0.0045), Vector2(0.02 * k, -0.0045), Vector2(0.02 * k, 0.0045), Vector2(0.01 * k, 0.0045), Vector2(0.01 * k, -0.0045)], Vector3(0, -0.112 * k, 0), STEEL, Vector3(90, 0, 0), 16)
 		"brush":

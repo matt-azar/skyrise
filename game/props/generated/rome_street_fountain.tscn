@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 33b14154d0e85ca295bd1de9df20a699 as f2082d7ecad178aa17611fe50df25abd
+; built from 1803b9c57098ba13c0244f05c033aba0 as f2082d7ecad178aa17611fe50df25abd
 
 [ext_resource type="PackedScene" path="res://art/models/lion_head/lion_head.gltf" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/rome/street_fountain.gd" id="ext_2"]

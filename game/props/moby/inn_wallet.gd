@@ -13,9 +13,27 @@ var _is_moving := false
 
 func _ready() -> void:
 	remember()
-	rounded(Vector3(0.17, 0.03, 0.11), 0.012, Vector3(0, 0.017, 0), "#4d4a44 r0.95")
-	rounded(Vector3(0.172, 0.012, 0.06), 0.006, Vector3(0, 0.036, -0.022), "#5c584f r0.95")
-	tube([Vector3(-0.02, 0.044, 0.01), Vector3(0, 0.045, 0.05), Vector3(0.03, 0.02, 0.07)], 0.0025, MobyInnParts.BONE)
+	const SKIN := "#4d4a44 r0.95"
+	const FLAP := "#5c584f r0.95"
+	const THREAD := "#b8ae94 r0.9"
+	var made := pivot(Vector3.ZERO)
+	rounded(Vector3(0.17, 0.028, 0.11), 0.012, Vector3(0, 0.015, 0), SKIN, made)
+	# The flap comes over from the back to a rounded tongue, stitched along its edge.
+	var edge := PackedVector2Array([Vector2(-0.085, -0.035), Vector2(0.085, -0.035), Vector2(0.085, 0.008), Vector2(0.056, 0.03), Vector2(0.02, 0.04), Vector2(-0.02, 0.04), Vector2(-0.056, 0.03), Vector2(-0.085, 0.008)])
+	part(Shapes.prism(edge, 0.006, Blocks.material(FLAP)), Vector3(0, 0.032, -0.02), made).rotation.x = PI / 2.0
+	for k: int in range(2, edge.size()):
+		var from := edge[k] * 0.9
+		var to := edge[(k + 1) % edge.size()] * 0.9 if k + 1 < edge.size() else Vector2(-0.0765, -0.0315)
+		var steps := maxi(1, int(from.distance_to(to) / 0.019))
+		for s: int in steps:
+			var at := from.lerp(to, (s + 0.5) / steps)
+			box(Vector3(0.009, 0.0008, 0.0012), Vector3(at.x, 0.0354, at.y - 0.02), THREAD, made).rotation.y = -(to - from).angle()
+	for s: int in 8:
+		box(Vector3(0.01, 0.0014, 0.0008), Vector3(-0.063 + s * 0.018, 0.014, 0.0552), THREAD, made)
+	# A thong and a bone toggle hold it shut.
+	tube([Vector3(0, 0.037, 0.004), Vector3(0, 0.038, 0.022), Vector3(0.004, 0.03, 0.054), Vector3(0.006, 0.016, 0.057)], 0.0018, SKIN, made)
+	cylinder(0.0045, 0.03, Vector3(0, 0.0395, 0.012), MobyInnParts.BONE, made).rotation.z = PI / 2.0
+	HauntedSleep.fuse(made)
 	for i: int in COINS:
 		var coin := part(HotelParts.shared("moby_inn_dollar", func() -> Array: return [HotelParts.cylinder(0.036, 0.0026, 0, 0, 0, "#b8bab8 r0.3 m0.9")]), Vector3.ZERO)
 		coin.rotation = Vector3(0, i * 0.7, 0)

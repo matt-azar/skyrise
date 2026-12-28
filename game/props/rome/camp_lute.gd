@@ -84,7 +84,24 @@ func _build() -> void:
 	var edge := PackedVector3Array()
 	for i: int in 37:
 		edge.append(Vector3(pear[i % 36].x, pear[i % 36].y, 0.001))
-	parts.append([Shapes.tube(edge, 0.004, Blocks.material(walnut), 5), RomeCampKit.put(Vector3.ZERO)])
+	parts.append([Shapes.tube(edge, 0.006, Blocks.material(walnut), 6), RomeCampKit.put(Vector3.ZERO)])
+	# A dark line and a pale one inlaid inside the edge.
+	for inlay: Array in [[0.92, "#2a170c r0.5", 0.0016], [0.89, "#e0d2ae r0.5", 0.0009]]:
+		var line := PackedVector3Array()
+		for point: Vector3 in edge:
+			line.append(Vector3(-0.005 + (point.x + 0.005) * float(inlay[0]), point.y * float(inlay[0]), 0.0004))
+		parts.append([Shapes.tube(line, inlay[2], Blocks.material(inlay[1]), 4), RomeCampKit.put(Vector3.ZERO)])
+	for i: int in 15: # The pale strips between the staves of the back.
+		var phi := PI * 2.0 * i / 15.0 + 0.1
+		var stave := PackedVector3Array()
+		for k: int in 9:
+			var a := lerpf(0.12, PI / 2.0 - 0.02, k / 8.0)
+			stave.append(Vector3(-0.01 + 0.231 * sin(a) * cos(phi), -0.186 * sin(a) * sin(phi), -0.004 - 0.146 * cos(a)))
+		parts.append([Shapes.tube(stave, 0.0022, Blocks.material("#c9a870 r0.45"), 4), RomeCampKit.put(Vector3.ZERO)])
+	for i: int in 12: # Each string is tied round the bridge.
+		parts.append([Blocks.box_mesh(Vector3(0.022, 0.0042, 0.006), "#cdbd92 r0.6"), RomeCampKit.put(Vector3(BRIDGE + 0.01, (i - 5.5) * 0.0185, 0.0095))])
+	for side: float in [-1.0, 1.0]: # Its ends curl into points.
+		parts.append([Shapes.tube(PackedVector3Array([Vector3(0, 0, 0), Vector3(0.004, side * 0.016, 0), Vector3(-0.008, side * 0.03, 0), Vector3(-0.02, side * 0.024, 0)]), 0.004, Blocks.material(walnut), 5), RomeCampKit.put(Vector3(BRIDGE + 0.01, side * 0.111, 0.004))])
 	for i: int in 9: # The grain
 		var y := (i - 4) * 0.036
 		var half := 0.215 * sqrt(1.0 - pow(y / 0.185, 2.0)) - 0.012
@@ -138,7 +155,7 @@ func _begin() -> void:
 
 
 func _held() -> Transform3D:
-	return global_transform.affine_inverse() * _station.view.global_transform * Transform3D(Basis.IDENTITY, Vector3(0.12, -0.02, -0.43))
+	return global_transform.affine_inverse() * _station.view.global_transform * Transform3D(Basis(Vector3.RIGHT, -0.18) * Basis(Vector3.UP, 0.08), Vector3(0.12, -0.02, -0.43))
 
 
 func _move(to: Transform3D, seconds: float) -> void:

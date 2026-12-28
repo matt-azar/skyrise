@@ -18,14 +18,26 @@ var _pace := 0.16
 
 func _ready() -> void:
 	remember()
-	rounded(Vector3(0.30, 0.012, 0.21), 0.004, Vector3(0, 0.006, 0), "#3a2119 r0.7")
+	const HIDE := "#3a2119 r0.7"
+	# Two boards in old calf, brass at the corners, and a round spine between them.
+	var binding := pivot(Vector3.ZERO)
+	box(Vector3(0.30, 0.007, 0.21), Vector3(0, 0.0035, 0), HIDE, binding)
+	cylinder(0.008, 0.212, Vector3(0, 0.008, 0), HIDE, binding).rotation.x = PI / 2.0
+	for x: float in [-0.143, 0.143]:
+		for z: float in [-0.098, 0.098]:
+			box(Vector3(0.016, 0.0016, 0.016), Vector3(x, 0.0076, z), "#8a6a34 r0.4 m0.8", binding)
+	HauntedSleep.fuse(binding)
 	_left = pivot(Vector3(-0.071, 0.012, 0))
 	_right = pivot(Vector3(0.071, 0.012, 0))
 	for half: Node3D in [_left, _right]:
 		var page := HotelParts.shared("moby_inn_pages", func() -> Array:
-			var out: Array = [HotelParts.box(0.138, 1.0, 0.195, 0, 0, 0, "#d9cdae r0.95")]
-			for i: int in 13:
-				out.append(HotelParts.box(0.11 if i % 5 != 4 else 0.07, 0.004, 0.0035, 0 if i % 5 != 4 else -0.02, 1.0, -0.078 + i * 0.013, "#6a5f4c r1"))
+			# A leaf block that bows up from the gutter and falls away at the fore edge, with two columns of print.
+			var side := PackedVector2Array([Vector2(-0.069, 0), Vector2(0.069, 0), Vector2(0.065, 0.8), Vector2(0.048, 1.0), Vector2(-0.048, 1.0), Vector2(-0.065, 0.8)])
+			var out: Array = [[Shapes.prism(side, 0.195, Blocks.material("#d9cdae r0.95")), Transform3D.IDENTITY]]
+			for c: float in [-0.023, 0.023]:
+				for i: int in 10:
+					var long := 0.038 if (i + int(c > 0.0) * 3) % 7 != 5 else 0.022
+					out.append(HotelParts.box(long, 0.004, 0.0028, c - (0.038 - long) / 2.0, 1.0, -0.081 + i * 0.018, "#6a5f4c r1"))
 			return out)
 		part(page, Vector3.ZERO, half)
 	_leaf = pivot(Vector3(0, 0.02, 0))

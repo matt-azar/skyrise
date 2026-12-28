@@ -72,17 +72,52 @@ func _build(root: Node3D, size: Vector3, paint: String) -> Node3D:
 		words(number, 0.036, Vector3(0, 0, 0.002), Color("5a1a14"), "deco", tag)
 	var hinge := pivot(Vector3(0, base, -size.z / 2.0), root)
 	var deep := size.y - base
+	var fine := size.x / SIZE.x
+	var leather := "#2c1a10 r0.5"
+	for y: float in [0.004, base - 0.002]:
+		_piping(Vector2(size.x, size.z), Vector3(0, y, 0), 0.0055 * fine, root)
+	for y: float in [0.002, deep]:
+		_piping(Vector2(size.x, size.z), Vector3(0, y, size.z / 2.0), 0.0055 * fine, hinge)
+	# Straps down the front and back of both halves, each with its buckle in front.
+	for side: float in [-1.0, 1.0]:
+		var x := side * size.x * 0.3
+		for way: float in [-1.0, 1.0]:
+			box(Vector3(0.032 * fine, base, 0.005), Vector3(x, base / 2.0, way * (size.z / 2.0 + 0.0025)), leather, root)
+			box(Vector3(0.032 * fine, deep, 0.005), Vector3(x, deep / 2.0, size.z / 2.0 + way * (size.z / 2.0 + 0.0025)), leather, hinge)
+		var z := size.z / 2.0 + 0.007
+		var high := base * 0.5
+		var buckle: Array[Vector3] = [Vector3(x - 0.022, high - 0.016, z), Vector3(x + 0.022, high - 0.016, z), Vector3(x + 0.022, high + 0.016, z), Vector3(x - 0.022, high + 0.016, z), Vector3(x - 0.022, high - 0.016, z)]
+		tube(buckle, 0.0035 * fine, "hotel_brass", root)
+		box(Vector3(0.003, 0.03, 0.003), Vector3(x, high, z + 0.002), "hotel_brass", root)
+		for hole: int in 2:
+			ball(0.0028, Vector3(x, high - 0.028 - hole * 0.012, size.z / 2.0 + 0.0055), "hotel_gold", root)
 	box(Vector3(size.x, wall, size.z), Vector3(0, deep - wall / 2.0, size.z / 2.0), paint, hinge)
 	for side: float in [-1.0, 1.0]:
 		box(Vector3(wall, deep, size.z), Vector3(side * (size.x - wall) / 2.0, deep / 2.0, size.z / 2.0), paint, hinge)
 		box(Vector3(size.x, deep, wall), Vector3(0, deep / 2.0, size.z / 2.0 + side * (size.z - wall) / 2.0), paint, hinge)
-		box(Vector3(0.03, 0.002, size.z + 0.002), Vector3(side * size.x * 0.3, deep, size.z / 2.0), "#2c1a10 r0.5", hinge)
+		box(Vector3(0.032 * size.x / SIZE.x, 0.004, size.z + 0.01), Vector3(side * size.x * 0.3, deep + 0.001, size.z / 2.0), "#2c1a10 r0.5", hinge)
 		for end: float in [-1.0, 1.0]:
 			rounded(Vector3(0.05, 0.05, 0.05), 0.012, Vector3(side * (size.x / 2.0 - 0.022), deep - 0.022, size.z / 2.0 + end * (size.z / 2.0 - 0.022)), "hotel_brass", hinge)
 	box(Vector3(size.x - 0.03, 0.003, size.z - 0.03), Vector3(0, deep - wall - 0.002, size.z / 2.0), "hotel_velvet_red", hinge)
 	HotelPaper.merge(hinge)
 	HotelPaper.merge(root)
 	return hinge
+
+
+## A welted seam round an edge, its corners turned.
+func _piping(across: Vector2, at: Vector3, thick: float, parent: Node3D) -> void:
+	var w := across.x / 2.0
+	var d := across.y / 2.0
+	var turn := 0.022
+	var path: Array[Vector3] = []
+	for corner: Vector2 in [Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1), Vector2(-1, -1)]:
+		var middle := Vector2(corner.x * (w - turn), corner.y * (d - turn))
+		var from := atan2(corner.y, corner.x) - PI / 4.0
+		for i: int in 4:
+			var angle := from + i * PI / 6.0
+			path.append(at + Vector3(middle.x + cos(angle) * turn, 0, middle.y + sin(angle) * turn))
+	path.append(path[0])
+	tube(path, thick, "#2c1a10 r0.5", parent)
 
 
 func _swing(now: bool, instant := false) -> void:
