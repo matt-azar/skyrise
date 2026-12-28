@@ -7081,3 +7081,23 @@ art/sounds/loop_inferno_b18_wind.ogg,Made by tools/audio/inferno_b18.py,Made for
 art/sounds/inferno_b18_ice_1.ogg,Made by tools/audio/inferno_b18.py,Made for Skyrise,Skyrise,Own work
 art/sounds/inferno_b18_ice_2.ogg,Made by tools/audio/inferno_b18.py,Made for Skyrise,Skyrise,Own work
 art/sounds/inferno_b18_ice_3.ogg,Made by tools/audio/inferno_b18.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b11_lovers/,"Embracing Couple, 1st C BCE - 1st C CE",https://sketchfab.com/3d-models/a69daa84ce69446e927d3287474aa4a4,Minneapolis Institute of Art,CC0
+art/models/inferno_b11_things/,"Unmade beds and a fallen sheet, made by tools/inferno/b11_models.py",Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b11_paper/,Drawn by tools/inferno/b11_papers.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b11_paper_room/,Drawn by tools/inferno/b11_papers.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b11_plaster/,Drawn by tools/inferno/b11_papers.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b11_carpet/,"The hotel's carpet in other colors, by tools/inferno/b11_papers.py",Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b11_wind.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b11_cloth.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b11_knock.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b11_answer.ogg,Made by tools/audio/inferno_b11.py,Made for Skyrise,Skyrise,Own work
+art/models/inferno_b12_hound/,"The hound of Alcibiades, given three heads by tools/inferno/b12_hound.py",https://sketchfab.com/3d-models/21cb14e2560048d1be5a26f2cfda7800,danielpett,CC0
+art/models/inferno_b12_ceiling/,"Sagging plaster, made by tools/inferno/b12_ceiling.py",Made for Skyrise,Skyrise,Own work
+art/models/inferno_b12_feast/,"The food models of art/models/food_* put together by tools/inferno/b12_feast.py",Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b12_paper/,Drawn by tools/inferno/b12_ceiling.py,Made for Skyrise,Skyrise,Own work
+art/textures/inferno_b12_plaster/,Drawn by tools/inferno/b12_ceiling.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b12_rain.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b12_edge.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/loop_inferno_b12_drips.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b12_door.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work
+art/sounds/inferno_b12_bell.ogg,Made by tools/audio/inferno_b12.py,Made for Skyrise,Skyrise,Own work

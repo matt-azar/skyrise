@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from 4f1e9ac91acb883f1a9a1dd6794c794d as af30e6b1e3c99f857816a2b578511313
+
+[ext_resource type="Script" path="res://game/props/inferno/b11_doors.gd" id="ext_1"]
+
+[node name="InfernoB11Doors" type="StaticBody3D" unique_id=778487600]
+script = ExtResource("ext_1")

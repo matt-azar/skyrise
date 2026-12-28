@@ -1,0 +1,7 @@
+[gd_scene format=3]
+; built from c22adf9cd2782dba33e331e8ae77cabc as ff270057fbd051c2d525132d40e5067d
+
+[ext_resource type="Script" path="res://game/props/inferno/b12_kitchen.gd" id="ext_1"]
+
+[node name="InfernoB12Kitchen" type="StaticBody3D" unique_id=1554119952]
+script = ExtResource("ext_1")

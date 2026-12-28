@@ -1,0 +1,16 @@
+[gd_scene format=3]
+; built from bba941991e108e7db05daecc8221b743 as b6b6e064bb3d680c3793f1a045643ade
+
+[ext_resource type="PackedScene" path="res://art/models/inferno_b11_things/things.glb" id="ext_1"]
+
+[node name="InfernoB11Sheet" type="StaticBody3D" unique_id=796013538]
+
+[node name="Things0" parent="." unique_id=2095940255 instance=ExtResource("ext_1")]
+
+[node name="bed_a" parent="Things0" index="0" unique_id=770802332]
+visible = false
+
+[node name="bed_b" parent="Things0" index="1" unique_id=770802333]
+visible = false
+
+[editable path="Things0"]

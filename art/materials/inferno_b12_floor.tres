@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://game/props/inferno/b12_floor.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://art/textures/hotel_parquet/color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://art/textures/hotel_parquet/normal.jpg" id="3"]
+[ext_resource type="Texture2D" path="res://art/textures/hotel_parquet/arm.jpg" id="4"]
+
+[resource]
+resource_name = "inferno_b12_floor"
+shader = ExtResource("1")
+shader_parameter/wood = ExtResource("2")
+shader_parameter/wood_normal = ExtResource("3")
+shader_parameter/wood_rough = ExtResource("4")
+shader_parameter/lamps = PackedVector4Array(-13.7, 1.33, 5.08, 1, -13.7, 1.33, 9.3, 1, -13.7, 1.33, 13.52, 1, -13.7, 1.33, 16.16, 1, 13.7, 1.33, 5.08, 1, 13.7, 1.33, 9.3, 1, 13.7, 1.33, 13.52, 1, 13.7, 1.33, 16.16, 1, -3.43, 1.33, 26.9, 1, 0.79, 1.33, 26.9, 1, 3.43, 1.33, 26.9, 1, -17.5, 1.7, 25.74, 0.7, -17.5, 1.7, 26.74, 0.7, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
