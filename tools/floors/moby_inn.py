@@ -16,6 +16,14 @@ PUB = 2.72 # The public room's boards overhead
 PROPS = {}
 
 
+def hung_canvas(wide, tall, x, y): # A cloth to stop the balls, gathered in folds
+    n = 25
+    wave = [(-wide / 2 + wide * i / (n - 1), 0.016 + 0.016 * math.sin(i * math.pi / 2.6)) for i in range(n)]
+    pts = [[u, v + 0.008] for u, v in wave] + [[u, v] for u, v in wave[::-1]]
+    deep = max(v for _, v in pts)
+    return prism(pts, tall, x, y + tall / 2 - deep / 2, 0, CANVAS, turn=[90, 90, 0])
+
+
 def add(name, *a, **k): PROPS["moby_inn_" + name] = prop(*a, **k)
 def I(id, kind, x, z, yaw=0, y=None, **k): return P("inn_" + id, "moby_inn_" + kind, x, z, yaw, y, **k)
 
@@ -189,7 +197,7 @@ add("desk", [ # The landlord's, to stand at
 ], script="moby/inn_desk")
 add("skittles", [ # The player throws toward -X from the origin. Pins stand at x = -4
     b(5.05, 0.022, 1.06, -2.52, 0, 0, "moby_deck"), s(5.1, 0.12, 0.06, -2.55, 0, 0.56, BEAM), b(5.1, 0.12, 0.06, -2.55, 0, -0.56, BEAM), s(0.12, 0.95, 1.2, -5.10, 0, 0, BEAM),
-    *[b(0.03, 0.05, 1.06, -5.03, 0.06 + i * 0.16, 0, ["#5e4a34 r1", "#4e3c2a r1"][i % 2]) for i in range(5)], b(0.03, 0.80, 1.02, -5.02, 0.06, 0, CANVAS), b(0.05, 0.004, 1.06, -0.05, 0.022, 0, "#c9c0a8 r1"),
+    *[b(0.03, 0.05, 1.06, -5.03, 0.06 + i * 0.16, 0, ["#5e4a34 r1", "#4e3c2a r1"][i % 2]) for i in range(5)], hung_canvas(1.02, 0.80, -4.983, 0.06), tube([[-4.985, 0.875, -0.54], [-4.985, 0.875, 0.54]], 0.011, ROPE, sides=6), *[tube([[-4.985, 0.875, z], [-4.975, 0.84, z]], 0.006, ROPE, sides=4) for z in (-0.47, -0.235, 0, 0.235, 0.47)], b(0.05, 0.004, 1.06, -0.05, 0.022, 0, "#c9c0a8 r1"),
     b(0.02, 0.004, 0.3, -4.0, 0.022, 0, "#c9c0a8 r1"),
 ], script="moby/inn_skittles")
 
@@ -224,6 +232,16 @@ add("dresser", [ # Plates on a rack
 
 # --- Upstairs
 
+def drape(long, x, y, tone, yaw): # A blanket, rumpled, one edge hanging over the front board
+    pts = [[-0.385, 0.125], [-0.36, 0.16], [-0.24, 0.15], [-0.11, 0.172], [0.06, 0.148], [0.2, 0.166], [0.32, 0.155], [0.40, 0.16], [0.445, 0.158], [0.462, 0.13], [0.468, 0.0], [0.45, 0.004], [0.444, 0.142], [0.36, 0.14], [-0.36, 0.125]]
+    return prism(pts, long, x, y, 0, tone, turn=[0, -90 + yaw, 0])
+
+
+def pillow(x, y, z, yaw):
+    pts = [[-0.19, 0.0], [-0.215, 0.028], [-0.18, 0.072], [-0.09, 0.098], [0.02, 0.08], [0.12, 0.093], [0.19, 0.066], [0.215, 0.025], [0.18, 0.0]]
+    return prism(pts, 0.5, x, y, z, "#a59a80 r1", turn=[0, yaw, 0])
+
+
 add("bed", [ # The head is at the origin, and it runs toward +Z
     s(2.34, 1.25, 0.09, 0, 0, 0.045, BEAM), b(2.42, 0.10, 0.14, 0, 1.25, 0.045, BEAM), *[b(0.44, 0.52, 0.02, -0.9 + i * 0.6, 0.62, 0.095, OAK) for i in range(4)], *[b(0.13, 1.5, 0.13, x, 0, 0.05, BEAM, r=0.015) for x in (-1.17, 1.17)], *[sph(0.13, 0.15, 0.13, x, 1.49, 0.05, WORN, 12) for x in (-1.17, 1.17)],
     s(2.34, 0.24, 0.07, 0, 0.12, 2.16, BEAM), *[b(0.12, 0.72, 0.12, x, 0, 2.17, BEAM, r=0.015) for x in (-1.17, 1.17)], s(0.06, 0.2, 2.1, -1.17, 0.14, 1.1, BEAM), s(0.06, 0.2, 2.1, 1.17, 0.14, 1.1, BEAM),
@@ -257,7 +275,7 @@ add("wash_stand", [
 ], script="moby/inn_wash")
 add("bunks", [ # Two, one over the other. The head is at -X
     *[s(2.0, 0.06, 0.84, 0, y, 0, BOARD) for y in (0.34, 1.46)], *[b(2.0, 0.20, 0.04, 0, y, 0.42, BEAM) for y in (0.30, 1.42)], *[s(0.08, 2.1, 0.08, x, 0, z, BEAM) for x in (-1.0, 1.0) for z in (-0.38, 0.40)],
-    *[b(1.94, 0.09, 0.76, 0, y, 0, "#8d8468 r1", r=0.035) for y in (0.40, 1.52)], b(1.3, 0.05, 0.78, 0.28, 0.47, 0, "#4c4a3c r1", r=0.02, turn=[0, 2, 0]), b(1.0, 0.09, 0.74, 0.42, 1.59, 0.0, "#5e3a30 r1", r=0.03, turn=[0, -4, 1.5]), *[b(0.42, 0.09, 0.5, -0.72, y, 0.02, "#a59a80 r1", r=0.04, turn=[0, a, 0]) for y, a in ((0.47, 8), (1.59, -6))],
+    *[b(1.94, 0.09, 0.76, 0, y, 0, "#8d8468 r1", r=0.035) for y in (0.40, 1.52)], drape(1.3, 0.28, 0.36, "#4c4a3c r1", 2), drape(1.0, 0.42, 1.48, "#5e3a30 r1", -4), *[pillow(-0.72, y, 0.02, a) for y, a in ((0.485, 8), (1.605, -6))],
     *[b(0.04, 0.03, 0.40, 1.0, y, 0.0, BEAM) for y in (0.78, 1.14)], *[b(0.30, 0.03, 0.03, 0.80, y, 0.44, BEAM) for y in (0.70, 1.06)], hit(1.9, 0.1, 0.8, 0, 0.0, 0),
 ], seats=[{"at": [-0.35, 0.50, 0.1], "size": [1.2, 0.72, 0.7]}])
 add("chest_lid", [s(0.92, 0.40, 0.03, 0, 0.0, 0.225, BOARD), s(0.92, 0.40, 0.03, 0, 0, -0.225, BOARD), s(0.03, 0.40, 0.45, -0.45, 0, 0, BOARD), s(0.03, 0.40, 0.45, 0.45, 0, 0, BOARD), b(0.90, 0.05, 0.44, 0, 0.02, 0, BEAM), b(0.95, 0.05, 0.49, 0, 0, 0, BEAM),

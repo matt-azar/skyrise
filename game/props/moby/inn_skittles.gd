@@ -76,7 +76,17 @@ func _ready() -> void:
 			_turn = clampf(_turn - motion.screen_relative.x * 0.0006, -0.16, 0.16))
 	_rolling = loop("loop_moby_inn_roll", Vector3.ZERO, -8.0, 14.0, _ball)
 	# The scores, on the end wall of the alley
-	part(HotelParts.shared("moby_inn_score_slate", func() -> Array: return [HotelParts.box(0.03, 0.62, 0.84, 0, 0, 0, "#5a3a20 r0.7"), HotelParts.box(0.012, 0.54, 0.76, 0.014, 0.04, 0, "#25282a r0.8")]), Vector3(-5.05, 1.22, 0))
+	part(HotelParts.shared("moby_inn_score_slate", func() -> Array:
+		var made: Array = [HotelParts.box(0.02, 0.62, 0.84, -0.005, 0, 0, "#2e2014 r0.85"), HotelParts.box(0.012, 0.54, 0.76, 0.01, 0.04, 0, "#141618 r0.95")]
+		for y: float in [0.0, 0.575]: # Its frame, a ledge for the chalk, and two battens behind
+			made.append(HotelParts.box(0.034, 0.045, 0.86, 0.008, y, 0, "#4a3019 r0.7", 0.006))
+		for z: float in [-0.405, 0.405]:
+			made.append(HotelParts.box(0.03, 0.532, 0.045, 0.007, 0.044, z, "#4a3019 r0.7", 0.006))
+		for y: float in [0.1, 0.46]:
+			made.append(HotelParts.box(0.016, 0.06, 0.8, -0.022, y, 0, "#3a2717 r0.85", 0.004))
+		made.append(HotelParts.box(0.045, 0.012, 0.8, 0.035, 0.01, 0, "#4a3019 r0.7", 0.004))
+		made.append(HotelParts.box(0.012, 0.012, 0.055, 0.042, 0.022, 0.19, "#d8dad2 r0.9", 0.004))
+		return made), Vector3(-5.05, 1.22, 0))
 	_slate = words("", 0.046, Vector3(-5.028, 1.53, 0), Color("d8dad2"), "hand")
 	_slate.rotation.y = PI / 2.0
 	var ship := Pequod.of(self)
