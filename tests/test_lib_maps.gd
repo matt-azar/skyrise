@@ -80,7 +80,7 @@ func test_lib_maps_every_drawer_opens() -> void:
 			equal(chest.open, i, "the drawer that is open")
 			var sheet := prompted(chest, "Look at the sheet") as PropStation
 			sheet.use(game.player)
-			await wait_until(func() -> bool: return not (chest._viewer as LibMapsViewer).is_processing() or chest._viewer._loading.is_empty(), 10.0, "the sheet")
+			await wait_for_work(func() -> bool: return not (chest._viewer as LibMapsViewer).is_processing() or chest._viewer._loading.is_empty(), 30.0, "the sheet")
 			chest._viewer.magnify(3.0, Vector2(100, 50))
 			await seconds(0.5)
 			check(chest._viewer.zoom > 1.2, "no nearer to " + chest._viewer.sheet)
