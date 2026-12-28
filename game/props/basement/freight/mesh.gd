@@ -16,6 +16,15 @@ var shades := PackedFloat32Array() # Soft shadow in the folds.
 var _look := Vector2(0.0, 0.7)
 
 static var _shapes: Dictionary[String, Array] = {} # Plain triangles of each shape used.
+static var _lock := Mutex.new() # Shelves are drawn on several threads.
+static var _material: Material
+
+
+## Reads what the other threads need, as they may not wait for the main one.
+static func make_ready() -> void:
+	if _material == null:
+		_material = load(PATH) as Material
+		FreightMesh.new().box(Vector3.ONE, Vector3.ZERO, "#ffffff")
 
 
 ## Metal and roughness of the parts that follow.
@@ -126,7 +135,7 @@ func mesh() -> ArrayMesh:
 	arrays[Mesh.ARRAY_TEX_UV2] = wraps
 	arrays[Mesh.ARRAY_CUSTOM0] = shades
 	made.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_R_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
-	made.surface_set_material(0, load(PATH) as Material)
+	made.surface_set_material(0, _material if _material != null else load(PATH) as Material)
 	return made
 
 
@@ -157,7 +166,10 @@ static func _flat(outline: Array) -> PackedVector2Array:
 
 ## A mesh as loose triangles: points and normals.
 static func _shape(id: String, build: Callable) -> Array:
-	if not _shapes.has(id):
+	_lock.lock()
+	var known: Array = _shapes.get(id, [])
+	_lock.unlock()
+	if known.is_empty():
 		var mesh := build.call() as Mesh
 		if mesh is PrimitiveMesh:
 			var plain := ArrayMesh.new()
@@ -176,5 +188,8 @@ static func _shape(id: String, build: Callable) -> Array:
 			for i: int in arrays[Mesh.ARRAY_INDEX] as PackedInt32Array:
 				at.append(all[i])
 				out.append(ways[i])
-		_shapes[id] = [at, out]
-	return _shapes[id]
+		known = [at, out]
+		_lock.lock()
+		_shapes[id] = known
+		_lock.unlock()
+	return known

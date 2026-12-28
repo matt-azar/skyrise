@@ -4,7 +4,7 @@ extends Prop
 ## the stock of the shelves, and what the player has put down where.
 
 const BUILD_NEAR := 27.5
-const PER_FRAME := 3
+const AT_ONCE := 3 # How many shelves are being drawn by other threads.
 const CLOSE := 5.0 # Shelves nearer than this are drawn in full.
 
 var _bays: Array[FreightShelf] = []
@@ -73,27 +73,31 @@ func _stock_near() -> void:
 	var eye := get_viewport().get_camera_3d()
 	var here := eye.global_position if eye != null else _player.global_position
 	var near: Array[FreightShelf] = []
-	for bay: FreightShelf in _bays:
-		if not bay.is_built() and bay.global_position.distance_squared_to(here) < BUILD_NEAR * BUILD_NEAR:
-			near.append(bay)
-	near.sort_custom(func(a: FreightShelf, b: FreightShelf) -> bool:
-		return a.global_position.distance_squared_to(here) < b.global_position.distance_squared_to(here))
-	for bay: FreightShelf in near.slice(0, PER_FRAME):
-		bay.build()
-	_wait = 0.0 if near.size() > PER_FRAME else 0.5
-	# One in full each time, so that no frame is long.
 	var next: FreightShelf = null
 	var least := CLOSE * CLOSE
+	var busy := 0
+	var filling := false
 	for bay: FreightShelf in _bays:
 		var far := bay.global_position.distance_squared_to(here)
 		if bay.is_close() and far > CLOSE * CLOSE * 2.0:
 			bay.come_close(false)
-		elif bay.is_built() and not bay.is_close() and far < least:
+		elif not bay.is_built() and far < BUILD_NEAR * BUILD_NEAR:
+			near.append(bay)
+		elif bay.is_built() and not bay.is_close() and not bay.is_waiting() and far < least:
 			least = far
 			next = bay
-	if next != null:
+		if bay.is_waiting():
+			busy += 1
+			filling = filling or bay.is_close()
+	near.sort_custom(func(a: FreightShelf, b: FreightShelf) -> bool:
+		return a.global_position.distance_squared_to(here) < b.global_position.distance_squared_to(here))
+	var room := maxi(AT_ONCE - busy, 0)
+	for bay: FreightShelf in near.slice(0, room):
+		bay.build()
+	# One in full at a time, so that two never arrive in one frame.
+	if next != null and not filling:
 		next.come_close(true)
-		_wait = 0.0
+	_wait = 0.0 if next != null or busy > 0 or not near.is_empty() else 0.5
 
 
 ## The tag of a thing hangs from it in the hand, and lies beside it on the floor.

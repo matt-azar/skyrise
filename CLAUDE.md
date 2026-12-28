@@ -188,7 +188,7 @@ All storeys are one scene, loaded once. The hotel is the example: a well through
 - Things that run on power ask `Basement.of(self).power()` and listen to `power_changed`.
 - `Building.stops_above_ground()` is for anything that draws the tower. There is no level 0.
 - Garage: cars come from `tools/garage/cars.py`. A `GarageCar` that `drives` needs free space on its +X side, and handling is in `motion.gd`. `garage_keep_clear` patches tow cars left at doors, so give any new door one. Bay numbers must match `key_board`'s `bays`.
-- Freight: finds, claims and orders are in `data/basement_freight/`. `FreightFloor` fills shelves only near the player, and aisle 12 repeats every 8 bays. Vehicles stay out of `KEEP_CLEAR` in `vehicle.gd`.
+- Freight: finds, claims and orders are in `data/basement_freight/`. `FreightFloor` fills shelves only near the player, on other threads, which may not wait for the main one, and aisle 12 repeats every 8 bays. Vehicles stay out of `KEEP_CLEAR` in `vehicle.gd`.
 - Everything in the lost and found is shaped by `tools/assets/freight_finds.py`, which packs it all into `art/models/freight_finds/`. The size a thing takes on a shelf is in `FreightThings.ROOM`. Saves name things by their place, so don't change those numbers.
 - `tools/assets/basement_things.py` makes the small models of the basement and the security floor: coats, bedding, tins, tools, lanterns. `thing("mug_blue", x, y, z)` in `basement_kit.py` places one.
 - Machine halls: `PlantWorks.of(node)` holds generator speed, steam and the hall-by-hall lights. Workshop machines ask `PlantLineShaft.turning(self)`. `PlantSqueak.ALL` must match the number of dry bearings. `PlantStoker.of(node).add(tons)` sends coal to all five boilers.

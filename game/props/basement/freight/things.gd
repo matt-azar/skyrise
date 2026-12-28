@@ -90,6 +90,7 @@ const ROOM: Dictionary[String, AABB] = {
 static var _made: Dictionary[String, FreightMesh] = {}
 static var _meshes: Dictionary[String, ArrayMesh] = {}
 static var _models: FreightModels
+static var _lock := Mutex.new() # Shelves are drawn on several threads.
 
 
 ## Reads the shapes, which can be done on the reading thread.
@@ -107,9 +108,15 @@ static func room(kind: String) -> AABB:
 ## ones are for far away.
 static func build(kind: String, tint: String, plain := false) -> FreightMesh:
 	var id := kind + tint + ("far" if plain else "")
-	if not _made.has(id):
-		_made[id] = models().build(kind + ("_far" if plain else ""), Color(tint))
-	return _made[id]
+	_lock.lock()
+	var known: FreightMesh = _made.get(id)
+	_lock.unlock()
+	if known == null:
+		known = models().build(kind + ("_far" if plain else ""), Color(tint))
+		_lock.lock()
+		_made[id] = known
+		_lock.unlock()
+	return known
 
 
 static func mesh(kind: String, tint: String) -> ArrayMesh:

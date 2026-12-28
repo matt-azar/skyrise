@@ -25,6 +25,8 @@ var _built := false
 var _close := false # Drawn in full, as the player is near.
 var _asked := 0 # How often the drawing has changed, so that an old one isn't put up late.
 var _tasks: Array[int] = []
+var _plain: ArrayMesh # Kept while the bay is drawn in full, for when the player goes.
+var _waits := false # For another thread to finish the drawing.
 
 static var _shared: Dictionary[int, ArrayMesh] = {}
 static var _shared_close: Dictionary[int, WeakRef] = {}
@@ -34,6 +36,7 @@ func _ready() -> void:
 	add_to_group(GROUP)
 	set_process(false)
 	_stock()
+	FreightMesh.make_ready()
 	_drawn = MeshInstance3D.new()
 	_drawn.name = "Things"
 	_drawn.gi_mode = GeometryInstance3D.GI_MODE_DYNAMIC
@@ -71,6 +74,10 @@ func come_close(close: bool) -> void:
 
 func is_close() -> bool:
 	return _close
+
+
+func is_waiting() -> bool:
+	return _waits
 
 
 ## Points at the thing nearest to where the player looks.
@@ -126,6 +133,7 @@ func set_away(slot: int, away: bool) -> void:
 func _set_away(slot: int, away: bool) -> void:
 	if things[slot].away != away:
 		things[slot].away = away
+		_plain = null
 		if _built:
 			_draw()
 
@@ -185,63 +193,65 @@ func _stock() -> void:
 			x += bounds.size.x + dice.randf_range(0.02, 0.07)
 
 
+## Puts up the drawing if it is known. Otherwise another thread makes it, as one
+## takes up to 15 ms, and the old one stays until then.
 func _draw() -> void:
-	var left: Array = []
+	var left: Array[Dictionary] = []
 	for thing: Dictionary in things:
 		if not thing.away:
-			left.append([thing.kind, thing.tint, Transform3D(Basis(Vector3.UP, thing.yaw), thing.at)])
+			left.append(thing.duplicate())
 	var shared := number > 0 and left.size() == things.size()
 	_asked += 1
-	if not _close:
-		if not shared or not _shared.has(number):
-			var plain := _with_tags(_shape(left, true))
-			if shared:
-				_shared[number] = plain
-			_drawn.mesh = plain
-		else:
-			_drawn.mesh = _shared[number]
-		return
-	var known: ArrayMesh = _shared_close[number].get_ref() if shared and _shared_close.has(number) else null
+	_waits = false
+	var known := _plain
+	if shared:
+		known = _shared.get(number)
+	if _close:
+		known = _shared_close[number].get_ref() if shared and _shared_close.has(number) else null
 	if known != null:
 		_drawn.mesh = known
 		return
-	# In full they take some milliseconds, so another thread puts them together.
+	_waits = true
 	FreightThings.models()
-	_tasks.append(WorkerThreadPool.add_task(_shape_aside.bind(left, get_instance_id(), _asked, shared)))
+	_tasks.append(WorkerThreadPool.add_task(_make_aside.bind(left, not _close, get_instance_id(), _asked, shared)))
 	set_process(true)
 
 
-static func _shape(left: Array, plain: bool) -> FreightMesh:
+## On another thread. Nothing here may wait for the main thread, which waits for
+## this one when the floor is left.
+static func _make_aside(left: Array[Dictionary], plain: bool, shelf: int, asked: int, shared: bool) -> void:
 	var all := FreightMesh.new()
-	for thing: Array in left:
-		all.append(FreightThings.build(thing[0], thing[1], true) if plain else FreightThings.models().build(thing[0], Color(thing[1])), thing[2])
-	return all
+	for thing: Dictionary in left:
+		var kind := String(thing.kind)
+		var tint := String(thing.tint)
+		all.append(FreightThings.build(kind, tint, true) if plain else FreightThings.models().build(kind, Color(tint)),
+				Transform3D(Basis(Vector3.UP, thing.yaw), thing.at))
+	_add_tags(all, left)
+	_hand_over.bind(all.mesh(), plain, shelf, asked, shared).call_deferred()
 
 
-static func _shape_aside(left: Array, shelf: int, asked: int, shared: bool) -> void:
-	_hand_over.bind(_shape(left, false), shelf, asked, shared).call_deferred()
-
-
-static func _hand_over(made: FreightMesh, id: int, asked: int, shared: bool) -> void:
+static func _hand_over(made: ArrayMesh, plain: bool, id: int, asked: int, shared: bool) -> void:
 	var shelf := instance_from_id(id) as FreightShelf
 	if shelf == null or shelf._asked != asked:
 		return
-	var drawn := shelf._with_tags(made)
-	if shared:
-		_shared_close[shelf.number] = weakref(drawn)
-	shelf._drawn.mesh = drawn
+	shelf._waits = false
+	if not plain and shared:
+		_shared_close[shelf.number] = weakref(made)
+	elif plain and shared:
+		_shared[shelf.number] = made
+	elif plain:
+		shelf._plain = made
+	shelf._drawn.mesh = made
 
 
 ## Paper tags hang over the edge of the shelf, and cards are in their holders.
-func _with_tags(all: FreightMesh) -> ArrayMesh:
-	for thing: Dictionary in things:
-		if not thing.away:
-			var tag_at := Vector3((thing.at as Vector3).x + float(thing.half) * 0.3, (thing.at as Vector3).y - 0.05, 0.283)
-			all.look(0.0, 0.9).box(Vector3(0.042, 0.062, 0.002), tag_at, "#d9c594", Vector3(0, 0, thing.yaw * 60.0))
+static func _add_tags(all: FreightMesh, left: Array[Dictionary]) -> void:
+	for thing: Dictionary in left:
+		var tag_at := Vector3((thing.at as Vector3).x + float(thing.half) * 0.3, (thing.at as Vector3).y - 0.05, 0.283)
+		all.look(0.0, 0.9).box(Vector3(0.042, 0.062, 0.002), tag_at, "#d9c594", Vector3(0, 0, thing.yaw * 60.0))
 	for level: Vector2 in LEVELS:
 		for x: float in [-0.5, 0.62]:
 			all.look(0.0, 0.9).box(Vector3(0.1, 0.05, 0.003), Vector3(x, level.x - 0.054, 0.276), "#e2d9c0")
-	return all.mesh()
 
 
 func _process(_delta: float) -> void:

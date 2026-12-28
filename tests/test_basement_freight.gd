@@ -573,3 +573,36 @@ func test_basement_freight_small_things() -> void:
 	Basement.of(figure).set_power(false)
 	await settle()
 	Basement.of(figure).set_power(true)
+
+
+func test_basement_freight_shelves_keep_their_plain_drawing() -> void:
+	await _enter()
+	var bays := game.get_tree().get_nodes_in_group(FreightShelf.GROUP)
+	var bay: FreightShelf = null
+	for node: Node in bays:
+		if (node as FreightShelf).number == 0 and (node as FreightShelf).things.size() > 3:
+			bay = node as FreightShelf
+			break
+	FreightFloor.of(bay).set_process(false)
+	bay.build()
+	await wait_for_work(func() -> bool: return not bay.is_waiting(), 10.0, "the plain drawing")
+	var drawn := bay.get_node(^"Things") as MeshInstance3D
+	var plain := drawn.mesh
+	check(plain != null and plain.get_surface_count() == 1, "the shelf is empty")
+	bay.come_close(true)
+	check(drawn.mesh == plain, "the shelf is empty until its drawing is done")
+	await wait_for_work(func() -> bool: return not bay.is_waiting(), 10.0, "the full drawing")
+	check(drawn.mesh != plain, "it isn't drawn in full")
+	bay.come_close(false)
+	check(drawn.mesh == plain and not bay.is_waiting(), "the plain drawing was made again")
+	# What was taken meanwhile is gone from it too.
+	bay.set_away(0, true)
+	await wait_for_work(func() -> bool: return not bay.is_waiting(), 10.0, "the drawing without it")
+	check(drawn.mesh != plain and drawn.mesh.get_aabb().size.x > 1.0, "the thing is still there")
+	bay.set_away(0, false)
+	# Leaving while other threads draw must not hang.
+	for node: Node in bays.slice(0, 12):
+		(node as FreightShelf).build()
+		(node as FreightShelf).come_close(true)
+	await game.floors.load_floor(1)
+	check(game.floors.level == 1, "the floor wasn't left")
