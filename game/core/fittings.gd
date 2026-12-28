@@ -1,4 +1,3 @@
-@tool
 class_name Fittings
 ## Finer railings, window frames, sills and door furniture than the plain ones
 ## the floors are generated with. They are made as a floor comes in and are lit

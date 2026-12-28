@@ -39,7 +39,7 @@ func _ready() -> void:
 		Blocks.add_shape(_hinge, "LeafShape", size, middle)
 	else:
 		Blocks.add_box(_hinge, "Leaf", size, middle, material)
-	if model == null:
+	if model == null and not Engine.is_editor_hint(): # A bake, in the editor, has no use for them.
 		Fittings.furnish_door(_hinge, size, middle, material, has_handles, get_script() == Door)
 	Blocks.light_from_probes(self)
 	if Engine.is_editor_hint():
