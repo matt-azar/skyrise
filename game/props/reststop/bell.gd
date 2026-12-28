@@ -12,10 +12,15 @@ var _since := 99.0
 
 func _ready() -> void:
 	remember()
-	lathe([Vector2(0.045, 0), Vector2(0.045, 0.008), Vector2(0, 0.01)], Vector3.ZERO, "#1c2022 r0.4")
-	lathe([Vector2(0.042, 0.012), Vector2(0.038, 0.03), Vector2(0.02, 0.043), Vector2(0, 0.046)], Vector3.ZERO, "chrome")
+	# A foot with a lip, the round dome standing clear of it, and a plunger in a collar.
+	lathe([Vector2(0, 0), Vector2(0.044, 0), Vector2(0.047, 0.003), Vector2(0.045, 0.007), Vector2(0.036, 0.009), Vector2(0.012, 0.01), Vector2(0.008, 0.016), Vector2(0, 0.016)],
+			Vector3.ZERO, "#1c2022 r0.35")
+	lathe([Vector2(0.03, 0.0125), Vector2(0.0418, 0.0115), Vector2(0.043, 0.014), Vector2(0.0405, 0.017), Vector2(0.0395, 0.022), Vector2(0.0372, 0.029), Vector2(0.0325, 0.036),
+			Vector2(0.0255, 0.0415), Vector2(0.0165, 0.045), Vector2(0.008, 0.0465), Vector2(0, 0.047)], Vector3.ZERO, "chrome")
+	lathe([Vector2(0.0085, 0.0455), Vector2(0.0085, 0.0485), Vector2(0.006, 0.0505), Vector2(0, 0.0505)], Vector3.ZERO, "chrome")
 	_button = pivot(Vector3(0, 0.046, 0))
-	cylinder(0.005, 0.014, Vector3(0, 0.005, 0), "chrome", _button)
+	cylinder(0.0035, 0.014, Vector3(0, 0.005, 0), "chrome", _button)
+	lathe([Vector2(0, 0.011), Vector2(0.0062, 0.0112), Vector2(0.0072, 0.0138), Vector2(0.0055, 0.0162), Vector2(0, 0.0168)], Vector3.ZERO, "#1c2022 r0.3", _button)
 	# Behind the door in the back wall.
 	_voice = Voice.add_to(self, to_local(FloorManager.containing(self).floor_root.to_global(Vector3(10.4, 1.5, -6.6))) if FloorManager.containing(self) != null else Vector3(0, 1, -5), -4.0)
 	_voice.earshot = 16.0

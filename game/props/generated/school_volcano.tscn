@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 02831051db64277de3da8faecfb1b9fa as 891573f2ccff8d79981820b93ce1d1f8
+; built from e15284c617d142a49aba75d44a2aec6f as 891573f2ccff8d79981820b93ce1d1f8
 
 [ext_resource type="PackedScene" path="res://art/models/school_machines/volcano.glb" id="ext_1"]
 [ext_resource type="Script" path="res://game/props/school/volcano.gd" id="ext_2"]
