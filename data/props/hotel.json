@@ -439,13 +439,19 @@
       {"size": [0.6, 0.0038, 0.6], "at": [0, 0, 0], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0.3, 0], [0.3, 0.0038], [0.0001, 0.0038]], "sides": 32}
     ]},
     "hotel_ball_book_stand": {"merge": true, "boxes": [
-      {"size": [0.4, 0.04, 0.4], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false, "shape": "cylinder"},
-      {"size": [0.34, 0.03, 0.34], "at": [0, 0.04, 0], "material": "hotel_gold", "solid": false, "shape": "cylinder"},
-      {"size": [0.09, 0.96, 0.09], "at": [0, 0.05, 0], "material": "hotel_walnut", "solid": false, "shape": "cylinder"},
+      {"size": [0.41, 0.08, 0.41], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false, "shape": "lathe", "points": [[0, 0], [0.205, 0], [0.205, 0.018], [0.19, 0.03], [0.168, 0.033], [0.15, 0.048], [0.09, 0.06], [0.06, 0.08], [0, 0.08]], "sides": 20},
+      {"size": [0.156, 0.026, 0.156], "at": [0, 0, 0], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0, 0.078], [0.072, 0.078], [0.078, 0.09], [0.062, 0.1], [0.045, 0.104], [0, 0.104]], "sides": 20},
+      {"size": [0.17, 0.92, 0.17], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false, "shape": "lathe", "points": [[0, 0.1], [0.038, 0.1], [0.032, 0.13], [0.05, 0.18], [0.062, 0.24], [0.052, 0.3], [0.03, 0.35], [0.038, 0.37], [0.028, 0.39], [0.033, 0.6], [0.027, 0.86], [0.04, 0.88], [0.028, 0.9], [0.036, 0.96], [0.072, 1.005], [0.085, 1.02], [0, 1.02]], "sides": 20},
+      {"size": [0.09, 0.024, 0.09], "at": [0, 0, 0], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0.029, 0.868], [0.044, 0.874], [0.045, 0.884], [0.029, 0.892]], "sides": 20},
       {"size": [0.5, 0.035, 0.36], "at": [0, 1.035, 0.02], "material": "hotel_walnut", "radius": 0.012, "turn": [21.8, 0, 0], "solid": false},
       {"size": [0.5, 0.03, 0.025], "at": [0, 0.975, 0.19], "material": "hotel_gold", "solid": false},
       {"size": [0.4, 1, 0.3], "at": [0, 0, 0], "material": "none"},
-      {"size": [0.46, 0.02, 0.36], "at": [0, 1.066, 0.02], "material": "#5a1420 r0.6", "turn": [21.8, 0, 0], "solid": false}
+      {"size": [0.45, 0.022, 0.34], "at": [0, 1.05, 0.0202], "material": "#5a1420 r0.85", "turn": [21.8, 0, 0], "solid": false, "radius": 0.01},
+      {"size": [0.009, 0.009, 0.33], "at": [-0.218, 1.0658, 0.0239], "material": "hotel_gold", "turn": [21.8, 0, 0], "solid": false, "radius": 0.004},
+      {"size": [0.009, 0.009, 0.33], "at": [0.218, 1.0658, 0.0239], "material": "hotel_gold", "turn": [21.8, 0, 0], "solid": false, "radius": 0.004},
+      {"size": [0.44, 0.009, 0.009], "at": [0, 1.1267, -0.1284], "material": "hotel_gold", "turn": [21.8, 0, 0], "solid": false, "radius": 0.004},
+      {"size": [0.44, 0.009, 0.009], "at": [0, 1.0049, 0.1762], "material": "hotel_gold", "turn": [21.8, 0, 0], "solid": false, "radius": 0.004},
+      {"size": [0.012, 0.07, 0.012], "at": [-0.19, 0.9, 0.205], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0, 0], [0.009, 0.004], [0.007, 0.03], [0.003, 0.042], [0.006, 0.05], [0.001, 0.06], [0.001, 0.07]], "sides": 8}
     ]},
     "hotel_ball_mirror": {"merge": true, "script": "res://game/props/hotel/ball_mirror.gd", "boxes": [
       {"size": [0.06, 2.22, 0.05], "at": [-0.78, -1.11, 0], "material": "hotel_gold", "solid": false},
@@ -946,9 +952,10 @@
       {"size": [0.9, 0.74, 0.74], "at": [0, 0, 0], "material": "none"}
     ]},
     "hotel_card_ledger": {"merge": true, "script": "res://game/props/hotel/card_ledger_stand.gd", "boxes": [
-      {"size": [0.4, 0.04, 0.4], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false, "shape": "cylinder"},
-      {"size": [0.34, 0.03, 0.34], "at": [0, 0.04, 0], "material": "hotel_gold", "solid": false, "shape": "cylinder"},
-      {"size": [0.09, 0.96, 0.09], "at": [0, 0.05, 0], "material": "hotel_walnut", "solid": false, "shape": "cylinder"},
+      {"size": [0.41, 0.08, 0.41], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false, "shape": "lathe", "points": [[0, 0], [0.205, 0], [0.205, 0.018], [0.19, 0.03], [0.168, 0.033], [0.15, 0.048], [0.09, 0.06], [0.06, 0.08], [0, 0.08]], "sides": 20},
+      {"size": [0.156, 0.026, 0.156], "at": [0, 0, 0], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0, 0.078], [0.072, 0.078], [0.078, 0.09], [0.062, 0.1], [0.045, 0.104], [0, 0.104]], "sides": 20},
+      {"size": [0.17, 0.92, 0.17], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false, "shape": "lathe", "points": [[0, 0.1], [0.038, 0.1], [0.032, 0.13], [0.05, 0.18], [0.062, 0.24], [0.052, 0.3], [0.03, 0.35], [0.038, 0.37], [0.028, 0.39], [0.033, 0.6], [0.027, 0.86], [0.04, 0.88], [0.028, 0.9], [0.036, 0.96], [0.072, 1.005], [0.085, 1.02], [0, 1.02]], "sides": 20},
+      {"size": [0.09, 0.024, 0.09], "at": [0, 0, 0], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0.029, 0.868], [0.044, 0.874], [0.045, 0.884], [0.029, 0.892]], "sides": 20},
       {"size": [0.46, 0.035, 0.42], "at": [0, 1.035, 0.02], "material": "hotel_walnut", "radius": 0.012, "turn": [21.8, 0, 0], "solid": false},
       {"size": [0.46, 0.03, 0.025], "at": [0, 0.975, 0.19], "material": "hotel_gold", "solid": false},
       {"size": [0.4, 1, 0.3], "at": [0, 0, 0], "material": "none"}
@@ -7504,7 +7511,14 @@
       {"size": [0.48, 0.88, 0.48], "at": [0, 0, 0], "material": "hotel_walnut", "solid": false, "shape": "lathe", "points": [[0.24, 0], [0.24, 0.04], [0.08, 0.09], [0.05, 0.2], [0.05, 0.8], [0.1, 0.88]], "sides": 8},
       {"size": [0.74, 0.03, 0.54], "at": [0, 0.93, 0], "material": "hotel_walnut", "radius": 0.008, "turn": [18, 0, 0], "solid": false},
       {"size": [0.74, 0.04, 0.02], "at": [0, 0.865, 0.27], "material": "hotel_gold", "turn": [18, 0, 0], "solid": false},
-      {"size": [0.5, 0.85, 0.4], "at": [0, 0, 0], "material": "none"}
+      {"size": [0.5, 0.85, 0.4], "at": [0, 0, 0], "material": "none"},
+      {"size": [0.022, 0.028, 0.52], "at": [-0.359, 0.9424, 0.0037], "material": "hotel_walnut", "turn": [18, 0, 0], "solid": false, "radius": 0.008},
+      {"size": [0.022, 0.028, 0.52], "at": [0.359, 0.9424, 0.0037], "material": "hotel_walnut", "turn": [18, 0, 0], "solid": false, "radius": 0.008},
+      {"size": [0.74, 0.04, 0.022], "at": [0, 1.0203, -0.2414], "material": "hotel_walnut", "turn": [18, 0, 0], "solid": false, "radius": 0.008},
+      {"size": [0.6, 0.05, 0.4], "at": [0, 0.8839, -0.0117], "material": "hotel_walnut", "turn": [18, 0, 0], "solid": false, "radius": 0.008},
+      {"size": [0.74, 0.014, 0.03], "at": [0, 0.8818, 0.2572], "material": "hotel_gold", "turn": [18, 0, 0], "solid": false, "radius": 0.006},
+      {"size": [0.144, 0.035, 0.144], "at": [0, 0, 0], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0.05, 0.79], [0.072, 0.8], [0.072, 0.815], [0.05, 0.825]], "sides": 20},
+      {"size": [0.17, 0.035, 0.17], "at": [0, 0, 0], "material": "hotel_gold", "solid": false, "shape": "lathe", "points": [[0.055, 0.17], [0.085, 0.185], [0.055, 0.205]], "sides": 20}
     ]},
     "hotel_library_catalog": {"merge": true, "script": "res://game/props/hotel/library_catalog.gd", "boxes": [
       {"size": [1.26, 1.42, 0.42], "at": [0, 0, 0], "material": "none"},
