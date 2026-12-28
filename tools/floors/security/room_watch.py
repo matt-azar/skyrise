@@ -48,7 +48,8 @@ q=[s(1.6,.045,.75,0,.715,0,OAK,.008),b(1.52,.035,.65,0,.59,0,OAK),b(.03,.1,.65,-
    s(.42,.58,.65,.54,.02,0,OAK,.006),*[b(.38,.25,.012,.54,.05+i*.27,.327,"office80_oak",.004) for i in range(2)],*[b(.1,.012,.02,.54,.18+i*.27,.337,BR,.003) for i in range(2)],hit(1.1,.7,.62,-.2,0,-.03),
    b(.6,.004,.42,-.2,.76,.05,"#2f5a4c r0.9")]
 PROPS["sec_watch_desk"]=prop(q,script="security/watch/desk")
-PROPS["sec_watch_nightstand"]=prop([s(.42,.55,.38,0,0,0,OAK,.008),b(.36,.2,.012,0,.3,.192,"office80_oak",.004),b(.08,.012,.02,0,.4,.202,BR,.003)])
+PROPS["sec_watch_nightstand"]=prop([hit(.42,.55,.38,0,0,0),b(.42,.43,.38,0,.1,0,OAK,.008),b(.46,.025,.42,0,.53,0,OAK,.008),*[b(.04,.11,.04,x,0,z,OAK,.01) for x in (-.18,.18) for z in (-.16,.16)],
+    b(.36,.13,.014,0,.375,.192,"office80_oak",.004),b(.36,.23,.014,0,.12,.192,"office80_oak",.004),b(.27,.15,.008,0,.16,.201,OAK,.003),sph(.028,.028,.024,0,.44,.208,BR,12),sph(.022,.022,.02,.14,.25,.208,BR,12)])
 PROPS["sec_watch_alarm"]=prop([lathe([[0,0],[.055,0],[.06,.008],[.06,.045],[.055,.05],[0,.05]],0,.045,.0,"#2f5a4c r0.3",sides=32,turn=[90,0,0]),*[sph(.035,.03,.035,x,.128,0,BR) for x in (-.026,.026)],*[cyl(.01,.03,x,0,0,BR) for x in (-.03,.03)]],script="security/watch/alarm")
 # Coat hooks: a raincoat, a cap, boots, a flashlight.
 q=[b(1.3,.12,.025,0,1.66,.014,OAK,.006)]
@@ -56,7 +57,8 @@ for i in range(5): q.append(tube([[0,0,.02],[0,-.02+.02,.06],[0,.04,.075]],.007,
 PROPS["sec_watch_coats"]=prop(q,[model("basement_coat_olive",-.38,1.72,.075),model("basement_guard_cap_green",.25,1.66,.13),model("basement_boots_black",-.43,0,.16)],script="security/watch/coats")
 PROPS["sec_watch_rug"]=prop([b(3.0,.01,2.1,0,0,0,"#3d5a4e r0.98",.004),b(2.8,.01,1.9,0,.002,0,"#8a7a55 r0.98",.004),b(2.6,.01,1.7,0,.004,0,"#4a3a30 r0.98",.004)])
 
-PROPS["sec_watch_cards"]=prop([b(.063,.018,.09,.1,0,0,"#6f2d22 r0.5",.002)],script="security/watch/cards")
+PROPS["sec_watch_cards"]=prop([*[b(.063,.0019,.09,.1+[0,.0006,-.0005][i%3],i*.002,[.0004,-.0006,0][i%3],"#e8e2d0 r0.6") for i in range(8)],b(.063,.0012,.09,.1,.016,0,"#efe8d4 r0.5",.001),
+    b(.054,.0006,.081,.1,.0172,0,"#8a2f24 r0.5"),b(.042,.0004,.069,.1,.0178,0,"#efe8d4 r0.5"),b(.037,.0004,.064,.1,.0182,0,"#8a2f24 r0.5"),b(.018,.0004,.018,.1,.0186,0,"#d9b25a r0.4 m0.5",None,[0,45,0])],script="security/watch/cards")
 def W(id,kind,x,z,yaw=0,y=None,**k): return P("watch_"+id,kind,x,z,yaw,y,**k)
 dx,dz,dy=behind(328.5,.75)
 def ondesk(along,out):
