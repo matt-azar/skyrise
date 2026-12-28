@@ -10,3 +10,4 @@ func _ready() -> void:
 	material = "#c8743c r0.4"
 	title = "the cupboard"
 	super()
+	dress_door("#8a4a20 r0.35", 0.055)

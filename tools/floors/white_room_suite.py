@@ -210,8 +210,19 @@ KINDS.update({
 
 # --- What stands in the room
 
+def smooth(points, steps=4):
+    """Rounds off a spun outline: a curve through its points, leaving the flat foot and the sharp ends alone."""
+    out = [points[0]]
+    for i in range(1, len(points) - 2):
+        p = [points[max(1, i - 1)], points[i], points[i + 1], points[min(len(points) - 2, i + 2)]]
+        for k in range(steps):
+            t = k / steps
+            out.append([round(max(0, 0.5 * (2 * p[1][c] + (p[2][c] - p[0][c]) * t + (2 * p[0][c] - 5 * p[1][c] + 4 * p[2][c] - p[3][c]) * t * t + (3 * p[1][c] - p[0][c] - 3 * p[2][c] + p[3][c]) * t ** 3)), 5) for c in (0, 1)])
+    return out + points[-2:]
+
+
 def urn(points, mat, y=0.0, rings=(), sides=28):
-    return [lathe(points, 0, y, 0, mat, sides=sides)] + [lathe([[r, 0], [r + 0.004, 0.004], [r, 0.008]], 0, y + at, 0, GOLD, sides=sides) for r, at in rings]
+    return [lathe(smooth(points), 0, y, 0, mat, sides=sides)] + [lathe([[r, 0], [r + 0.004, 0.004], [r, 0.008]], 0, y + at, 0, GOLD, sides=sides) for r, at in rings]
 
 
 def low_table():

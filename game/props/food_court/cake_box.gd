@@ -1,6 +1,8 @@
 extends Prop
 ## The cake nobody collected, in the walk-in freezer.
 
+const THINGS := "res://art/models/service_things/service_things.glb"
+
 var taken := false
 
 var _handle: Interactable
@@ -10,10 +12,11 @@ var _boxed: Node3D
 func _ready() -> void:
 	remember()
 	_boxed = pivot(Vector3.ZERO)
-	rounded(Vector3(0.36, 0.2, 0.36), 0.01, Vector3(0, 0.1, 0), "#f4f0ea r0.8", _boxed)
-	box(Vector3(0.365, 0.202, 0.008), Vector3(0, 0.1, 0), "#d05070 r0.6", _boxed)
-	box(Vector3(0.008, 0.202, 0.365), Vector3(0, 0.1, 0), "#d05070 r0.6", _boxed)
-	words("HAPPY BIRTHDAY\nIVY", 0.03, Vector3(0, 0.1, 0.184), Color("b03058"), "script", _boxed)
+	var things := (load(THINGS) as PackedScene).instantiate()
+	for node: Node in things.find_children("cake_box*", "MeshInstance3D", true, false):
+		part((node as MeshInstance3D).mesh, Vector3.ZERO, _boxed)
+	things.free()
+	words("HAPPY BIRTHDAY\nIVY", 0.03, Vector3(0, 0.095, 0.1845), Color("b03058"), "script", _boxed)
 	_handle = handle("Take the birthday cake", Vector3(0.4, 0.26, 0.4), Vector3(0, 0.12, 0), func(player: Player) -> void:
 		restore(true)
 		Hands.of(player).take(_cake()))

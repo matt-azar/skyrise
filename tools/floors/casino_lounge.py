@@ -4,6 +4,7 @@ Lounge: the bar curves round a middle outside the wall (BAR), with the bartender
 The stage fills the southeast corner. Buffet: the steam table stands against the kitchen's pass.
 """
 from casino_kit import *
+from made_things import carton, made, stored
 
 PROPS, VIEWS = {}, []
 MIDNIGHT, CORAL_VINYL, RED = "#141c38 r0.7", "#c8452f r0.35", "#a3182a r0.3"
@@ -440,15 +441,10 @@ def cactus(h=1.3):
 # --- The kitchen
 
 def griddle():
-    q = [s(2.4, .88, .76, .08, 0, 0, "#c9ccd0 r0.3 m0.8", r=.01), b(1.66, .045, .7, 0, .885, 0, "#3a3a3c r0.35 m0.7"), b(1.7, .1, .03, 0, .9, -.36, "#c9ccd0 r0.3 m0.8"), b(.6, .03, .7, .98, .885, 0, "maple"), b(1.6, .03, .06, 0, .885, .37, "#8d9094 r0.4 m0.7")]
-    for i in range(3):
-        q += [lathe([[0, 0], [.03, 0], [.03, .02], [.02, .035], [0, .036]], -.52 + i * .52, .72, .39, "#17130f r0.4", sides=12, turn=[90, 0, 0])]
-    # Shelf with plates, and the hood
-    q += [b(2.4, .03, .3, .08, 1.32, -.24, "chrome")] + [lathe([[0, 0], [.13, .012], [.125, .014], [0, .006]], -.8, 1.35 + i * .014, -.22, "#ecdcb6 r0.25", sides=16) for i in range(8)]
-    q += [b(.36, .16, .24, .1, 1.35, -.22, "#d8c9a0 r0.9")] + [sph(.05, .06, .05, 0 + .055 * i, 1.46, -.17, "#f4ead2 r0.6", sides=8) for i in range(5)]
-    q += [prism([[-.42, 0], [.42, 0], [.42, .1], [.12, .75], [-.42, .75]], 2.4, .08, 2.15, .02, "#c9ccd0 r0.3 m0.8", turn=[0, -90, 0]), b(1.6, .02, .3, 0, 2.14, .05, "#fff0d0 g1.1")]
-    q += [b(.012, .3, .012, .62, 1.58, -.3, "chrome"), b(.5, .02, .03, .62, 1.62, -.3, "chrome")]
-    return q
+    q = [s(2.4, .88, .76, .08, 0, 0, "none"), *made("griddle", 0, 0, 0, kit="service_things")]
+    # Plates on the shelf and a carton of eggs.
+    q += [lathe([[0, 0], [.13, .012], [.125, .014], [0, .006]], -.8, 1.346 + i * .014, -.22, "#ecdcb6 r0.25", sides=16) for i in range(8)]
+    return q + stored("carton_plain", .36, .13, .24, .1, 1.346, -.22)
 
 
 def dish_pit():
@@ -475,7 +471,14 @@ def cooler():
         q += [lathe([[0, 0], [.045, 0], [.047, .14], [.02, .2], [.022, .23], [0, .23]], -.7 + .11 * i, .97, -1.25 + .06 * (i % 2), "#f4f4ee r0.25", sides=10), cyl(.046, .012, -.7 + .11 * i, 1.2, -1.25 + .06 * (i % 2), RED)]
     for i in range(4): # Jello waiting its turn, a ham, crates
         q.append(lathe([[0, 0], [.07, 0], [.06, .05], [.04, .08], [0, .08]], .15 + i * .18, .97, -1.26, ["#ff3a2a g0.3", "#2fd07a g0.3", "#ffb020 g0.3", "#2a9cff g0.3"][i], sides=10))
-    q += [sph(.42, .24, .26, -.45, 1.52, -1.28, "#a85a50 r0.5", sides=12), b(.5, .22, .3, .35, 1.52, -1.28, "#b89058 r0.9"), b(.5, .3, .32, -.45, .42, -1.28, "#b89058 r0.9"), b(.45, .26, .3, .4, .42, -1.28, "#2fa39b r0.7")]
+    q += [*stored("crate_pine", .46, .24, .3, .35, 1.52, -1.28), *stored("crate_gray", .5, .3, .32, -.45, .42, -1.28), *carton(.45, .26, .3, .4, .42, -1.28), *carton(.34, .2, .28, -.45, 1.52, -1.28, 8)]
+    # The joints between the cold room's panels, and their catches.
+    for x in (-.675, .675):
+        q += [b(.014, 2.3, .004, x + .07, 0, .05, "#8f9694 r0.5 m0.5"), *[b(.03, .05, .012, x + .07, y, .054, CHROME, .004) for y in (.3, 1.15, 1.95)]]
+    for y in (.02, 1.15, 2.02):
+        q += [b(.45, .012, .004, x, y, .05, "#8f9694 r0.5 m0.5") for x in (-.675, .675)]
+    for z in (-.5, -1.0):
+        q += [b(.004, 2.3, .012, x, 0, z, "#8f9694 r0.5 m0.5") for x in (-.902, .902)]
     return q
 
 

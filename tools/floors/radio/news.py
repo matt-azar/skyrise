@@ -1,6 +1,6 @@
 """The newsroom, [-20,-15,-4,-5]: wire machines, clocks, weather, scanner, tape bench and desks."""
 from floor_kit import *
-from made_things import made, carton, parcel, standing_book, nearest_cover
+from made_things import bound, made, carton, parcel, standing_book, nearest_cover
 
 W = "radio_walnut"; CREAM = "#e0d2b0 r0.45"; ORANGE = "#b8532a r0.4"; TEAL = "#1f4a4c r0.45"; INK = "#2a2420 r0.5"
 AMBER = "#ffb04a g1.6"; BRASS = "#c89a50 r0.35 m0.8"; PAPER = "#ece2c6 r0.85"; ALU = "#b4b4ac r0.35 m0.7"
@@ -199,7 +199,7 @@ TRIMS = {"radio_news_trim_w": trim(9.6), "radio_news_trim_sw": trim(6.1), "radio
 
 PROPS = {
     "radio_news_teletype": prop(teletype, script="radio/teletype"),
-    "radio_news_paper_shelf": prop(paper_shelf),
+    "radio_news_paper_shelf": prop(bound(paper_shelf)),
     "radio_news_world_clock": prop(clock, script="radio/world_clocks", merge=True),
     "radio_news_weather_desk": prop(weather, script="radio/weather_desk"),
     "radio_news_scanner": prop(scanner, script="radio/scanner"),

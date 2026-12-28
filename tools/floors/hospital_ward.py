@@ -135,7 +135,7 @@ def stand(who):
     q += [b(.014, .44, .38, x, .29, 0, ENAMEL) for x in (-.2, .2)] + [b(.4, .44, .014, 0, .29, -.185, ENAMEL), b(.4, .014, .38, 0, .53, 0, ENAMEL), b(.4, .014, .38, 0, .28, 0, ENAMEL), b(.4, .02, .36, 0, .12, 0, ENAMEL)]
     q += [tube([[x, .73, z], [x, .0, z]], .012, ENAMEL, sides=8) for x in (-.2, .2) for z in (-.185, .185)] + [cyl(.032, .02, x, 0, z, RUBBER) for x in (-.2, .2) for z in (-.185, .185)]
     q += folds(["fold_cream", "fold_towel"], -.01, .294, 0, .33)
-    KINDS["hospital_ward_stand_" + who] = prop(clean(q + OWN[who]), script="hospital/ward_stand", lods=True)
+    KINDS["hospital_ward_stand_" + who] = whole(prop(clean(q + OWN[who]), script="hospital/ward_stand", lods=True), "basement_guard_cap_navy", "basement_flashlight")
 
 
 # Everything else

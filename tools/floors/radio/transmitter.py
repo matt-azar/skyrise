@@ -110,10 +110,10 @@ BENCH=[s(2.0,.05,.65,0,.87,0,"wood",.01),b(2.0,.02,.05,0,.85,.31,STEEL),*[s(.06,
  b(.12,.05,.16,.8,.92,.18,"#5a6a6c r0.5 m0.4",.01),b(.14,.07,.05,.8,.97,.13,"#5a6a6c r0.5 m0.4",.01),b(.14,.07,.05,.8,.97,.22,"#5a6a6c r0.5 m0.4",.01),cyl(.014,.2,.8,.9,.33,STEEL,turn=[90,0,0]),
  *[cyl(.07,.09,x,.92,-.2,"#dfe9ea r0.1 a0.3") for x in (.62,.72,.82)],*[cyl(.06,.05,x,.925,-.2,m) for x,m in ((.62,BRASS),(.72,STEEL),(.82,COPPER))],
  helix(.03,.05,5,.004,STEEL,-.18,.92,-.12,10),cyl(.02,.03,-.18,.92,-.12,BLACK),
- *[q for i in range(6) for q in (cyl(.018,.1,-.8+i*.075,1.62,-.3,ORANGE if i%2 else "#e0a93a r0.4"),cyl(.007,.13,-.8+i*.075,1.49,-.3,STEEL))],
- *[q for x in (-.2,-.05) for q in (tube([[-.03,0,0],[-.012,.12,0],[.008,.2,0]],.007,ORANGE,x,1.45,-.3),tube([[.03,0,0],[.012,.12,0],[-.008,.2,0]],.007,ORANGE,x,1.45,-.3),b(.02,.05,.012,x,1.64,-.3,STEEL))],
- ring(.11,.012,.25,1.65,-.29,BLACK),ring(.1,.012,.25,1.65,-.275,BLACK),ring(.08,.01,.52,1.62,-.29,ORANGE),
- b(.05,.3,.012,.75,1.4,-.3,STEEL),b(.12,.05,.03,.75,1.68,-.3,STEEL,.006),
+ *[q for i in range(6) for q in made(("driver_red","driver_amber","driver_green")[i%3],-.8+i*.075,1.46,-.3,kit="service_things")],
+ *made("pliers_red",-.22,1.46,-.303,kit="service_things"),*made("pliers_blue",-.08,1.46,-.303,kit="service_things"),
+ *made("coil_black",.22,1.55,-.29,kit="service_things"),*made("coil_tan",.36,1.57,-.29,kit="service_things"),*made("coil_red",.51,1.54,-.29,kit="service_things"),
+ *made("spanner_long",.64,1.43,-.305,kit="service_things"),*made("hammer_hung",.77,1.38,-.298,kit="service_things"),
  # below: boxes of tubes
  *[q for i,x in enumerate((-.7,-.4,-.1)) for q in (*carton(.26,.2,.28,x,.25,-.02,0,"rust" if i==2 else None,i),hit(.26,.2,.3,x,.25,-.02))],*carton(.24,.16,.26,-.55,.45,-.02,4,"white"),s(.4,.3,.36,.5,.25,0,TEAL,.02),b(.14,.02,.03,.5,.56,0,"chrome",.006)]
 

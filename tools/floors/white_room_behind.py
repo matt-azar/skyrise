@@ -1,6 +1,6 @@
 """The staff's side: the gallery behind the mirror, the stores and the drawing office."""
 from floor_kit import *
-from made_things import carton, file_box, nearest_cover, standing_book
+from made_things import made, carton, file_box, nearest_cover, standing_book
 
 DARK, MID, PALE, GOLD = "#3a464e r0.55", "#56656e r0.5", "#98a5a8 r0.6", "#b89c62 r0.35 m0.35"
 WHITE, TOP, WARM, COOL = "#e6e8e0 r0.45", "#b7c1c1 r0.55", "#ffdcae", "#cfe2f2"
@@ -71,7 +71,7 @@ KINDS = {
                                sph(0.13, 0.09, 0.13, 0, HANG - 0.015, 0, "#fff0d4 g3", sides=12)], merge=True),
     "wr_behind_locker": prop([s(0.5, 1.95, 0.42, 0, 0, 0, MID, r=0.012), b(0.45, 1.8, 0.012, 0, 0.09, 0.212, DARK, r=0.005), *[b(0.26, 0.012, 0.01, 0, 1.6 + i * 0.045, 0.221, PALE) for i in range(4)],
                               *[b(0.02, 0.1, 0.03, x, 0.95, 0.226, GOLD, r=0.006) for x in (-0.17, 0.17)]], merge=True),
-    "wr_behind_bench": prop([s(1.7, 0.05, 0.36, 0, 0.55, 0, "#4b6a72 r0.85", r=0.02), *[leg(x, z, 0.55, PALE, 0.035) for x in (-0.78, -0.26, 0.26, 0.78) for z in (-0.13, 0.13)]],
+    "wr_behind_bench": prop([s(1.7, 0.05, 0.36, 0, 0.55, 0, "none"), *made("long_bench", 0, 0, 0, kit="service_things")],
                              seats=[{"at": [x, 0.6, 0], "size": [0.6, 1.0, 0.5]} for x in (-0.5, 0.5)]),
     # The drawing office.
     "wr_behind_drafting": prop([

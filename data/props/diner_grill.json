@@ -467,7 +467,7 @@
       {"size": [1.004, 0.03, 0.024], "at": [6.84, 1.1, 13.742], "material": "#c4202b r0.3", "solid": false},
       {"size": [1.002, 0.06, 0.02], "at": [6.84, 1.035, 13.742], "material": "#3fb5ac r0.35", "solid": false}
     ]},
-    "diner_grill_fridge": {"merge": true, "script": "res://game/props/hinged.gd", "lods": true, "boxes": [
+    "diner_grill_fridge": {"merge": true, "script": "res://game/props/hinged_framed.gd", "lods": true, "boxes": [
       {"size": [0.66, 1.92, 0.64], "at": [0, 0, 0.32], "material": "none"},
       {"size": [0.03, 1.82, 0.64], "at": [-0.315, 0.1, 0.32], "material": "#f4f1e8 r0.4"},
       {"size": [0.03, 1.82, 0.64], "at": [0.315, 0.1, 0.32], "material": "#f4f1e8 r0.4"},

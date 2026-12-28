@@ -230,11 +230,7 @@ def parlor_chair(x, z, yaw, small=1.0, pushed=0.0):
 
 def tea_table(chairs, r=0.36, h=0.74, small=1.0):
     """A little round table on one iron leg, under a cloth that has been washed too often."""
-    cloth, trim = "#c9bda0 r0.98", "#9c5a4c r0.98"
-    drop = 0.24 * small
-    parts = [ # Few sides, so it hangs in folds
-        lathe([[r + 0.075, 0], [r + 0.05, drop * 0.45], [r + 0.022, drop - 0.02], [r + 0.008, drop - 0.004], [r - 0.01, drop], [0, drop]], 0, h - drop, 0, cloth, sides=15),
-        lathe([[r + 0.0745, 0.018], [r + 0.071, 0.034]], 0, h - drop, 0, trim, sides=15), lathe([[r + 0.0675, 0.044], [r + 0.0655, 0.05]], 0, h - drop, 0, trim, sides=15),
+    parts = [
         cyl(r * 1.9, 0.02, 0, h - 0.035, 0, WOOD),
         cyl(0.05, h - 0.03, 0, 0, 0, RUSTY["cream"]), hit(r * 1.5, h, r * 1.5, 0, 0, 0)]
     for i in range(3):
@@ -245,7 +241,8 @@ def tea_table(chairs, r=0.36, h=0.74, small=1.0):
         x, z = away * sin(radians(yaw)), away * cos(radians(yaw))
         parts += parlor_chair(x, z, yaw + 180, small)
         seats.append({"at": [rn(x), rn(0.475 * small), rn(z)], "yaw": yaw + 180, "size": [0.42, 0.9, 0.42]})
-    return prop(parts, merge=True, seats=seats)
+    cloth = f"res://art/models/pier_cloth_{round(r * 100)}/pier_cloth_{round(r * 100)}.gltf"
+    return prop(parts, merge=True, seats=seats, models=[{"scene": cloth, "at": [0, 0, 0]}])
 
 
 def shelf(length):

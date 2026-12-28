@@ -168,7 +168,9 @@ def shelves():
                 for _ in range(n):
                     if x + w > stop_:
                         break
-                    q += [b(w - .002, h, d, x + w / 2, y, D / 2 - .03 - d / 2, c), b(w - .001, .012, .003, x + w / 2, y + h * .78, D / 2 - .0295, BRASS)]
+                    front, cx = D / 2 - .03, x + w / 2 # A spine standing over the pages, which show from above, and a gilt band
+                    q += [b(w - .002, h, .006, cx, y, front - .003, c), b(w - .005, h - .009, d - .012, cx, y, front - .006 - (d - .012) / 2, "#e4d8bc r0.9"),
+                          b(w - .001, .012, .003, cx, y + h * .78, front - .0005, BRASS)]
                     x += w
             if end - stop_ > .2:
                 q += [b(.17, .03, .22, end - .12, y + i * .03, 0, pick.choice(colors), r=.004) for i in range(3)]
@@ -222,6 +224,7 @@ def walls_():
     q += [tube([[0, 0, 0], [.12 * math.sin(a), .02, .12 * math.cos(a)], [.17 * math.sin(a), .1, .17 * math.cos(a)]], .01, "#3c2415 r0.4", 0, 1.64, 0) for a in (0, 1.571, 3.142, 4.712)]
     q += cloth("coat_white", 0, 1.735, .2) + made("basement_fedora_gray", 0, 1.745, -.03, 25, tip=(-14, 5), kit="basement_fedora_gray")
     add("coats", q, "coats", lods=True)
+    whole(kinds["hospital_consulting_coats"], "basement_fedora_gray")
     q = [q2 for i in range(12) for q2 in (b(.05, .5, .14, -.55 + i * .1, .1, 0, ENAMEL, r=.022),)] + [cyl(.045, 1.24, 0, .13, 0, ENAMEL, turn=[0, 0, 90]), b(.05, .1, .1, -.5, 0, 0, ENAMEL, r=.01), b(.05, .1, .1, .5, 0, 0, ENAMEL, r=.01), cyl(.03, .3, .67, 0, 0, STEEL), cyl(.06, .03, .67, .3, 0, COBALT), hit(1.3, .62, .16, 0, 0, 0)]
     add("radiator", q, "radiator")
     q = [lathe([[0, 0], [.11, 0], [.13, .3], [.135, .3], [.125, .3], [.105, .01], [0, .01]], 0, 0, 0, ENAMEL), hit(.24, .3, .24, 0, 0, 0), sph(.08, .07, .08, .02, .02, .01, PAPER, 6)]

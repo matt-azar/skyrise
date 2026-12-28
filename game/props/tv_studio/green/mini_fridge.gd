@@ -17,6 +17,9 @@ func _init() -> void:
 func _ready() -> void:
 	_glow = lamp(at + Vector3(0, door.y * 0.35, -0.1), Color("eaf2ff"), 0.0, 1.2)
 	super()
+	dress_door("chrome", 0.04)
+	var face := door.z / 2.0 + 0.008
+	rounded(Vector3(0.12, 0.035, 0.008), 0.003, Vector3(-door.x / 2.0, door.y / 2.0 - 0.14, face), "#efe6d2 r0.3", _hinge)
 	for i: int in 5:
 		var soda := Snack.new() as Prop
 		soda.set(&"item", "soda")

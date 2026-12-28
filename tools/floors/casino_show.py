@@ -4,7 +4,7 @@ The stage is one prop, `show_stage`, whose middle stands under the proscenium at
 (game/props/casino/show_stage.gd) uses the same measures: the deck is 0.75 high and the opening 8.1 wide.
 """
 from casino_kit import *
-from made_things import stored
+from made_things import made, stored
 
 SX, SZ, DECK = -14.6, -7.2, 0.75
 TOP, OLD_CREAM, ROSE_PAPER = 5.2, "#cdbb93 r0.8", "#a85f5c r0.85"
@@ -283,8 +283,7 @@ def spot():
 
 
 def dimmer():
-    return [s(1.1, 1.85, 0.24, 0, 0, 0, "#39424a r0.4 m0.4", 0.02), b(1.0, 1.1, 0.02, 0, 0.7, 0.125, "#1c2228 r0.4", 0.008), b(1.0, 0.45, 0.02, 0, 0.12, 0.125, "#2a323a r0.5", 0.008),
-            *[b(0.028, 0.5, 0.006, -0.36 + i * 0.24, 0.96, 0.136, CHROME) for i in range(4)], *[b(0.9, 0.012, 0.008, 0, 0.2 + i * 0.06, 0.134, INK) for i in range(5)], b(1.12, 0.03, 0.26, 0, 1.85, 0, GOLD)]
+    return [s(1.1, 1.85, 0.24, 0, 0, 0, "none"), *made("dimmer_cabinet", 0, 0, 0, kit="service_things")]
 
 
 def tape():
@@ -379,7 +378,10 @@ def place():
              P("show_stool_dinah", "casino_show_stool", 5.3, -13.7, 180), P("show_makeup_dinah", "casino_show_makeup", 5.2, -14.4, 0, 0.752), P("show_form_dinah", "casino_show_form", 7.2, -13.9, -40, dinah=True),
              P("show_chaise", "casino_show_chaise", 7.35, -11.3, -90), P("show_screen", "casino_show_screen", 3.4, -13.2, 30), P("show_wig_shelf", "casino_show_ledge", 3.3, -14.6),
              doc("telegram_1", 4.75, -14.32, 0.752, 12, "telegram_marlowe"), doc("dinah", 7.3, -11.75, 0.485, -70, "dinah")]
-    PROPS["casino_show_ledge"] = prop([s(0.95, 0.03, 0.3, 0, 0.92, 0, WALNUT), b(0.03, 0.14, 0.24, -0.4, 0.78, -0.03, BRASS), b(0.03, 0.14, 0.24, 0.4, 0.78, -0.03, BRASS)])
+    PROPS["casino_show_ledge"] = prop([s(0.95, 0.03, 0.3, 0, 0.92, 0, WALNUT, r=0.012), b(0.93, 0.05, 0.02, 0, 0.87, -0.14, WALNUT, r=0.006),
+        tube([[-0.45, 0.962, 0.12], [0.45, 0.962, 0.12]], 0.007, BRASS), *[tube([[x, 0.95, 0.12], [x, 0.962, 0.12]], 0.006, BRASS) for x in (-0.45, 0.45)],
+        *[tube([[x, 0.76, -0.14], [x, 0.8, -0.08], [x, 0.87, -0.06], [x, 0.91, 0.02], [x, 0.915, 0.1]], 0.011, BRASS) for x in (-0.4, 0.4)],
+        *[tube([[x, 0.74, -0.14], [x, 0.91, -0.14]], 0.011, BRASS) for x in (-0.4, 0.4)]], merge=True)
     # The balcony and the booth
     up = [P("show_booth_desk", "casino_show_desk", SX, 5.15), P("show_spot_1", "casino_show_spot", -17.5, 4.9, which=0), P("show_spot_2", "casino_show_spot", -11.7, 4.9, which=1),
           P("show_dimmer", "casino_show_dimmer", -19.7, 7.2, 90), P("show_tape", "casino_show_tape", -19.6, 9.2, 90), doc("cues_booth", -13.75, 5.1, 0.76, 0, "cue_sheet"), doc("booth_note", -13.5, 5.3, 0.76, 15, "booth_note"), P("show_side_table", "casino_show_side", -13.62, 5.15)]

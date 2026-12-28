@@ -270,10 +270,25 @@
       {"size": [0.12, 0.1, 0.08], "at": [2.75, 0.3, 0.03], "material": "#c83c4c r0.4", "solid": false, "shape": "sphere", "sides": 10}
     ]},
     "mall_bench": {"merge": true, "seats": [{"at": [-0.62, 0.46, 0], "size": [0.6, 0.8, 0.6]}, {"at": [0, 0.46, 0], "size": [0.6, 0.8, 0.6]}, {"at": [0.62, 0.46, 0], "size": [0.6, 0.8, 0.6]}], "boxes": [
-      {"size": [1.9, 0.1, 0.5], "at": [0, 0.36, 0], "material": "wood", "radius": 0.03},
-      {"size": [0.16, 0.36, 0.42], "at": [-0.7, 0, 0], "material": "tile_teal"},
-      {"size": [0.16, 0.36, 0.42], "at": [0.7, 0, 0], "material": "tile_teal"},
-      {"size": [1.94, 0.03, 0.54], "at": [0, 0.33, 0], "material": "#ccd6de r0.3 m0.5", "solid": false}
+      {"size": [1.9, 0.1, 0.5], "at": [0, 0.36, 0], "material": "none", "radius": 0.03},
+      {"size": [0.16, 0.36, 0.42], "at": [-0.7, 0, 0], "material": "none"},
+      {"size": [0.16, 0.36, 0.42], "at": [0.7, 0, 0], "material": "none"},
+      {"size": [1.96, 0.04, 0.098], "at": [0, 0.42, -0.18], "material": "wood", "solid": false, "radius": 0.012},
+      {"size": [1.96, 0.04, 0.098], "at": [0, 0.42, -0.06], "material": "wood", "solid": false, "radius": 0.012},
+      {"size": [1.96, 0.04, 0.098], "at": [0, 0.42, 0.06], "material": "wood", "solid": false, "radius": 0.012},
+      {"size": [1.96, 0.04, 0.098], "at": [0, 0.42, 0.18], "material": "wood", "solid": false, "radius": 0.012},
+      {"size": [1.684, 0.427, 0.484], "at": [0, 0, 0], "material": "#26282e r0.4 m0.6", "radius": 0.022, "solid": false, "shape": "tube", "points": [[-0.82, 0, 0.22], [-0.82, 0.3, 0.16], [-0.82, 0.405, 0.2], [-0.82, 0.405, -0.2], [-0.82, 0.3, -0.16], [-0.82, 0, -0.22]], "sides": 8},
+      {"size": [1.664, 0.112, 0.404], "at": [0, 0, 0], "material": "#26282e r0.4 m0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[-0.82, 0.1, -0.19], [-0.82, 0.1, 0.19]], "sides": 6},
+      {"size": [0.044, 0.427, 0.484], "at": [0, 0, 0], "material": "#26282e r0.4 m0.6", "radius": 0.022, "solid": false, "shape": "tube", "points": [[0, 0, 0.22], [0, 0.3, 0.16], [0, 0.405, 0.2], [0, 0.405, -0.2], [0, 0.3, -0.16], [0, 0, -0.22]], "sides": 8},
+      {"size": [0.024, 0.112, 0.404], "at": [0, 0, 0], "material": "#26282e r0.4 m0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0, 0.1, -0.19], [0, 0.1, 0.19]], "sides": 6},
+      {"size": [1.684, 0.427, 0.484], "at": [0, 0, 0], "material": "#26282e r0.4 m0.6", "radius": 0.022, "solid": false, "shape": "tube", "points": [[0.82, 0, 0.22], [0.82, 0.3, 0.16], [0.82, 0.405, 0.2], [0.82, 0.405, -0.2], [0.82, 0.3, -0.16], [0.82, 0, -0.22]], "sides": 8},
+      {"size": [1.664, 0.112, 0.404], "at": [0, 0, 0], "material": "#26282e r0.4 m0.6", "radius": 0.012, "solid": false, "shape": "tube", "points": [[0.82, 0.1, -0.19], [0.82, 0.1, 0.19]], "sides": 6},
+      {"size": [1.976, 0.668, 0.436], "at": [0, 0, 0], "material": "brass", "radius": 0.018, "solid": false, "shape": "tube", "points": [[-0.97, 0.4, 0.2], [-0.97, 0.63, 0.19], [-0.97, 0.65, -0.14], [-0.97, 0.4, -0.2]], "sides": 8},
+      {"size": [0.06, 0.028, 0.36], "at": [-0.97, 0.655, 0.02], "material": "wood", "solid": false, "radius": 0.012},
+      {"size": [1.968, 0.414, 0.428], "at": [0, 0, 0], "material": "#26282e r0.4 m0.6", "radius": 0.014, "solid": false, "shape": "tube", "points": [[-0.97, 0.4, 0.2], [-0.82, 0.4, 0.2]], "sides": 6},
+      {"size": [1.976, 0.668, 0.436], "at": [0, 0, 0], "material": "brass", "radius": 0.018, "solid": false, "shape": "tube", "points": [[0.97, 0.4, 0.2], [0.97, 0.63, 0.19], [0.97, 0.65, -0.14], [0.97, 0.4, -0.2]], "sides": 8},
+      {"size": [0.06, 0.028, 0.36], "at": [0.97, 0.655, 0.02], "material": "wood", "solid": false, "radius": 0.012},
+      {"size": [1.968, 0.414, 0.428], "at": [0, 0, 0], "material": "#26282e r0.4 m0.6", "radius": 0.014, "solid": false, "shape": "tube", "points": [[0.97, 0.4, 0.2], [0.82, 0.4, 0.2]], "sides": 6}
     ]},
     "mall_hall_poster": {"script": "res://game/props/mall/hall_poster.gd", "boxes": [
       {"size": [1.12, 1.62, 0.03], "at": [0, -0.81, 0.012], "material": "#1d1f24 r0.4", "solid": false},

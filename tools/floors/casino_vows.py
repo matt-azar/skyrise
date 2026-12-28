@@ -86,7 +86,13 @@ PROPS["casino_vows_service"] = prop(heart_panel, script=SCRIPT + "service", merg
 PROPS["casino_vows_pew"] = prop([
     s(1.7, .06, .44, 0, .4, .02, WHITE, r=.02), b(1.64, .05, .4, 0, .455, .03, "#2fa39b r0.8", r=.02), s(1.7, .5, .05, 0, .48, -.2, WHITE, r=.02), b(1.72, .05, .08, 0, .97, -.2, WALNUT, r=.02),
     *[s(.06, .86, .5, x, 0, 0, WHITE, r=.025) for x in (-.85, .85)],
-    *[prism(heart(.2), .015, x * .885, .55, 0, ROSE_PAINT, turn=[0, 90, 0]) for x in (-1, 1)]],
+    *[prism(heart(.2), .015, x * .885, .55, 0, ROSE_PAINT, turn=[0, 90, 0]) for x in (-1, 1)],
+    # Raised panels on the back, a book rail behind, carved ends and a kneeler
+    *[b(.5, .3, .014, x, .56, -.232, WHITE, r=.006) for x in (-.54, 0, .54)], *[b(.4, .2, .008, x, .61, -.243, "#f6dce0 r0.6", r=.003) for x in (-.54, 0, .54)],
+    *[b(.014, .42, .012, x, .53, -.172, WALNUT) for x in (-.27, .27)],
+    b(1.64, .018, .08, 0, .66, -.275, WALNUT, r=.006), b(1.64, .05, .014, 0, .66, -.312, WALNUT, r=.004),
+    *[cyl(.11, .064, x, .815, .19, WALNUT, turn=[0, 0, 90]) for x in (-.85, .85)], *[b(.072, .03, .5, x, .855, -.02, WALNUT, r=.012) for x in (-.85, .85)],
+    b(1.6, .04, .13, 0, .1, -.34, "#c9566a r0.85", r=.018), *[tube([[x, .02, -.2], [x, .09, -.34]], .012, BRASS) for x in (-.7, .7)]],
     seats=[{"at": [x, .5, .04], "size": [.75, 1, .46]} for x in (-.42, .42)], merge=True)
 PROPS["casino_vows_runner"] = prop([b(1.3, .008, 6.6, 0, .006, 0, "#efe6d3 r1"), *[b(.03, .009, 6.6, x, .006, 0, GOLD) for x in (-.6, .6)]], merge=True)
 PROPS["casino_vows_rug"] = prop([b(8.36, .006, 9.6, 0, 0, 0, CARPET_TEAL)])

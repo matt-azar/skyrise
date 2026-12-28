@@ -42,7 +42,11 @@ WALLS=[
 ]
 PROPS={
  "radio_air":prop([],script="radio/air"),
- "radio_monitor":prop([b(.3,.44,.26,0,0,0,"radio_walnut",.012),cyl(.19,.02,0,.1,.13,"#1a1614 r0.8",turn=[90,0,0]),cyl(.07,.02,0,.33,.13,"#c9b48a r0.4 m0.4",turn=[90,0,0]),b(.05,.12,.12,0,.16,-.17,"metal_dark")],script="radio/monitor"),
+ "radio_monitor":prop([b(.3,.44,.26,0,0,0,"radio_walnut",.012),cyl(.19,.02,0,.1,.13,"#1a1614 r0.8",turn=[90,0,0]),cyl(.07,.02,0,.33,.13,"#c9b48a r0.4 m0.4",turn=[90,0,0]),b(.05,.12,.12,0,.16,-.17,"metal_dark"),
+  *[lathe([[r,0],[r+.014,0],[r+.01,.014],[r+.003,.014],[r,0]],0,y,z,m,32,turn=[90,0,0]) for r,y,z,m in ((.094,.103,.14,"chrome"),(.032,.333,.14,"chrome"))],
+  lathe([[0,.012],[.022,.008],[.03,0],[0,0]],0,.104,.15,"#2c2826 r0.5",24,turn=[90,0,0]),
+  *[b(.004,.004,.004,x,y,.132,"chrome",.001) for x in (-.125,.125) for y in (.015,.42)],b(.07,.016,.004,0,.045,.132,"#c9b48a r0.4 m0.4",.001),
+  *[cyl(.035,.012,x,-.012,0,"#1a1614 r0.8") for x in (-.11,.11)]],script="radio/monitor"),
 }
 PLACES=[P("air","radio_air",-14,-1),
  P("monitor_lobby_w","radio_monitor",-7.7,6.6,90,2.6),P("monitor_lobby_e","radio_monitor",7.7,12.5,-90,2.6),
