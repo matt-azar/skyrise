@@ -85,7 +85,7 @@ def _linings(number):
               P(f"b{number}_lining_last", "inferno_flight_last", sign * (7 + WIDE / 2), FOOT + RUN, 90))
 
 
-BRONZE, BRIGHT, PLASTER = "#7a5c3a r0.42 m0.7", "hotel_brass", "#a89d88 r0.85"
+BRONZE, BRIGHT, PLASTER = "#7a5c3a r0.42 m0.5", "#c99c58 r0.38 m0.45", "#a89d88 r0.85"
 
 
 def _lining(inner=0, head=True, foot=0.0):
@@ -101,6 +101,9 @@ def _lining(inner=0, head=True, foot=0.0):
         parts.append(prism(outline, STRING, 0, 0, z * (STEPS + STRING) / 2, BRONZE))
         parts.append(prism(line, .012, 0, 0, z * (STEPS / 2 + STRING + .004), BRIGHT))
     parts.append(prism([[at(0, .025), 0], [at(0, .002), 0], [RUN - .006, under(RUN - .006, .002)], [RUN - .006, under(RUN - .006, .025)]], STEPS, 0, 0, 0, PLASTER))
+    for i in range(28): # The edge of each step.
+        x, y = i * RUN / 27 - (.003 if i == 27 else 0), (i + 1) * 5.0 / 28
+        parts.append(b(.045, .012, STEPS - .01, x + .0185, y - .009, 0, BRIGHT))
     angle = math.degrees(math.atan(slope))
     for i in range(1, 6): # Ribs across, and one along the middle.
         x = at(0, .025) + (RUN - at(0, .025)) * i / 6

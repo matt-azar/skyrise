@@ -356,6 +356,7 @@ PLACES += [P("b11_settee_1", "hotel_bench", -12.7, 6.1, 90), P("b11_palm_1", "ho
 LIGHTS += [*[Lt(f"b11_walk_{i}", x, z, 2.7, (.1, .1), e, 8.5, WARM, panel=False) for i, (x, z, e) in enumerate(((-11.6, 8.5, 1.0), (-11.6, 18.1, 1.0), (11.6, 8.5, .95), (0, 24.6, 1.0)))],
            Lt("b11_lovers_light", 14.3, 24.6, 3.3, (.1, .1), 1.3, 5.0, WARM, panel=False), Lt("b11_dusk", 0, 15, 4.4, (.1, .1), 2.6, 15, VIOLET, panel=False), Lt("b11_lift", 0, 3.6, 3.4, (.1, .1), .9, 7, WARM, panel=False), Lt("b11_way", 9.4, 21.4, 3.2, (.1, .1), 1.9, 7.5, WARM, panel=False)]
 
+LIGHTS += [Lt(f"b11_fill_{i + 1}", x, z, y, (.1, .1), e, r, WARM, panel=False) for i, (x, z, y, e, r) in enumerate(((-15.6, 25.0, 2.8, 0.8, 5.5), (-10.0, 22.6, 3.0, 0.6, 6),))] # Weak ones between the lamps, so that no corner is black.
 VIEWS = [("arrive", (-6.0, 10.9), 90, -4), ("north", (-9.6, 10.9), 25, -3), ("walk", (-9.6, 12.5), 172, -5), ("walk_2", (-9.8, 19.0), 195, -4), ("door", (-11.0, 13.2), 90, -4), ("whirl", (-7.6, 22.0), -48, -6),
          ("south", (-9.0, 24.4), 268, -4), ("south_shaft", (2.6, 23.2), 10, -10), ("way", (7.0, 24.4), 285, -4), ("lovers", (13.2, 23.6), 225, -14), ("corner", (9.0, 22.2), 235, -4), ("east", (9.6, 21.0), 6, -3), ("lift", (0, 6.4), 0, -2), ("suite", (-10.4, .4), 32, -8), ("bath", (10.4, .4), -36, -10),
          ("above", (-6.6, 6.6), 218, -32, 6.67), ("below", (4.0, 6.6), 160, 28, -3.3)]

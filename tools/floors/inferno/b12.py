@@ -465,6 +465,7 @@ shader_parameter/wood_rough = ExtResource("4")
 shader_parameter/lamps = PackedVector4Array({", ".join(str(rn(v)) for lamp in _lamps for v in lamp)})
 """)
 
+LIGHTS += [Lt(f"b12_fill_{i + 1}", x, z, y, (.1, .1), e, r, CANDLE, panel=False) for i, (x, z, y, e, r) in enumerate(((-15.8, 20.0, 2.4, 1.5, 6.5), (14.4, 26.6, 2.4, 1.1, 6.5), (8.8, 21.6, 3.0, 0.8, 6), (0, 24.6, 3.2, 0.5, 6),))] # Weak ones between the lamps, so that no corner is black.
 VIEWS = [("arrive", (6.4, 10.9), -100, -5), ("table", (10.6, 4.2), 218, -10), ("walk", (9.6, 10.6), 184, -4), ("feast", (11.9, 9.6), -112, -17), ("wet", (9.4, 17.6), 28, -20), ("south", (9.4, 24.6), 88, -4), ("south_table", (3.6, 24.9), 140, -13), ("hound", (-8.6, 24.9), 92, 2), ("hound_near", (-11.7, 23.6), 125, 10), ("kitchen", (-15.4, 24.0), 130, -4),
          ("way", (-8.6, 24.8), 20, -8), ("west", (-9.6, 21.0), 12, -4), ("curtain", (2.0, 6.4), 184, -6), ("curtain_south", (-2.5, 23.6), -12, -8), ("lift", (0, 6.8), 0, 0), ("ceiling", (-10.4, 13.0), 150, 34), ("store", (-13, .3), 0, -8), ("two", (13.6, .4), 10, -14),
          ("above", (-6.6, 6.6), 218, -32, 6.67), ("below", (4.0, 6.6), 160, 28, -3.3)]
