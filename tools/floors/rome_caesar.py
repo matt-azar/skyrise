@@ -201,6 +201,11 @@ def cage():
     return prop(parts, script=S + "chickens", merge=True)
 
 
+def oval(wide, high, count=28, closed=False):
+    """An ellipse standing on y=0."""
+    return [[wide * math.cos(math.tau * i / count), high + high * math.sin(math.tau * i / count)] for i in range(count + int(closed))]
+
+
 def ox():
     """A clay ox on a table, hollow, with a door in its side."""
     c = "#a5613c r0.85"
@@ -209,7 +214,10 @@ def ox():
              b(0.21, 0.14, 0.13, -0.38, 0.98, 0, c, turn=[0, 0, 28], r=0.055), sph(0.09, 0.09, 0.1, -0.47, 0.94, 0, c, sides=12), sph(0.13, 0.13, 0.14, -0.31, 1.04, 0, c, sides=14),
              *[tube([[0, 0, 0], [-0.01, 0.03, m * 0.07], [-0.03, 0.09, m * 0.1]], 0.012, "#e6dcc4 r0.5", -0.33, 1.14, m * 0.03) for m in (-1, 1)], *[sph(0.05, 0.03, 0.09, -0.29, 1.12, m * 0.1, c, sides=8) for m in (-1, 1)],
              *[lathe([[0.05, 0], [0.04, 0.02], [0.034, 0.08], [0.055, 0.16]], x, 0.8, z, c, sides=12) for x in (-0.19, 0.19) for z in (-0.075, 0.075)], tube([[0, 0.13, 0], [0.05, 0.1, 0], [0.055, 0.0, 0]], 0.009, c, 0.29, 0.92, 0),
-             b(0.4, 0.27, 0.06, 0, 0.83, 0.11, c, r=0.02), *[b(0.4, 0.03, 0.09, 0, y, 0.153, c, r=0.008) for y in (0.823, 1.068)], *[b(0.026, 0.27, 0.09, x, 0.825, 0.153, c, r=0.008) for x in (-0.187, 0.187)], b(0.35, 0.22, 0.012, 0, 0.85, 0.146, "#3a1d12 r0.95"),
+             # The flank is cut in an oval: a dark hollow inside a rolled edge that swells out of the belly.
+             prism(oval(0.185, 0.115), 0.012, 0, 0.83, 0.14, "#3a1d12 r0.95"),
+             *[tube([[x * wide, 0.945 + (y - 0.115) * wide - 0.83, 0] for x, y in oval(0.19, 0.115, closed=True)], thick, c, 0, 0.83, z) for wide, z, thick in ((1.04, 0.112, 0.022), (1.03, 0.142, 0.019), (1.01, 0.172, 0.014))],
+             tube([[0.0, 0.0, 0], [-0.05, 0.05, 0], [-0.1, 0.11, 0]], 0.062, c, -0.24, 0.94, 0),
              # Eyes, nostrils and a mouth, hooves, the dewlap's folds, and the painted harness of an offering.
              *[sph(0.022, 0.022, 0.022, -0.4, 1.085, m * 0.058, "#e6dcc4 r0.5", sides=8) for m in (-1, 1)], *[sph(0.012, 0.012, 0.012, -0.408, 1.09, m * 0.066, "#1c1208 r0.3", sides=8) for m in (-1, 1)],
              *[sph(0.018, 0.012, 0.012, -0.508, 0.99, m * 0.022, "#3a1d12 r0.95", sides=8) for m in (-1, 1)], tube([[-0.492, 0.965, -0.04], [-0.515, 0.962, 0], [-0.492, 0.965, 0.04]], 0.004, "#3a1d12 r0.95"),

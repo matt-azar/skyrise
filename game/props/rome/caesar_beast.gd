@@ -33,8 +33,13 @@ func _ready() -> void:
 	_station.began.connect(_start)
 	_station.finished.connect(_close)
 	_lid = pivot(Vector3(0, 0.845, 0.206))
-	rounded(Vector3(0.36, 0.23, 0.016), 0.006, Vector3(0, 0.115, 0), "#a5613c r0.85", _lid)
-	tube([Vector3(-0.03, 0.19, 0.01), Vector3(-0.02, 0.19, 0.03), Vector3(0.02, 0.19, 0.03), Vector3(0.03, 0.19, 0.01)] as Array[Vector3], 0.005, "#6b3a20 r0.8", _lid)
+	# The piece cut from the flank, swelling a little like the belly it came from.
+	for layer: Array in [[1.0, 0.0], [0.86, 0.008], [0.62, 0.014]]:
+		var points := PackedVector2Array()
+		for i: int in 28:
+			points.append(Vector2(cos(TAU * i / 28.0) * 0.176, sin(TAU * i / 28.0) * 0.11) * float(layer[0]))
+		part(Shapes.prism(points, 0.012, Blocks.material("#a5613c r0.85")), Vector3(0, 0.115, layer[1]), _lid)
+	tube([Vector3(-0.03, 0.17, 0.018), Vector3(-0.02, 0.17, 0.038), Vector3(0.02, 0.17, 0.038), Vector3(0.03, 0.17, 0.018)] as Array[Vector3], 0.005, "#6b3a20 r0.8", _lid)
 	for i: int in PARTS.size():
 		var organ := pivot(PLACES[i])
 		_shape(i, organ)
