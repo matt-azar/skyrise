@@ -436,14 +436,24 @@ def ladder():
     return m
 
 
+def off_the_walls(m):
+    """Lifts what lies in the plane of the shell's walls 8 mm off them, or the two flicker."""
+    for ps in m.parts.values():
+        for p in ps:
+            for axis, wall in ((2, 28.9), (2, -4.9), (0, 17.9), (0, -17.9)):
+                flat = np.abs(p[0][:, axis] - wall) < 1.5e-3
+                p[0][flat, axis] = wall - .008 * np.sign(wall)
+    return m
+
+
 if __name__ == "__main__":
     texel = .25
     for name, m in nave().items():
-        write("nave_east_" + name, {name: m}, texel=texel, folder=FOLDER)
+        write("nave_east_" + name, {name: off_the_walls(m)}, texel=texel, folder=FOLDER)
         write("nave_west_" + name, {name: Mesh().placed(m, basis=MIRROR)}, texel=texel, folder=FOLDER)
         print("nave", name, m.triangles())
     for name, m in {"aisle_south": south_aisle(), "ceiling": ceiling(), **galleries()}.items():
-        write(name, {name: m}, texel=texel, folder=FOLDER)
+        write(name, {name: off_the_walls(m)}, texel=texel, folder=FOLDER)
         print(name, m.triangles())
     for name, m in {"stage": stage(), "chair": chair(), "ladder": ladder(), "lanes_east": lanes(), "lanes_west": Mesh().placed(lanes(1.6), basis=MIRROR)}.items():
         write(name, {name: m}, bake=2 if name == "stage" else 3, texel=.1, folder=FOLDER)

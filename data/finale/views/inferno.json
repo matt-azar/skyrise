@@ -47,7 +47,7 @@
   {"name": "inferno_b14_lobby", "level": -14, "finale": true, "next": true, "at": [0, 1.67, 6.2], "yaw": 0, "pitch": 0},
   {"name": "inferno_b14_cubicles", "level": -14, "finale": true, "next": true, "at": [4.4, 1.67, 3.4], "yaw": 335, "pitch": -8},
   {"name": "inferno_b14_alcove", "level": -14, "finale": true, "next": true, "at": [9.9, 1.67, 3.4], "yaw": 2, "pitch": -6},
-  {"name": "inferno_b14_alcove_west", "level": -14, "finale": true, "next": true, "at": [-9.7, 1.67, 2.6], "yaw": 0, "pitch": -8},
+  {"name": "inferno_b14_alcove_west", "level": -14, "finale": true, "next": true, "at": [-10.2, 1.67, 2.9], "yaw": 335, "pitch": -10},
   {"name": "inferno_b14_above", "level": -14, "finale": true, "next": true, "at": [-7.45, 6.67, 18.5], "yaw": 275, "pitch": -22},
   {"name": "inferno_b14_pour", "level": -14, "finale": true, "next": true, "at": [3.0, 1.67, 9.6], "yaw": 20, "pitch": -20},
   {"name": "inferno_b14_down", "level": -14, "finale": true, "next": true, "at": [-5.8, 6.6, 20.0], "yaw": 150, "pitch": -32},

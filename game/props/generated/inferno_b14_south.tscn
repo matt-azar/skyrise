@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 0bcf69010574959f8bd42a86dbc7f6db as a418043a136c625db6a33b22e88acc9d
+; built from f7c51af674c26e24459c0087ac0e74ab as a418043a136c625db6a33b22e88acc9d
 
 [ext_resource type="PackedScene" path="res://art/models/inferno_b14/aisle_south.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/inferno_b14/gallery_south.glb" id="ext_2"]

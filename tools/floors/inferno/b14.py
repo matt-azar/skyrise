@@ -116,7 +116,7 @@ PLACES = [
     P("b14_stage", "inferno_b14_stage", -14.5, -1.5, 0), P("b14_chair", "inferno_b14_chair", 12.6, 16.1, -62),
     P("b14_cubicles_east", "inferno_b14_cubicles", 4.95, 1.42), P("b14_cubicles_west", "inferno_b14_cubicles", -4.95, 1.42, first=6),
     P("b14_bench_east", "inferno_b14_bench", 9.3, 1.7, 0, UP), P("b14_bench_west", "inferno_b14_bench", -8.75, -.6, 90, UP), P("b14_bench_south", "inferno_b14_bench", -10.35, 24.2, 90, UP),
-    P("b14_scale", "gym_baths_scale", -9.9, -4.5, 0, UP), P("b14_fountain", "gym_baths_fountain", -8.12, 2.5, 90, UP),
+    P("b14_scale", "gym_baths_scale", -9.9, -4.5, 0, UP), P("b14_fountain", "gym_baths_fountain", -8.31, .85, -90, UP),
     P("b14_towels", "inferno_b14_towels", 9.6, -4.62, 0, UP), P("b14_robe", "inferno_b14_robe", 8.13, -2.6, 90, UP),
 ]
 
@@ -130,5 +130,5 @@ LIGHTS = [
 VIEWS = [
     ("arrive", (7.4, 11.0), 255, -4), ("nave_east", (10.2, 15.0), 215, -7), ("nave_east_north", (10.4, 21.0), 325, -6), ("corner", (9.6, 23.2), 135, -5),
     ("south", (8.6, 24.8), 88, -3), ("aisle", (3.4, 25.4), 118, -9), ("leave", (-3.0, 24.6), 62, -10), ("nave_west", (-10.3, 20.5), 28, -5), ("stage", (-12.3, 5.2), 20, -3, 1.77), ("lobby", (0, 6.2), 0, 0),
-    ("cubicles", (4.4, 3.4), 335, -8), ("alcove", (9.9, 3.4), 2, -6), ("alcove_west", (-9.7, 2.6), 0, -8), ("above", (-7.45, 18.5), 275, -22, 6.67), ("pour", (3.0, 9.6), 20, -20, None), ("down", (-5.8, 20.0), 150, -32, 6.6), ("walk_west", (-9.6, 7.0), 180, -5), ("into", (12.6, 21.0), 20, -14, 1.77),
+    ("cubicles", (4.4, 3.4), 335, -8), ("alcove", (9.9, 3.4), 2, -6), ("alcove_west", (-10.2, 2.9), 335, -10), ("above", (-7.45, 18.5), 275, -22, 6.67), ("pour", (3.0, 9.6), 20, -20, None), ("down", (-5.8, 20.0), 150, -32, 6.6), ("walk_west", (-9.6, 7.0), 180, -5), ("into", (12.6, 21.0), 20, -14, 1.77),
 ]

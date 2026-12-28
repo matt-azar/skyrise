@@ -212,7 +212,7 @@
     {"id": "b14_bench_west", "kind": "inferno_b14_bench", "at": [-8.75, -0.6], "y": 0.15, "yaw": 90, "storey": 4},
     {"id": "b14_bench_south", "kind": "inferno_b14_bench", "at": [-10.35, 24.2], "y": 0.15, "yaw": 90, "storey": 4},
     {"id": "b14_scale", "kind": "gym_baths_scale", "at": [-9.9, -4.5], "y": 0.15, "storey": 4},
-    {"id": "b14_fountain", "kind": "gym_baths_fountain", "at": [-8.12, 2.5], "y": 0.15, "yaw": 90, "storey": 4},
+    {"id": "b14_fountain", "kind": "gym_baths_fountain", "at": [-8.31, 0.85], "y": 0.15, "yaw": -90, "storey": 4},
     {"id": "b14_towels", "kind": "inferno_b14_towels", "at": [9.6, -4.62], "y": 0.15, "storey": 4},
     {"id": "b14_robe", "kind": "inferno_b14_robe", "at": [8.13, -2.6], "y": 0.15, "yaw": 90, "storey": 4}
   ],

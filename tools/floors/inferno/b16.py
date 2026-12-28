@@ -50,7 +50,7 @@ PROPS = {
     "inferno_b16_hall": prop([], script="inferno/b16_hall"),
     "inferno_b16_shell": art("ceiling", "walls"),
     "inferno_b16_channel": art("channel", boxes=rails()),
-    "inferno_b16_deck": prop([*[s(x1 - x0, UP, z1 - z0, (x0 + x1) / 2, 0, (z0 + z1) / 2, "inferno_b16_deck") for x0, z0, x1, z1 in DECKS],
+    "inferno_b16_deck": prop([*[s(x1 - x0 - .01, UP, z1 - z0 - .01, (x0 + x1) / 2, 0, (z0 + z1) / 2, "inferno_b16_deck") for x0, z0, x1, z1 in DECKS],
                               *[b(max(x1 - x0, .06), UP + .01, max(z1 - z0, .06), (x0 + x1) / 2, 0, (z0 + z1) / 2, "hotel_brass") for x0, z0, x1, z1 in ((-8.33, 1.45, -8.27, 23.1), (-8.3, 23.07, -2.7, 23.13), (-1.5, 23.07, 12.3, 23.13))],
                               slope(-8.27, 1.45, -8.27, 23.1, "e"), slope(-8.3, 23.07, -2.7, 23.07, "n"), slope(-1.5, 23.07, 12.3, 23.07, "n"), slope(12.3, 23.1, 12.3, 24.75, "e"), slope(12.3, 24.75, 17.95, 24.75, "n")], merge=True),
     "inferno_b16_wood": art("wood_west_north", "wood_west_middle", "wood_west_south", "wood_south", "wood_north", "wood_east", boxes=[hit(r * 1.8, 2.0, r * 1.8, x, 0, z) for x, z, r in plan.trunks()]),

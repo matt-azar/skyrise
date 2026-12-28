@@ -1,5 +1,5 @@
 [gd_scene format=3]
-; built from 47c21cc5e3b4a0c3ba280c4c74017bb8 as 6f8b74b985685eb724c4bc1564a3fa00
+; built from 779b4eb7edcd2950334388d04a3f566e as 6f8b74b985685eb724c4bc1564a3fa00
 
 [ext_resource type="PackedScene" path="res://art/models/inferno_b14/gallery_west.glb" id="ext_1"]
 [ext_resource type="PackedScene" path="res://art/models/inferno_b14/nave_west_middle.glb" id="ext_2"]

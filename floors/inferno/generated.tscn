@@ -1,5 +1,5 @@
 [gd_scene format=4]
-; built from 8bbf3882c5804ba04fa68952bd45000d as 090647e553eef31d42161992044a457b
+; built from 96154b636d109adecc2d9ba0ca3ea769 as 2131635040d1d23c7bee6bfa46742354
 
 [ext_resource type="Material" path="res://art/materials/basement_brick.tres" id="ext_1"]
 [ext_resource type="Material" path="res://art/materials/basement_concrete.tres" id="ext_2"]
@@ -3283,7 +3283,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -10.
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.9, 25.15, -4.5)
 
 [node name="B14Fountain" parent="Props" unique_id=202733587 instance=ExtResource("ext_16")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8.12, 25.15, 2.5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -8.31, 25.15, 0.85)
 
 [node name="B14Towels" parent="Props" unique_id=753229165 instance=ExtResource("ext_32")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 25.15, -4.62)
