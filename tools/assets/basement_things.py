@@ -24,7 +24,7 @@ SHARED = "art/textures/basement_things"
 WOOLS = {"black": "#2a2a2c", "navy": "#2c3a44", "rust": "#5a2f2a", "green": "#38442f", "tan": "#6e624a", "brown": "#4a3a2c", "olive": "#4e4a30"}
 RED = "#8f2417"
 # The most triangles, by the name or its start, or 1000. 9999 leaves it as it is, for things with thin labels. There are dozens of some of these in a room.
-FACES = {"barrel": 9999, "glove": 600, "shoes": 4800, "candy_tin": 9999, "paper_cups": 9999, "bedding": 1100, "coat": 1900, "suit": 2200, "extinguisher": 9999, "lantern": 1200, "flashlight": 1100, "crate": 9999, "cracker_tin": 500, "money_bag": 700, "ration": 400, "mug": 9999, "plate": 320, "can": 9999, "boots": 800,
+FACES = {"barrel": 9999, "glove": 600, "shoes": 2200, "candy_tin": 9999, "paper_cups": 9999, "bedding": 1100, "coat": 1900, "suit": 2200, "extinguisher": 9999, "lantern": 1200, "flashlight": 1100, "crate": 9999, "cracker_tin": 500, "money_bag": 700, "ration": 400, "mug": 9999, "plate": 320, "can": 9999, "boots": 800,
          "medicine": 9999, "mess_tray": 600, "pan": 600, "oil_can": 700, "wrench": 420, "trunk": 1500, "suitcase": 1100, "cello": 1300, "telephone": 1300, "straw_bale": 1600, "toys": 2000, "washing": 2400, "tree": 6000, "rocking_horse": 3000,
          "canoe": 2400, "rowboat": 2600, "coal_heap": 3000, "boulders": 1800, "mannequin": 2000}
 things: dict = {}
@@ -915,8 +915,8 @@ for _name, _kind, _about, _tint in [("table_radio", "radio", "Table radio", "#1c
 
 # Seen close up on floors and shelves, so they keep far more of the scan than the lost and found's.
 def _pair():
-    finds._shoe(2400, [-0.055, 0, 0])
-    finds._shoe(2400, [0.055, 0, 0.004], True)
+    finds._shoe(1100, [-0.055, 0, 0])
+    finds._shoe(1100, [0.055, 0, 0.004], True)
 
 
 for _color, _tint in (("black", "#2a2320"), ("brown", "#6b4226")):
