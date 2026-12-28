@@ -270,7 +270,6 @@
 			{"size": [0.42, 0.02, 0.03], "at": [0, 0.965, 0.175], "material": "aq_brass", "solid": false, "radius": 0.006},
 			{"size": [0.25, 0.008, 0.33], "at": [0, 1.05, 0.004], "material": "#5b3d22 r0.7", "solid": false, "turn": [28, 0, 0], "radius": 0.003},
 			{"size": [0.1, 0.02, 0.03], "at": [0, 1.123, -0.125], "material": "metal", "solid": false, "turn": [28, 0, 0], "radius": 0.006},
-			{"size": [0.012, 0.14, 0.012], "at": [0.155, 1.04, 0.03], "material": "#b8862c r0.4", "solid": false, "shape": "cylinder", "turn": [118, 0, 12]}
-		]}
+			{"size": [0.012, 0.14, 0.012], "at": [0.155, 0.977, 0.03], "material": "#b8862c r0.4", "solid": false, "shape": "cylinder", "turn": [118, 0, 0]}]}
 	}
 }
