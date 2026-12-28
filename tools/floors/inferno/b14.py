@@ -124,7 +124,7 @@ RED, PALE = "#ff1408", "#bfe0b4"
 LIGHTS = [
     *[Lt(f"b14_red_{side}_{i}", x, z, 1.75, (.2, .2), .85, 9, RED, panel=False) for side, x in (("east", 16.3), ("west", -16.3)) for i, z in enumerate((-1.0, 8.2, 17.4, 26.4))],
     *[Lt(f"b14_red_south_{i}", x, 27.8, 1.75, (.2, .2), .6, 7, RED, panel=False) for i, x in enumerate((3.7,))],
-    *[Lt(f"b14_globe_{i}", x, z, 3.0, (.2, .2), e, r, PALE, panel=False) for i, (x, z, e, r) in enumerate(((9.175, 11.0, .9, 6.5), (9.175, 19.93, .7, 6), (1.85, 24.175, .9, 6.5), (-5.7, 24.0, 1.0, 6.5), (0, 5.4, .8, 7), (-9.175, 15.0, .9, 7)))],
+    *[Lt(f"b14_globe_{i}", x, z, 3.0, (.2, .2), e, r, PALE, panel=False) for i, (x, z, e, r) in enumerate(((9.175, 11.0, .9, 6.5), (9.175, 19.93, .7, 6), (1.85, 24.175, .9, 6.5), (-5.7, 24.0, 1.0, 6.5), (0, 5.4, 1.5, 8.5), (-9.175, 15.0, .9, 7)))],
 ]
 
 VIEWS = [

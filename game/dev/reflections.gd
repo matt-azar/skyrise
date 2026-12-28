@@ -55,9 +55,10 @@ func _floors() -> PackedStringArray:
 
 
 func _level_of(id: String) -> int:
-	for stop: Dictionary in Building.data().stops:
+	for stop: Dictionary in Building.data().stops + Building.finale():
 		if stop.floor == id:
 			return Building.base_of(int(stop.level))
+	push_error("No floor is named %s" % id)
 	return 1
 
 

@@ -440,7 +440,7 @@ FLAMES.append([13.24, .73 + .288, -2.42])
 # Light. The candles light the tables, and the hound has the lamp over the kitchen's doors.
 for name, x, z in (("west_1", -13.2, 7.0), ("west_2", -13.2, 13.8), ("east_1", 13.2, 7.0), ("east_2", 13.2, 13.8), ("south_1", -2.9, 26.4), ("south_2", 3.4, 26.4)):
     LIGHTS.append(Lt(f"b12_{name}", x, z, 1.9, (.1, .1), 1.6 if "south" not in name else 1.1, 8.5, CANDLE, panel=False))
-LIGHTS += [Lt("b12_arrive", 9.2, 17.2, 2.9, (.1, .1), 1.3, 8.0, CANDLE, panel=False), Lt("b12_hound_light", -11.5, 24.7, 2.3, (.1, .1), 2.6, 5.5, CANDLE, panel=False), Lt("b12_hound_back", -16.6, 26.6, 2.6, (.1, .1), .8, 4.5, CANDLE, panel=False), Lt("b12_dresser_light", 15.6, 22.6, 2.3, (.1, .1), 1.0, 6.5, CANDLE, panel=False),
+LIGHTS += [Lt("b12_arrive", 9.2, 17.2, 2.9, (.1, .1), 1.3, 8.0, CANDLE, panel=False), Lt("b12_hound_light", -11.3, 24.5, 2.7, (.1, .1), 4.6, 6.5, CANDLE, panel=False), Lt("b12_hound_back", -16.6, 26.6, 2.6, (.1, .1), .8, 4.5, CANDLE, panel=False), Lt("b12_dresser_light", 14.6, 21.8, 2.3, (.1, .1), 1.6, 6.5, CANDLE, panel=False),
            Lt("b12_way", -8.2, 21.4, 2.9, (.1, .1), 1.9, 8.0, CANDLE, panel=False), Lt("b12_lift", 0, 4.4, 2.7, (.1, .1), 1.6, 9.0, CANDLE, panel=False), Lt("b12_store", -13, -2.0, 2.6, (.1, .1), 1.0, 7.0, CANDLE, panel=False), Lt("b12_two", 13.2, -2.3, 1.5, (.1, .1), 1.0, 6.0, CANDLE, panel=False)]
 
 (R / "data/inferno").mkdir(exist_ok=True)

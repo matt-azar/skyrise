@@ -64,7 +64,7 @@ PLACES = [
     *[P(f"b16_boiler_{i + 1}", "inferno_b16_boiler", plan.FRONT, z, -90, number=i + 1) for i, z in enumerate(plan.BOILERS)],
     P("b16_gauges_west", "inferno_b16_gauges", -5.0, 1.6), P("b16_gauges_east", "inferno_b16_gauges", 5.0, 1.6, first=5),
     P("b16_coal_1", "plant_coal_heap", 11.6, 6.45, 0, size=[1.9, .75, 1.7], shape_seed=3), P("b16_coal_2", "plant_coal_heap", 11.5, 15.45, 0, size=[2.1, .9, 1.8], shape_seed=8), P("b16_coal_3", "plant_coal_heap", 15.6, .1, 0, size=[4.2, 1.7, 3.6], shape_seed=5),
-    *[P(f"b16_lamp_shade_{i}", "plant_lamp_long", x, z, 0, 2.7) for i, (x, z) in enumerate(((-6.4, 24.5), (0, 5.0), (-9.4, 12.6), (10.6, .9)))],
+    *[P(f"b16_lamp_shade_{i}", "plant_lamp_long", x, z, 0, 2.7) for i, (x, z, e) in enumerate(((-6.4, 24.5, 1.2), (0, 5.0, 2.4), (-9.4, 12.6, 1.2), (10.6, .9, 1.2)))],
     P("b16_barrow", "plant_barrow", 10.9, 19.9, 64), P("b16_ash_cart", "plant_ash_cart", 11.5, 10.9, 24), P("b16_shovels", "plant_shovels", 10.2, -4.72), P("b16_buckets", "plant_fire_buckets", -9.6, -4.72, 0, UP),
     P("b16_bench", "plant_bench", 13.8, -4.3, 0), P("b16_chair", "plant_old_chair", 10.9, 1.6, 205),
 ]
@@ -73,7 +73,7 @@ FIRE, SLAG, LAMP = "#ff7a22", "#ff5216", "#ffb46a"
 LIGHTS = [
     *[Lt(f"b16_fire_{i + 1}", 11.7, z, 1.35, (.3, .3), 1.5, 8.5, FIRE, panel=False) for i, z in enumerate(plan.BOILERS)],
     *[Lt(f"b16_slag_{i}", x, z, .8, (.3, .3), 1.35, 8.5, SLAG, panel=False) for i, (x, z) in enumerate(((-12.9, 1.0), (-12.9, 9.0), (-12.9, 17.5), (-11.5, 26.4), (-2.1, 25.6), (5.5, 27.2)))],
-    *[Lt(f"b16_lamp_{i}", x, z, 2.86, (.26, .26), 1.2, 7.5, LAMP) for i, (x, z) in enumerate(((-6.4, 24.5), (0, 5.0), (-9.4, 12.6), (10.6, .9)))],
+    *[Lt(f"b16_lamp_{i}", x, z, 2.86, (.26, .26), e, 7.5, LAMP) for i, (x, z, e) in enumerate(((-6.4, 24.5, 1.2), (0, 5.0, 2.4), (-9.4, 12.6, 1.2), (10.6, .9, 1.2)))],
 ]
 
 VIEWS = [

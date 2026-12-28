@@ -389,6 +389,7 @@ Six quiet floors with one idea each. Edit their Python in `tools/floors/`, not t
 
 - The end of the game, 25 floors: `inferno_1` to `_9` (B10 to B18), `purgatorio_1` to `_7` (80 to 86) and `paradiso_1` to `_9` (87 to 95). Read `docs/divine_comedy.md` before changing it: it has the look, the rules for an act and what each level is.
 - The way opens when every other floor has been visited, on any of its storeys. The elevator's "?" then goes to B10. `./play --finale` tries it out at once, with a save of its own. Its levels are under `"finale"` in `data/building.json`, not `"stops"`. After a change to `game/finale/`, run `scripts/test finale_route`, which plays the whole way.
+- Matt wants three large floors in their place, about atmosphere. The first, `inferno` (`"finale_next"` in `data/building.json`), is built: read `docs/inferno.md`, and play it with `./play --finale --next`. The notes below are for the floors it will replace.
 - `python3 tools/floors/inferno.py`, `purgatorio.py` and `paradiso.py` write the floors, with `finale_kit.py` and a file for each level such as `inferno_b11.py`. Edit those, not the JSON, then run `scripts/generate`. Scripts are in `game/props/finale/<set>/`, and tests extend `FinaleSuite`.
 - `Finale.of(node)` is the route: what is done, the elevator, the lamp and the marks. `finish(level)` ends a level's act. An act extends `FinaleAct`, and a way between levels is a `FinaleGate`.
 - Here story does decide where the player can go. It is the only place.

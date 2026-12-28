@@ -41,7 +41,7 @@ for number in shell.UP:
 rooms, walls, props, more = shell.build(looks)
 lights = [light for number in shell.UP if number not in areas for light in floor_kit.on(shell.storey(number), *shell.plain_lights(number))]
 views = [{"name": f"inferno_b{number}_{name}", "level": -number, "finale": True, "next": True, "at": [x, 1.67, z], "yaw": yaw, "pitch": pitch}
-         for number in shell.UP for name, x, z, yaw, pitch in (("shaft", -4.0, 6.4, 205, -14), ("across", 0.0, 24.6, 0, -8))]
+         for number in shell.UP for name, x, z, yaw, pitch in (("shaft", -4.0, 6.4, 205, -14), ("across", 2.6, 24.2, 8, -8))]
 floor_kit.wprops("inferno", shell.PROPS, apart=True)
 for number, module in areas.items():
     start = f"b{number}_"

@@ -32,6 +32,6 @@ out="$root/out/gallery/$1"
 mkdir -p "$out"
 level="$(python3 -c 'import json, sys
 building = json.load(open(sys.argv[1]))
-print(next(s["level"] for s in building["stops"] + building["finale"] if s["floor"] == sys.argv[2]))' "$root/data/building.json" "$1")"
+print(next(s["level"] for s in building["stops"] + building["finale"] + building.get("finale_next", []) if s["floor"] == sys.argv[2]))' "$root/data/building.json" "$1")"
 draw 360x360 -- --new --level="$level" --quick --gallery="$out" ${2:+--only="$2"} >"$out/log.txt" 2>&1 || true
 python3 "$root/tools/gallery_sheets.py" "$1" "$out"

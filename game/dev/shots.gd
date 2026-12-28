@@ -101,6 +101,7 @@ func _ready() -> void:
 			game.player.place(Vector3(view.at[0], view.at[1] - 1.6 + Building.elevation(level), view.at[2]), camera.rotation.y, camera.rotation.x)
 			game.player.camera.make_current()
 			await get_tree().create_timer(2.0).timeout
+		get_tree().call_group(CctvRecorder.SPARING, &"look")
 		await _frames(SETTLE_FRAMES)
 		await RenderingServer.frame_post_draw
 		var path := directory.path_join(String(view.name) + ".png")

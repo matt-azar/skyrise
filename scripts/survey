@@ -20,9 +20,10 @@ for floor in "$@"; do
 	mkdir -p "$out"
 	level="$(python3 -c 'import json, sys
 data = json.load(open(sys.argv[1]))
-print(next(s["level"] for s in data["stops"] + data["finale"] if s["floor"] == sys.argv[2]))' "$root/data/building.json" "$floor")"
+print(next(s["level"] for s in data["stops"] + data["finale"] + data.get("finale_next", []) if s["floor"] == sys.argv[2]))' "$root/data/building.json" "$floor")"
 	finale=""
 	[[ ! "$floor" =~ ^(inferno|purgatorio|paradiso)_ ]] || finale="--finale"
+	[[ ! "$floor" =~ ^(inferno|purgatorio|paradiso)$ ]] || finale="--finale --next"
 	run=("$godot" --path "$root" --audio-driver Dummy)
 	to=(-- --new --quick --level="$level" $finale --survey="$out")
 	if [[ -z "$what" ]]; then
